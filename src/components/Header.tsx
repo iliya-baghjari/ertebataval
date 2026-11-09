@@ -1,51 +1,31 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 const links = [
+  { href: "#gallery", label: "گالری" },
   { href: "#products", label: "محصولات" },
   { href: "#about", label: "درباره ما" },
   { href: "#contact", label: "تماس با ما" },
 ];
 
 export function Header() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <header
-      className={cn(
-        // pointer-events-none so the bar doesn't block the 3D kiosk;
-        // interactive children re-enable clicks.
-        "pointer-events-none fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled || open
-          ? "border-b border-border/70 bg-background/90 backdrop-blur-md"
-          : "border-b border-transparent bg-background/70 backdrop-blur-md"
-      )}
-    >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:h-[4.5rem] md:px-8">
-        <a
-          href="#top"
-          className="pointer-events-auto group flex items-center gap-2.5"
-        >
+    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
+        <a href="#top" className="group flex items-center gap-2.5">
           <BrandMark />
           <span className="font-heading text-lg font-extrabold tracking-tight text-brand-navy">
             ارتباط <span className="text-brand-orange">اول</span>
           </span>
         </a>
 
-        <nav className="pointer-events-auto hidden items-center gap-7 md:flex">
+        <nav className="hidden items-center gap-7 md:flex">
           {links.map((link) => (
             <a
               key={link.href}
@@ -66,7 +46,7 @@ export function Header() {
 
         <button
           type="button"
-          className="pointer-events-auto inline-flex size-10 items-center justify-center rounded-xl border border-border bg-white/70 md:hidden"
+          className="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-white md:hidden"
           aria-label={open ? "بستن منو" : "باز کردن منو"}
           onClick={() => setOpen((v) => !v)}
         >
@@ -75,7 +55,7 @@ export function Header() {
       </div>
 
       {open && (
-        <div className="pointer-events-auto border-t border-border bg-background/95 px-5 py-4 backdrop-blur-md md:hidden">
+        <div className="border-t border-border bg-background px-5 py-4 md:hidden">
           <nav className="flex flex-col gap-3">
             {links.map((link) => (
               <a

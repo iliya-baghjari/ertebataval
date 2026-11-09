@@ -1,6 +1,7 @@
 import { BrandMark } from "@/components/BrandMark";
 
 const footerLinks = [
+  { href: "#gallery", label: "گالری" },
   { href: "#products", label: "محصولات" },
   { href: "#about", label: "درباره ما" },
   { href: "#contact", label: "تماس با ما" },

@@ -8,16 +8,16 @@ type SceneProps = { onError?: () => void };
 
 function HeroFallback({ label }: { label: string }) {
   return (
-    <div className="relative flex h-full min-h-[360px] items-center justify-center">
+    <div className="relative flex h-full min-h-[320px] items-center justify-center">
       <Image
         src="/products/0a4ee4ba-5a4b-4890-9384-d4f8e333a071.jpg"
         alt="کیوسک ایستاده ارتباط اول"
         width={640}
         height={820}
-        className="h-auto max-h-[62vh] w-auto object-contain drop-shadow-xl"
+        className="h-auto max-h-[56vh] w-auto object-contain drop-shadow-xl"
         priority
       />
-      <p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/80 px-3 py-1 text-xs text-brand-navy/70 backdrop-blur-sm">
+      <p className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-white/80 px-3 py-1 text-xs text-brand-navy/70 backdrop-blur-sm">
         {label}
       </p>
     </div>
@@ -50,14 +50,14 @@ function HeroCanvas() {
 
   if (!Scene) {
     return (
-      <div className="flex h-full min-h-[360px] items-center justify-center">
+      <div className="flex h-full min-h-[320px] items-center justify-center">
         <div className="h-[70%] w-[42%] max-w-[220px] animate-pulse rounded-2xl bg-brand-navy/10" />
       </div>
     );
   }
 
   return (
-    <div className="h-full min-h-[360px] w-full animate-drift">
+    <div className="h-full min-h-[320px] w-full">
       <Scene onError={() => setFailed(true)} />
     </div>
   );
@@ -65,22 +65,19 @@ function HeroCanvas() {
 
 export function Hero() {
   return (
-    <section
-      id="top"
-      className="hero-atmosphere relative min-h-[100svh] overflow-hidden pt-20 md:pt-24"
-    >
+    <section id="top" className="hero-atmosphere relative overflow-hidden">
       <div
         aria-hidden
-        className="animate-glow pointer-events-none absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-brand-sky/30 blur-3xl"
+        className="animate-glow pointer-events-none absolute top-10 left-1/4 h-64 w-64 rounded-full bg-brand-sky/25 blur-3xl"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute right-0 bottom-10 h-64 w-64 rounded-full bg-brand-orange/20 blur-3xl"
+        className="pointer-events-none absolute right-0 bottom-0 h-56 w-56 rounded-full bg-brand-orange/15 blur-3xl"
       />
 
-      <div className="mx-auto grid min-h-[calc(100svh-5rem)] max-w-6xl items-center gap-8 px-5 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] md:gap-10 md:px-8 md:py-6">
-        {/* Copy column — keep below header, never over the canvas */}
-        <div className="relative z-10 max-w-xl space-y-6 md:self-center">
+      {/* Copy sits alone under sticky header — never stacked over the canvas */}
+      <div className="relative z-10 mx-auto max-w-6xl px-5 pt-10 pb-6 md:px-8 md:pt-14 md:pb-8">
+        <div className="max-w-2xl space-y-5">
           <p className="animate-rise font-heading text-4xl font-extrabold tracking-tight text-brand-navy sm:text-5xl md:text-6xl">
             ارتباط <span className="text-brand-orange">اول</span>
           </p>
@@ -91,7 +88,7 @@ export function Hero() {
             کیوسک‌هایی که حضورشان در هر فضای خدماتی طبیعی به‌نظر می‌رسد.
           </h1>
           <p
-            className="animate-rise max-w-md text-base leading-8 text-muted-foreground sm:text-lg"
+            className="animate-rise max-w-xl text-base leading-8 text-muted-foreground sm:text-lg"
             style={{ animationDelay: "220ms" }}
           >
             نمایشگر لمسی عمودی، سخت‌افزار پرداخت و طراحی صنعتی آرام — آماده
@@ -118,12 +115,11 @@ export function Hero() {
             </Button>
           </div>
         </div>
+      </div>
 
-        {/* 3D column — clear of header, own stacking context */}
-        <div
-          className="animate-fade relative z-0 isolate h-[48vh] min-h-[340px] w-full md:h-[min(68vh,640px)] md:min-h-[420px]"
-          style={{ animationDelay: "180ms" }}
-        >
+      {/* 3D band is a separate block below all hero text */}
+      <div className="relative z-0 mx-auto w-full max-w-6xl px-5 pb-12 md:px-8 md:pb-16">
+        <div className="animate-fade h-[50vh] min-h-[360px] w-full overflow-hidden rounded-2xl bg-[linear-gradient(180deg,rgba(255,255,255,0.35),rgba(215,234,247,0.55))] ring-1 ring-brand-sky/20 md:h-[58vh] md:min-h-[420px]">
           <HeroCanvas />
         </div>
       </div>
