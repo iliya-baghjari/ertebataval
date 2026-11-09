@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import {
   Carousel,
@@ -7,7 +8,9 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  type CarouselApi,
 } from "@/components/ui/carousel";
+import { cn } from "@/lib/utils";
 
 const slides = [
   {
@@ -28,6 +31,23 @@ const slides = [
 ];
 
 export function KioskCarousel() {
+  const [api, setApi] = useState<CarouselApi>();
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    if (!api) return;
+
+    const sync = () => setCurrent(api.selectedScrollSnap());
+    sync();
+    api.on("select", sync);
+    api.on("reInit", sync);
+
+    return () => {
+      api.off("select", sync);
+      api.off("reInit", sync);
+    };
+  }, [api]);
+
   return (
     <section
       id="gallery"
@@ -48,26 +68,27 @@ export function KioskCarousel() {
         </div>
 
         <Carousel
-          opts={{ align: "start", loop: true, direction: "rtl" }}
+          setApi={setApi}
+          opts={{ align: "center", loop: true, direction: "rtl" }}
           className="w-full"
         >
-          <CarouselContent className="-ml-0">
+          <CarouselContent className="-mr-4 ml-0">
             {slides.map((slide) => (
               <CarouselItem
                 key={slide.image}
-                className="basis-full pl-0 md:basis-1/2 lg:basis-1/3 md:pl-4"
+                className="basis-full pr-4 pl-0 md:basis-[70%] lg:basis-[55%]"
               >
-                <article className="mx-2 overflow-hidden rounded-2xl bg-[linear-gradient(165deg,#f8fbff,#d7eaf7)] ring-1 ring-brand-sky/25 md:mx-0">
-                  <div className="relative aspect-[3/4] w-full">
+                <article className="overflow-hidden rounded-2xl bg-[linear-gradient(165deg,#f8fbff,#d7eaf7)] ring-1 ring-brand-sky/25">
+                  <div className="relative mx-auto aspect-[3/4] w-full max-w-md">
                     <Image
                       src={slide.image}
                       alt={slide.name}
                       fill
-                      className="object-contain p-6"
-                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-contain p-6 md:p-8"
+                      sizes="(max-width: 768px) 100vw, 55vw"
                     />
                   </div>
-                  <div className="space-y-2 border-t border-brand-sky/20 bg-white/70 px-5 py-4 backdrop-blur-sm">
+                  <div className="space-y-2 border-t border-brand-sky/20 bg-white/70 px-5 py-4 text-center backdrop-blur-sm">
                     <h3 className="font-heading text-lg font-bold text-brand-navy">
                       {slide.name}
                     </h3>
@@ -79,15 +100,37 @@ export function KioskCarousel() {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <div className="mt-6 flex items-center justify-center gap-3">
-            <CarouselNext
-              aria-label="اسلاید بعدی"
-              className="static translate-y-0 rounded-xl border-brand-sky/40 bg-white text-brand-navy hover:bg-brand-sky/15"
-            />
-            <CarouselPrevious
-              aria-label="اسلاید قبلی"
-              className="static translate-y-0 rounded-xl border-brand-sky/40 bg-white text-brand-navy hover:bg-brand-sky/15"
-            />
+
+          <div className="mt-6 flex flex-col items-center gap-4">
+            <div className="flex items-center gap-3">
+              <CarouselNext
+                aria-label="اسلاید بعدی"
+                className="static size-10 translate-y-0 rounded-xl border-brand-sky/40 bg-white text-brand-navy hover:bg-brand-sky/15 disabled:opacity-40"
+              />
+              <CarouselPrevious
+                aria-label="اسلاید قبلی"
+                className="static size-10 translate-y-0 rounded-xl border-brand-sky/40 bg-white text-brand-navy hover:bg-brand-sky/15 disabled:opacity-40"
+              />
+            </div>
+
+            <div className="flex items-center gap-2" role="tablist" aria-label="اسلایدهای گالری">
+              {slides.map((slide, index) => (
+                <button
+                  key={slide.image}
+                  type="button"
+                  role="tab"
+                  aria-selected={current === index}
+                  aria-label={`نمایش ${slide.name}`}
+                  className={cn(
+                    "h-2.5 rounded-full transition-all",
+                    current === index
+                      ? "w-8 bg-brand-orange"
+                      : "w-2.5 bg-brand-navy/20 hover:bg-brand-sky/60"
+                  )}
+                  onClick={() => api?.scrollTo(index)}
+                />
+              ))}
+            </div>
           </div>
         </Carousel>
       </div>
