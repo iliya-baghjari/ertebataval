@@ -40,10 +40,10 @@ type KioskSceneProps = {
 
 export function KioskScene({ onError }: KioskSceneProps) {
   return (
-    <div className="relative h-full min-h-[420px] w-full">
+    <div className="relative h-full min-h-[340px] w-full">
       <CanvasErrorBoundary onError={() => onError?.()}>
         <Canvas
-          camera={{ position: [2.4, 1.6, 3.2], fov: 35 }}
+          camera={{ position: [2.55, 1.15, 3.45], fov: 34 }}
           dpr={[1, 1.5]}
           gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
           onCreated={({ gl }) => {
@@ -56,21 +56,23 @@ export function KioskScene({ onError }: KioskSceneProps) {
           <directionalLight position={[-3, 2, -2]} intensity={0.4} color="#9ec5ff" />
           <hemisphereLight args={["#f5f8fc", "#9aa6b5", 0.45]} />
           <Suspense fallback={<SceneFallback />}>
-            <KioskModel />
-            <ContactShadows
-              position={[0, -1.05, 0]}
-              opacity={0.4}
-              scale={8}
-              blur={2.4}
-              far={4}
-            />
+            <group position={[0, -0.12, 0]}>
+              <KioskModel />
+              <ContactShadows
+                position={[0, -1.05, 0]}
+                opacity={0.4}
+                scale={8}
+                blur={2.4}
+                far={4}
+              />
+            </group>
           </Suspense>
           <OrbitControls
             enablePan={false}
             enableZoom={false}
             minPolarAngle={Math.PI / 3.2}
             maxPolarAngle={Math.PI / 2.1}
-            target={[0, 0.35, 0]}
+            target={[0, 0.15, 0]}
           />
         </Canvas>
       </CanvasErrorBoundary>
