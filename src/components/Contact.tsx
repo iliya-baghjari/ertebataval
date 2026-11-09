@@ -8,16 +8,35 @@ import { Textarea } from "@/components/ui/textarea";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
+type FormState = {
+  name: string;
+  email: string;
+  company: string;
+  message: string;
+};
+
+const emptyForm: FormState = {
+  name: "",
+  email: "",
+  company: "",
+  message: "",
+};
+
 export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
+  const [form, setForm] = useState<FormState>(emptyForm);
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    const name = String(data.get("name") ?? "").trim();
-    const email = String(data.get("email") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
+  function updateField<K extends keyof FormState>(key: K, value: FormState[K]) {
+    setForm((current) => ({ ...current, [key]: value }));
+    if (status === "error" || status === "sent") {
+      setStatus("idle");
+    }
+  }
+
+  function sendMessage() {
+    const name = form.name.trim();
+    const email = form.email.trim();
+    const message = form.message.trim();
 
     if (!name || !email || !message) {
       setStatus("error");
@@ -27,8 +46,14 @@ export function Contact() {
     setStatus("sending");
     window.setTimeout(() => {
       setStatus("sent");
-      form.reset();
+      setForm(emptyForm);
     }, 700);
+  }
+
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    event.stopPropagation();
+    sendMessage();
   }
 
   return (
@@ -79,9 +104,11 @@ export function Contact() {
               <Input
                 id="name"
                 name="name"
+                value={form.name}
+                onChange={(event) => updateField("name", event.target.value)}
                 placeholder="Your name"
                 className="h-10 bg-white"
-                required
+                autoComplete="name"
               />
             </div>
             <div className="space-y-2">
@@ -90,9 +117,11 @@ export function Contact() {
                 id="email"
                 name="email"
                 type="email"
+                value={form.email}
+                onChange={(event) => updateField("email", event.target.value)}
                 placeholder="you@company.com"
                 className="h-10 bg-white"
-                required
+                autoComplete="email"
               />
             </div>
           </div>
@@ -101,8 +130,11 @@ export function Contact() {
             <Input
               id="company"
               name="company"
+              value={form.company}
+              onChange={(event) => updateField("company", event.target.value)}
               placeholder="Organization"
               className="h-10 bg-white"
+              autoComplete="organization"
             />
           </div>
           <div className="space-y-2">
@@ -110,9 +142,10 @@ export function Contact() {
             <Textarea
               id="message"
               name="message"
+              value={form.message}
+              onChange={(event) => updateField("message", event.target.value)}
               placeholder="Locations, quantity, peripherals, timeline…"
               className="min-h-32 bg-white"
-              required
             />
           </div>
 
@@ -128,10 +161,11 @@ export function Contact() {
           )}
 
           <Button
-            type="submit"
+            type="button"
             size="lg"
             className="h-11 w-full rounded-md sm:w-auto sm:px-6"
             disabled={status === "sending"}
+            onClick={sendMessage}
           >
             {status === "sending" ? "Sending…" : "Send message"}
           </Button>

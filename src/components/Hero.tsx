@@ -1,19 +1,67 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import { useEffect, useState, type ComponentType } from "react";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 
-const KioskScene = dynamic(
-  () => import("@/components/kiosk/KioskScene").then((m) => m.KioskScene),
-  {
-    ssr: false,
-    loading: () => (
+type SceneProps = { onError?: () => void };
+
+function HeroFallback({ label }: { label: string }) {
+  return (
+    <div className="relative flex h-full min-h-[420px] items-center justify-center">
+      <Image
+        src="/products/0a4ee4ba-5a4b-4890-9384-d4f8e333a071.jpg"
+        alt="AriaTerminal floor kiosk"
+        width={640}
+        height={820}
+        className="h-auto max-h-[70vh] w-auto object-contain drop-shadow-xl"
+        priority
+      />
+      <p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/70 px-3 py-1 text-xs text-ink/70 backdrop-blur-sm">
+        {label}
+      </p>
+    </div>
+  );
+}
+
+function HeroCanvas() {
+  const [Scene, setScene] = useState<ComponentType<SceneProps> | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    import("@/components/kiosk/KioskScene")
+      .then((mod) => {
+        if (!cancelled) setScene(() => mod.KioskScene);
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (failed) {
+    return <HeroFallback label="Product preview" />;
+  }
+
+  if (!Scene) {
+    return (
       <div className="flex h-full min-h-[420px] items-center justify-center">
         <div className="h-[70%] w-[42%] max-w-[220px] animate-pulse rounded-2xl bg-ink/10" />
       </div>
-    ),
+    );
   }
-);
+
+  return (
+    <div className="h-full min-h-[420px] w-full animate-drift">
+      <Scene onError={() => setFailed(true)} />
+    </div>
+  );
+}
 
 export function Hero() {
   return (
@@ -61,7 +109,7 @@ export function Hero() {
           className="animate-fade relative h-[52vh] min-h-[380px] w-full md:h-[78vh]"
           style={{ animationDelay: "180ms" }}
         >
-          <KioskScene />
+          <HeroCanvas />
         </div>
       </div>
     </section>

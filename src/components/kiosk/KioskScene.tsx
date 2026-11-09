@@ -1,58 +1,80 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, Component, type ReactNode } from "react";
 import { Canvas } from "@react-three/fiber";
-import { ContactShadows, Environment, OrbitControls } from "@react-three/drei";
+import { ContactShadows, OrbitControls } from "@react-three/drei";
 import { KioskModel } from "./KioskModel";
 
 function SceneFallback() {
   return (
-    <mesh>
-      <boxGeometry args={[0.6, 1.8, 0.4]} />
+    <mesh position={[0, 0.2, 0]}>
+      <boxGeometry args={[0.7, 2.1, 0.45]} />
       <meshStandardMaterial color="#1a1a1a" />
     </mesh>
   );
 }
 
-export function KioskScene() {
+class CanvasErrorBoundary extends Component<
+  { children: ReactNode; onError: () => void },
+  { hasError: boolean }
+> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch() {
+    this.props.onError();
+  }
+
+  render() {
+    if (this.state.hasError) return null;
+    return this.props.children;
+  }
+}
+
+type KioskSceneProps = {
+  onError?: () => void;
+};
+
+export function KioskScene({ onError }: KioskSceneProps) {
   return (
-    <div className="relative h-full min-h-[420px] w-full animate-drift">
-      <Canvas
-        camera={{ position: [2.4, 1.6, 3.2], fov: 35 }}
-        dpr={[1, 1.75]}
-        gl={{ antialias: true, alpha: true }}
-        className="!bg-transparent"
-      >
-        <color attach="background" args={["transparent"]} />
-        <ambientLight intensity={0.65} />
-        <directionalLight
-          position={[4, 6, 3]}
-          intensity={1.35}
-          castShadow
-          shadow-mapSize={[1024, 1024]}
-        />
-        <directionalLight position={[-3, 2, -2]} intensity={0.35} color="#9ec5ff" />
-        <Suspense fallback={<SceneFallback />}>
-          <KioskModel />
-          <Environment preset="city" />
-          <ContactShadows
-            position={[0, -1.05, 0]}
-            opacity={0.45}
-            scale={8}
-            blur={2.6}
-            far={4}
+    <div className="relative h-full min-h-[420px] w-full">
+      <CanvasErrorBoundary onError={() => onError?.()}>
+        <Canvas
+          camera={{ position: [2.4, 1.6, 3.2], fov: 35 }}
+          dpr={[1, 1.5]}
+          gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+          onCreated={({ gl }) => {
+            gl.setClearColor(0x000000, 0);
+          }}
+          className="!bg-transparent touch-none"
+        >
+          <ambientLight intensity={0.75} />
+          <directionalLight position={[4, 6, 3]} intensity={1.4} />
+          <directionalLight position={[-3, 2, -2]} intensity={0.4} color="#9ec5ff" />
+          <hemisphereLight args={["#f5f8fc", "#9aa6b5", 0.45]} />
+          <Suspense fallback={<SceneFallback />}>
+            <KioskModel />
+            <ContactShadows
+              position={[0, -1.05, 0]}
+              opacity={0.4}
+              scale={8}
+              blur={2.4}
+              far={4}
+            />
+          </Suspense>
+          <OrbitControls
+            enablePan={false}
+            enableZoom={false}
+            minPolarAngle={Math.PI / 3.2}
+            maxPolarAngle={Math.PI / 2.1}
+            target={[0, 0.35, 0]}
           />
-        </Suspense>
-        <OrbitControls
-          enablePan={false}
-          enableZoom={false}
-          minPolarAngle={Math.PI / 3.2}
-          maxPolarAngle={Math.PI / 2.1}
-          autoRotate={false}
-          target={[0, 0.35, 0]}
-        />
-      </Canvas>
-      <p className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 text-xs tracking-wide text-muted-foreground">
+        </Canvas>
+      </CanvasErrorBoundary>
+      <p className="pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full bg-white/70 px-3 py-1 text-xs tracking-wide text-ink/70 shadow-sm backdrop-blur-sm">
         Drag to rotate
       </p>
     </div>
