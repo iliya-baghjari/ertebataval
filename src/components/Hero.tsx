@@ -8,13 +8,13 @@ type SceneProps = { onError?: () => void };
 
 function HeroFallback({ label }: { label: string }) {
   return (
-    <div className="relative flex h-full min-h-[320px] items-center justify-center">
+    <div className="relative flex h-full min-h-[480px] items-center justify-center">
       <Image
         src="/products/0a4ee4ba-5a4b-4890-9384-d4f8e333a071.jpg"
         alt="کیوسک ایستاده ارتباط اول"
         width={640}
         height={820}
-        className="h-auto max-h-[56vh] w-auto object-contain drop-shadow-xl"
+        className="h-auto max-h-[70vh] w-auto object-contain drop-shadow-xl"
         priority
       />
       <p className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-white/80 px-3 py-1 text-xs text-brand-navy/70 backdrop-blur-sm">
@@ -50,14 +50,14 @@ function HeroCanvas() {
 
   if (!Scene) {
     return (
-      <div className="flex h-full min-h-[320px] items-center justify-center">
+      <div className="flex h-full min-h-[480px] items-center justify-center">
         <div className="h-[70%] w-[42%] max-w-[220px] animate-pulse rounded-2xl bg-brand-navy/10" />
       </div>
     );
   }
 
   return (
-    <div className="h-full min-h-[320px] w-full">
+    <div className="h-full min-h-[480px] w-full">
       <Scene onError={() => setFailed(true)} />
     </div>
   );
@@ -119,7 +119,7 @@ export function Hero() {
 
       {/* 3D band is a separate block below all hero text */}
       <div className="relative z-0 mx-auto w-full max-w-6xl px-5 pb-12 md:px-8 md:pb-16">
-        <div className="animate-fade h-[50vh] min-h-[360px] w-full overflow-hidden rounded-2xl bg-[linear-gradient(180deg,rgba(255,255,255,0.35),rgba(215,234,247,0.55))] ring-1 ring-brand-sky/20 md:h-[58vh] md:min-h-[420px]">
+        <div className="animate-fade h-[72vh] min-h-[520px] w-full overflow-hidden rounded-2xl bg-[linear-gradient(180deg,rgba(255,255,255,0.35),rgba(215,234,247,0.55))] ring-1 ring-brand-sky/20 md:h-[78vh] md:min-h-[640px]">
           <HeroCanvas />
         </div>
       </div>

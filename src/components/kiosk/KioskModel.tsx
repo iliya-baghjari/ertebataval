@@ -30,12 +30,13 @@ export function KioskModel({
   useFrame((state) => {
     if (!group.current) return;
     const t = state.clock.getElapsedTime();
-    group.current.rotation.y = Math.sin(t * 0.25) * 0.18;
-    group.current.position.y = Math.sin(t * 0.6) * 0.04;
+    group.current.rotation.y = Math.sin(t * 0.25) * 0.15;
+    // Keep vertical bob tiny so the screen top stays inside the frame
+    group.current.position.y = -1.12 + Math.sin(t * 0.55) * 0.02;
   });
 
   return (
-    <group ref={group} position={[0, -1.05, 0]} scale={1.05}>
+    <group ref={group} position={[0, -1.12, 0]} scale={0.98}>
       <RoundedBox
         args={[0.72, 1.55, 0.48]}
         radius={0.04}
