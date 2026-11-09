@@ -1,38 +1,27 @@
-# AriaTerminal
+# ارتباط اول (Ertebat Aval)
 
-Company site for **AriaTerminal** — floor-standing self-service kiosks for telecom, retail, and banking.
+وب‌سایت معرفی شرکت **ارتباط اول** و کیوسک‌های سلف‌سرویس — با Next.js، Tailwind و Three.js.
 
-Built with **Next.js**, **Tailwind CSS**, and **Three.js** (`@react-three/fiber`).
+## امکانات
 
-## What's included
+- صفحه فرود فارسی (RTL)
+- هدر و فوتر با هویت برند
+- هیرو با کیوسک سه‌بعدی تعاملی
+- بخش محصولات، درباره ما و تماس با ما
+- پالت رنگی نارنجی، آبی روشن و آبی تیره
 
-- Landing page with header and footer
-- Hero section with an interactive 3D kiosk (drag to rotate)
-- Products gallery using studio product renders
-- About and contact sections
-
-## Run locally
+## اجرا
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3456](http://localhost:3456) if you start with the port below, or whatever port Next prints.
+سرور توسعه روی پورت `3456` اجرا می‌شود.
 
-```bash
-npm run dev -- -p 3456
-```
-
-## Build
+## ساخت نسخه نهایی
 
 ```bash
 npm run build
 npm start
 ```
-
-## Stack
-
-- Next.js (App Router) + TypeScript
-- Tailwind CSS + shadcn/ui primitives
-- React Three Fiber + Drei for the hero kiosk

@@ -74,8 +74,8 @@ export function KioskScene({ onError }: KioskSceneProps) {
           />
         </Canvas>
       </CanvasErrorBoundary>
-      <p className="pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full bg-white/70 px-3 py-1 text-xs tracking-wide text-ink/70 shadow-sm backdrop-blur-sm">
-        Drag to rotate
+      <p className="pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full bg-white/80 px-3 py-1 text-xs text-brand-navy/70 shadow-sm backdrop-blur-sm">
+        برای چرخش بکشید
       </p>
     </div>
   );

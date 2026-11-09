@@ -1,25 +1,25 @@
+import { BrandMark } from "@/components/BrandMark";
+
 const footerLinks = [
-  { href: "#products", label: "Products" },
-  { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
+  { href: "#products", label: "محصولات" },
+  { href: "#about", label: "درباره ما" },
+  { href: "#contact", label: "تماس با ما" },
 ];
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-ink text-white">
+    <footer className="border-t border-white/10 bg-brand-navy text-white">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 md:flex-row md:items-end md:justify-between md:px-8">
         <div className="max-w-md space-y-3">
           <div className="flex items-center gap-2.5">
-            <span className="flex size-8 items-center justify-center rounded-md bg-brand text-sm font-semibold">
-              A
-            </span>
-            <span className="font-heading text-lg font-semibold tracking-tight">
-              AriaTerminal
+            <BrandMark />
+            <span className="font-heading text-lg font-extrabold tracking-tight">
+              ارتباط اول
             </span>
           </div>
           <p className="text-sm leading-relaxed text-white/65">
-            Self-service kiosks engineered for telecom, retail, and banking floors —
-            built to look sharp and run every day.
+            کیوسک‌های سلف‌سرویس برای فضاهای مخابراتی، فروشگاهی و بانکی — طراحی
+            مدرن، سخت‌افزار مطمئن و آماده استقرار روزانه.
           </p>
         </div>
 
@@ -29,14 +29,14 @@ export function Footer() {
               <a
                 key={link.href}
                 href={link.href}
-                className="transition-colors hover:text-white"
+                className="transition-colors hover:text-brand-sky"
               >
                 {link.label}
               </a>
             ))}
           </nav>
           <p className="text-xs text-white/45">
-            © 2026 AriaTerminal. All rights reserved.
+            © ۱۴۰۵ ارتباط اول. تمامی حقوق محفوظ است.
           </p>
         </div>
       </div>

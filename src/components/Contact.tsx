@@ -60,59 +60,67 @@ export function Contact() {
     <section id="contact" className="section-atmosphere border-t border-border/60 py-20 md:py-28">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[0.9fr_1.1fr] md:gap-16 md:px-8">
         <div>
-          <p className="text-sm font-medium tracking-[0.18em] text-brand uppercase">
-            Contact
+          <p className="text-sm font-semibold tracking-[0.18em] text-brand-orange">
+            تماس با ما
           </p>
-          <h2 className="mt-3 font-heading text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            Tell us where the kiosk needs to stand.
+          <h2 className="mt-3 font-heading text-3xl font-extrabold tracking-tight text-brand-navy sm:text-4xl">
+            بگویید کیوسک باید کجا بایستد.
           </h2>
-          <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">
-            Share your site count, payment requirements, and timeline. We&apos;ll
-            come back with a configuration and quote.
+          <p className="mt-4 max-w-md text-base leading-8 text-muted-foreground">
+            تعداد سایت‌ها، نیازمندی‌های پرداخت و زمان‌بندی را بفرستید تا پیکربندی
+            و پیشنهاد قیمت را برایتان آماده کنیم.
           </p>
-          <div className="mt-8 space-y-3 text-sm text-ink/80">
+          <div className="mt-8 space-y-3 text-sm text-brand-navy/80">
             <p>
-              <span className="text-muted-foreground">Email</span>
+              <span className="text-muted-foreground">ایمیل</span>
               <br />
-              <a className="font-medium hover:text-brand" href="mailto:hello@ariaterminal.com">
-                hello@ariaterminal.com
+              <a
+                className="font-medium hover:text-brand-orange"
+                href="mailto:info@ertebataval.com"
+                dir="ltr"
+              >
+                info@ertebataval.com
               </a>
             </p>
             <p>
-              <span className="text-muted-foreground">Phone</span>
+              <span className="text-muted-foreground">تلفن</span>
               <br />
-              <a className="font-medium hover:text-brand" href="tel:+982191000000">
-                +98 21 9100 0000
+              <a
+                className="font-medium hover:text-brand-orange"
+                href="tel:+982191000000"
+                dir="ltr"
+              >
+                ۰۲۱-۹۱۰۰۰۰۰۰
               </a>
             </p>
             <p>
-              <span className="text-muted-foreground">Studio</span>
+              <span className="text-muted-foreground">دفتر</span>
               <br />
-              Tehran, Iran
+              تهران، ایران
             </p>
           </div>
         </div>
 
         <form
           onSubmit={onSubmit}
-          className="space-y-5 rounded-sm border border-border/80 bg-white/70 p-6 shadow-[0_20px_60px_-40px_rgba(15,23,42,0.45)] backdrop-blur-sm md:p-8"
+          className="space-y-5 rounded-2xl border border-brand-sky/30 bg-white/80 p-6 shadow-[0_24px_60px_-40px_rgba(11,45,92,0.45)] backdrop-blur-sm md:p-8"
           noValidate
         >
           <div className="grid gap-5 sm:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="name">Name</Label>
+              <Label htmlFor="name">نام</Label>
               <Input
                 id="name"
                 name="name"
                 value={form.name}
                 onChange={(event) => updateField("name", event.target.value)}
-                placeholder="Your name"
+                placeholder="نام و نام خانوادگی"
                 className="h-10 bg-white"
                 autoComplete="name"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">ایمیل</Label>
               <Input
                 id="email"
                 name="email"
@@ -122,52 +130,53 @@ export function Contact() {
                 placeholder="you@company.com"
                 className="h-10 bg-white"
                 autoComplete="email"
+                dir="ltr"
               />
             </div>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="company">Company</Label>
+            <Label htmlFor="company">سازمان</Label>
             <Input
               id="company"
               name="company"
               value={form.company}
               onChange={(event) => updateField("company", event.target.value)}
-              placeholder="Organization"
+              placeholder="نام شرکت یا سازمان"
               className="h-10 bg-white"
               autoComplete="organization"
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="message">Project details</Label>
+            <Label htmlFor="message">جزئیات پروژه</Label>
             <Textarea
               id="message"
               name="message"
               value={form.message}
               onChange={(event) => updateField("message", event.target.value)}
-              placeholder="Locations, quantity, peripherals, timeline…"
+              placeholder="تعداد، مکان‌ها، لوازم جانبی و زمان‌بندی…"
               className="min-h-32 bg-white"
             />
           </div>
 
           {status === "error" && (
             <p className="text-sm text-destructive" role="alert">
-              Please fill in name, email, and message.
+              لطفاً نام، ایمیل و پیام را تکمیل کنید.
             </p>
           )}
           {status === "sent" && (
-            <p className="text-sm text-brand" role="status">
-              Thanks — we received your message and will reply soon.
+            <p className="text-sm font-medium text-brand-orange" role="status">
+              پیام شما دریافت شد؛ به‌زودی پاسخ می‌دهیم.
             </p>
           )}
 
           <Button
             type="button"
             size="lg"
-            className="h-11 w-full rounded-md sm:w-auto sm:px-6"
+            className="h-11 w-full rounded-xl bg-brand-navy px-6 text-white hover:bg-brand-navy/90 sm:w-auto"
             disabled={status === "sending"}
             onClick={sendMessage}
           >
-            {status === "sending" ? "Sending…" : "Send message"}
+            {status === "sending" ? "در حال ارسال…" : "ارسال پیام"}
           </Button>
         </form>
       </div>
