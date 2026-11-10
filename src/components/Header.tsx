@@ -58,14 +58,14 @@ export function Header() {
           <Button
             asChild
             size="lg"
-            className="hidden h-10 rounded-full bg-brand-navy px-5 text-sm text-white hover:bg-brand-navy/90 md:inline-flex"
+            className="hidden h-10 rounded-sm bg-brand-navy px-5 text-sm text-white hover:bg-brand-navy/90 md:inline-flex"
           >
             <a href="#contact">تماس با ما</a>
           </Button>
 
           <button
             type="button"
-            className="inline-flex size-10 items-center justify-center rounded-full border border-brand-navy/10 bg-white md:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-sm border border-brand-navy/10 bg-white md:hidden"
             aria-label={open ? "بستن منو" : "باز کردن منو"}
             onClick={() => setOpen((v) => !v)}
           >
@@ -81,7 +81,7 @@ export function Header() {
               <a
                 key={link.href}
                 href={link.href}
-                className="rounded-lg px-2 py-2 text-base font-medium text-brand-navy"
+                className="rounded-sm px-2 py-2 text-base font-medium text-brand-navy"
                 onClick={() => setOpen(false)}
               >
                 {link.label}
@@ -89,7 +89,7 @@ export function Header() {
             ))}
             <Button
               asChild
-              className="mt-2 w-full rounded-full bg-brand-orange text-white hover:bg-brand-orange/90"
+              className="mt-2 w-full rounded-sm bg-brand-orange text-white hover:bg-brand-orange/90"
             >
               <a href="#contact" onClick={() => setOpen(false)}>
                 تماس با ما

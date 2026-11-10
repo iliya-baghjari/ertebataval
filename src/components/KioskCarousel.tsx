@@ -78,7 +78,7 @@ export function KioskCarousel() {
                 key={slide.image}
                 className="basis-full pr-4 pl-0 md:basis-[70%] lg:basis-[55%]"
               >
-                <article className="overflow-hidden rounded-2xl bg-[linear-gradient(165deg,#f8fbff,#d7eaf7)] ring-1 ring-brand-sky/25">
+                <article className="overflow-hidden rounded-sm bg-[linear-gradient(165deg,#f8fbff,#d7eaf7)] ring-1 ring-brand-sky/25">
                   <div className="relative mx-auto aspect-[3/4] w-full max-w-md">
                     <Image
                       src={slide.image}
@@ -105,11 +105,11 @@ export function KioskCarousel() {
             <div className="flex items-center gap-3">
               <CarouselNext
                 aria-label="اسلاید بعدی"
-                className="static size-10 translate-y-0 rounded-xl border-brand-sky/40 bg-white text-brand-navy hover:bg-brand-sky/15 disabled:opacity-40"
+                className="static size-10 translate-y-0 rounded-sm border-brand-sky/40 bg-white text-brand-navy hover:bg-brand-sky/15 disabled:opacity-40"
               />
               <CarouselPrevious
                 aria-label="اسلاید قبلی"
-                className="static size-10 translate-y-0 rounded-xl border-brand-sky/40 bg-white text-brand-navy hover:bg-brand-sky/15 disabled:opacity-40"
+                className="static size-10 translate-y-0 rounded-sm border-brand-sky/40 bg-white text-brand-navy hover:bg-brand-sky/15 disabled:opacity-40"
               />
             </div>
 
@@ -122,7 +122,7 @@ export function KioskCarousel() {
                   aria-selected={current === index}
                   aria-label={`نمایش ${slide.name}`}
                   className={cn(
-                    "h-2.5 rounded-full transition-all",
+                    "h-2.5 rounded-sm transition-all",
                     current === index
                       ? "w-8 bg-brand-orange"
                       : "w-2.5 bg-brand-navy/20 hover:bg-brand-sky/60"

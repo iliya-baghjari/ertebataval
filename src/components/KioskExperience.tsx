@@ -44,7 +44,7 @@ function ExperienceCanvas() {
   if (!Scene) {
     return (
       <div className="flex h-full min-h-[420px] items-center justify-center">
-        <div className="h-[65%] w-[34%] max-w-[200px] animate-pulse rounded-2xl bg-brand-navy/10" />
+        <div className="h-[65%] w-[34%] max-w-[200px] animate-pulse rounded-sm bg-brand-navy/10" />
       </div>
     );
   }
