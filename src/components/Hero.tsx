@@ -30,11 +30,11 @@ export function Hero() {
     <section id="top" className="relative overflow-hidden bg-white pt-16 md:pt-20">
       <div
         aria-hidden
-        className="pointer-events-none absolute top-[22%] right-[46%] hidden h-36 w-36 rounded-sm border-[9px] border-brand-orange/70 border-b-transparent border-l-transparent lg:block"
+        className="pointer-events-none absolute top-[22%] right-[46%] hidden h-36 w-36 rounded-md border-[9px] border-brand-orange/70 border-b-transparent border-l-transparent lg:block"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute bottom-[10%] left-[4%] hidden h-44 w-44 rounded-sm border-[10px] border-brand-sky/40 border-t-transparent border-r-transparent md:block"
+        className="pointer-events-none absolute bottom-[10%] left-[4%] hidden h-44 w-44 rounded-md border-[10px] border-brand-sky/40 border-t-transparent border-r-transparent md:block"
       />
 
       <div className="relative mx-auto grid min-h-[calc(100svh-5rem)] max-w-6xl items-center gap-10 px-5 py-10 md:grid-cols-2 md:gap-8 md:px-8 md:py-14">
@@ -44,7 +44,7 @@ export function Hero() {
             <br />
             <span className="inline-flex items-center gap-3">
               <span className="text-brand-orange">اول</span>
-              <span className="inline-flex size-10 items-center justify-center rounded-sm border border-brand-navy/10 bg-white text-brand-navy shadow-sm sm:size-11">
+              <span className="inline-flex size-10 items-center justify-center rounded-md border border-brand-navy/10 bg-white text-brand-navy shadow-sm sm:size-11">
                 <ArrowDownLeft className="size-5" />
               </span>
             </span>
@@ -67,7 +67,7 @@ export function Hero() {
             <Button
               asChild
               size="lg"
-              className="h-12 rounded-sm bg-brand-orange px-6 text-sm font-semibold text-white hover:bg-brand-orange/90"
+              className="h-12 rounded-md bg-brand-orange px-6 text-sm font-semibold text-white hover:bg-brand-orange/90"
             >
               <a href="#products">مشاهده محصولات</a>
             </Button>
@@ -75,7 +75,7 @@ export function Hero() {
               asChild
               variant="secondary"
               size="lg"
-              className="h-12 rounded-sm bg-brand-navy/6 px-6 text-sm font-semibold text-brand-navy hover:bg-brand-navy/10"
+              className="h-12 rounded-md bg-brand-navy/6 px-6 text-sm font-semibold text-brand-navy hover:bg-brand-navy/10"
             >
               <a href="#experience">نمای سه‌بعدی</a>
             </Button>
@@ -88,7 +88,7 @@ export function Hero() {
             {featureTags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-sm border border-brand-navy/10 bg-white px-3 py-1.5 text-xs font-medium text-brand-navy/65"
+                className="rounded-md border border-brand-navy/10 bg-white px-3 py-1.5 text-xs font-medium text-brand-navy/65"
               >
                 {tag}
               </span>
@@ -100,7 +100,7 @@ export function Hero() {
           className="animate-fade relative grid grid-cols-[1fr_0.42fr] items-end gap-3 md:gap-4"
           style={{ animationDelay: "140ms" }}
         >
-          <div className="relative overflow-hidden rounded-sm bg-[#f4f7fb]">
+          <div className="relative overflow-hidden rounded-md bg-[#f4f7fb]">
             <Image
               src={primary.src}
               alt={primary.alt}
@@ -116,7 +116,7 @@ export function Hero() {
             {thumbs.map((image, index) => (
               <div
                 key={image.src}
-                className="relative overflow-hidden rounded-sm bg-[#f4f7fb]"
+                className="relative overflow-hidden rounded-md bg-[#f4f7fb]"
                 style={{ animationDelay: `${180 + index * 80}ms` }}
               >
                 <Image

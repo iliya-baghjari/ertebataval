@@ -50,7 +50,7 @@ export function Products() {
                 className="grid items-center gap-8 md:grid-cols-2 md:gap-14"
               >
                 <div className={reversed ? "md:order-2" : undefined}>
-                  <div className="relative overflow-hidden rounded-sm bg-[linear-gradient(160deg,#f8fbff,#d7eaf7)] ring-1 ring-brand-sky/25">
+                  <div className="relative overflow-hidden rounded-md bg-[linear-gradient(160deg,#f8fbff,#d7eaf7)] ring-1 ring-brand-sky/25">
                     <div
                       aria-hidden
                       className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-brand-orange via-brand-sky to-brand-navy"

@@ -78,7 +78,7 @@ export function KioskScene({ onError }: KioskSceneProps) {
           />
         </Canvas>
       </CanvasErrorBoundary>
-      <p className="pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-sm bg-brand-navy/75 px-3 py-1 text-[11px] tracking-wide text-white/90 backdrop-blur-sm">
+      <p className="pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-md bg-brand-navy/75 px-3 py-1 text-[11px] tracking-wide text-white/90 backdrop-blur-sm">
         بکشید تا بچرخد · ← ۳۶۰° →
       </p>
     </div>
