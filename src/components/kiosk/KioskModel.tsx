@@ -27,16 +27,14 @@ export function KioskModel({
     texture.needsUpdate = true;
   }, [texture]);
 
-  useFrame((state) => {
+  useFrame((_, delta) => {
     if (!group.current) return;
-    const t = state.clock.getElapsedTime();
-    group.current.rotation.y = Math.sin(t * 0.25) * 0.15;
-    // Keep vertical bob tiny so the screen top stays inside the frame
-    group.current.position.y = -1.12 + Math.sin(t * 0.55) * 0.02;
+    // Gentle continuous Y-axis spin
+    group.current.rotation.y += delta * 0.28;
   });
 
   return (
-    <group ref={group} position={[0, -1.12, 0]} scale={0.98}>
+    <group ref={group} position={[0, -1.15, 0]} scale={0.95}>
       <RoundedBox
         args={[0.72, 1.55, 0.48]}
         radius={0.04}
@@ -70,13 +68,13 @@ export function KioskModel({
 
       <group position={[0.24, 1.72, 0.12]} rotation={[-0.35, 0.2, 0.08]}>
         <RoundedBox args={[0.14, 0.22, 0.05]} radius={0.015} smoothness={3}>
-          <meshStandardMaterial color="#f27a1a" roughness={0.45} metalness={0.2} />
+          <meshStandardMaterial color="#f07818" roughness={0.45} metalness={0.2} />
         </RoundedBox>
         <mesh position={[0, 0.04, 0.028]}>
           <planeGeometry args={[0.1, 0.08]} />
           <meshStandardMaterial
             color="#111827"
-            emissive="#1f6feb"
+            emissive="#5eb8ef"
             emissiveIntensity={0.25}
           />
         </mesh>
@@ -107,11 +105,6 @@ export function KioskModel({
       <mesh position={[0, 2.92, 0.025]}>
         <circleGeometry args={[0.015, 16]} />
         <meshStandardMaterial color="#333333" />
-      </mesh>
-
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]} receiveShadow>
-        <circleGeometry args={[0.85, 48]} />
-        <meshStandardMaterial color="#9aa6b5" transparent opacity={0.28} />
       </mesh>
     </group>
   );

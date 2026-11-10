@@ -167,10 +167,9 @@
 
 .hero-atmosphere {
   background:
-    radial-gradient(ellipse 70% 55% at 20% 30%, rgba(240, 120, 24, 0.18), transparent 55%),
-    radial-gradient(ellipse 75% 60% at 85% 20%, rgba(94, 184, 239, 0.28), transparent 50%),
-    radial-gradient(ellipse 50% 40% at 60% 90%, rgba(11, 45, 92, 0.1), transparent 55%),
-    linear-gradient(160deg, #f8fbff 0%, #eaf4fb 42%, #dceef8 100%);
+    radial-gradient(ellipse 55% 45% at 78% 28%, rgba(94, 184, 239, 0.22), transparent 55%),
+    radial-gradient(ellipse 40% 35% at 18% 72%, rgba(240, 120, 24, 0.12), transparent 50%),
+    linear-gradient(165deg, #f7f9fc 0%, #eef4fa 48%, #e7eef6 100%);
 }
 
 .section-atmosphere {

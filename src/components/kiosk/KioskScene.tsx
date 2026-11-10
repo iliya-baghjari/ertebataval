@@ -7,8 +7,8 @@ import { KioskModel } from "./KioskModel";
 
 function SceneFallback() {
   return (
-    <mesh position={[0, 0.4, 0]}>
-      <boxGeometry args={[0.7, 2.4, 0.45]} />
+    <mesh position={[0, 0.35, 0]}>
+      <boxGeometry args={[0.7, 2.3, 0.45]} />
       <meshStandardMaterial color="#1a1a1a" />
     </mesh>
   );
@@ -40,11 +40,10 @@ type KioskSceneProps = {
 
 export function KioskScene({ onError }: KioskSceneProps) {
   return (
-    <div className="relative h-full min-h-[480px] w-full">
+    <div className="relative h-full min-h-[420px] w-full">
       <CanvasErrorBoundary onError={() => onError?.()}>
         <Canvas
-          // Pull back and look at mid-kiosk so the screen top stays in frame
-          camera={{ position: [2.9, 0.95, 4.35], fov: 36 }}
+          camera={{ position: [2.7, 1.05, 4.1], fov: 34 }}
           dpr={[1, 1.5]}
           gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
           onCreated={({ gl }) => {
@@ -52,31 +51,30 @@ export function KioskScene({ onError }: KioskSceneProps) {
           }}
           className="!bg-transparent touch-none"
         >
-          <ambientLight intensity={0.75} />
-          <directionalLight position={[4, 6, 3]} intensity={1.4} />
-          <directionalLight position={[-3, 2, -2]} intensity={0.4} color="#9ec5ff" />
-          <hemisphereLight args={["#f5f8fc", "#9aa6b5", 0.45]} />
+          <ambientLight intensity={0.8} />
+          <directionalLight position={[4, 7, 3]} intensity={1.35} />
+          <directionalLight position={[-3, 2, -2]} intensity={0.45} color="#5eb8ef" />
+          <hemisphereLight args={["#f8fbff", "#c5d7e8", 0.5]} />
           <Suspense fallback={<SceneFallback />}>
             <KioskModel />
             <ContactShadows
-              position={[0, -1.05, 0]}
-              opacity={0.4}
-              scale={8}
-              blur={2.4}
-              far={4}
+              position={[0, -1.15, 0]}
+              opacity={0.35}
+              scale={9}
+              blur={2.8}
+              far={4.5}
             />
           </Suspense>
           <OrbitControls
             enablePan={false}
             enableZoom={false}
-            minPolarAngle={Math.PI / 3.4}
-            maxPolarAngle={Math.PI / 2.05}
-            target={[0, 0.55, 0]}
+            enableRotate={false}
+            target={[0, 0.45, 0]}
           />
         </Canvas>
       </CanvasErrorBoundary>
-      <p className="pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full bg-white/80 px-3 py-1 text-xs text-brand-navy/70 shadow-sm backdrop-blur-sm">
-        برای چرخش بکشید
+      <p className="pointer-events-none absolute bottom-3 left-1/2 z-10 -translate-x-1/2 rounded-full bg-brand-navy/75 px-3 py-1 text-[11px] tracking-wide text-white/90 backdrop-blur-sm">
+        ← ۳۶۰° →
       </p>
     </div>
   );
