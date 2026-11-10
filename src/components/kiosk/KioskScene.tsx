@@ -49,7 +49,7 @@ export function KioskScene({ onError }: KioskSceneProps) {
           onCreated={({ gl }) => {
             gl.setClearColor(0x000000, 0);
           }}
-          className="!bg-transparent touch-none"
+          className="!bg-transparent"
         >
           <ambientLight intensity={0.8} />
           <directionalLight position={[4, 7, 3]} intensity={1.35} />
@@ -68,13 +68,18 @@ export function KioskScene({ onError }: KioskSceneProps) {
           <OrbitControls
             enablePan={false}
             enableZoom={false}
-            enableRotate={false}
+            enableRotate
+            autoRotate
+            autoRotateSpeed={0.55}
+            minPolarAngle={Math.PI / 3.5}
+            maxPolarAngle={Math.PI / 2.05}
             target={[0, 0.45, 0]}
+            makeDefault
           />
         </Canvas>
       </CanvasErrorBoundary>
-      <p className="pointer-events-none absolute bottom-3 left-1/2 z-10 -translate-x-1/2 rounded-full bg-brand-navy/75 px-3 py-1 text-[11px] tracking-wide text-white/90 backdrop-blur-sm">
-        ← ۳۶۰° →
+      <p className="pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full bg-brand-navy/75 px-3 py-1 text-[11px] tracking-wide text-white/90 backdrop-blur-sm">
+        بکشید تا بچرخد · ← ۳۶۰° →
       </p>
     </div>
   );

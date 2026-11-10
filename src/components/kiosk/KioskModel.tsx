@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
 import { RoundedBox, useTexture } from "@react-three/drei";
 import type { Group } from "three";
 import { ClampToEdgeWrapping, SRGBColorSpace } from "three";
@@ -26,12 +25,6 @@ export function KioskModel({
     texture.offset.set(0.29, 0.28);
     texture.needsUpdate = true;
   }, [texture]);
-
-  useFrame((_, delta) => {
-    if (!group.current) return;
-    // Gentle continuous Y-axis spin
-    group.current.rotation.y += delta * 0.28;
-  });
 
   return (
     <group ref={group} position={[0, -1.15, 0]} scale={0.95}>
