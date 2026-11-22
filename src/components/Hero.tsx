@@ -7,26 +7,7 @@ import { Button } from "@/components/ui/button";
 
 const featureTags = ["لمسی عمودی", "پرداخت یکپارچه", "استقرار سریع", "طراحی صنعتی"];
 
-const heroImages = [
-  {
-    src: "/products/0a4ee4ba-5a4b-4890-9384-d4f8e333a071.jpg",
-    alt: "کیوسک ایستاده ارتباط اول",
-    primary: true,
-  },
-  {
-    src: "/products/0cbba622-79db-4a7b-93fa-7bef91c57ace.jpg",
-    alt: "ایستگاه خدماتی ارتباط اول",
-  },
-  {
-    src: "/products/37f7bee5-77d3-4487-b1e7-35e333c37019.jpg",
-    alt: "ترمینال پرداخت ارتباط اول",
-  },
-];
-
 export function Hero() {
-  const primary = heroImages[0];
-  const thumbs = heroImages.slice(1);
-
   return (
     <section id="top" className="relative overflow-hidden bg-white pt-16 md:pt-20">
       <div
@@ -38,7 +19,7 @@ export function Hero() {
         className="pointer-events-none absolute bottom-[10%] left-[4%] hidden h-44 w-44 rounded-md border-[10px] border-brand-sky/40 border-t-transparent border-r-transparent md:block"
       />
 
-      <div className="relative mx-auto grid min-h-[calc(100svh-5rem)] max-w-6xl items-center gap-8 px-5 py-8 md:grid-cols-[0.9fr_1.15fr] md:gap-6 md:px-8 md:py-10">
+      <div className="relative mx-auto grid min-h-[calc(100svh-5rem)] max-w-6xl items-center gap-8 px-5 py-8 md:grid-cols-[0.95fr_1.05fr] md:gap-4 md:px-8 md:py-10">
         <div className="relative z-10 max-w-xl space-y-6 md:space-y-7">
           <p className="animate-rise font-heading text-4xl font-extrabold leading-[1.15] tracking-tight text-brand-navy sm:text-5xl md:text-6xl lg:text-[4.1rem]">
             ارتباط
@@ -98,38 +79,25 @@ export function Hero() {
         </div>
 
         <div
-          className="animate-fade relative grid grid-cols-[1fr_0.48fr] items-end gap-3 md:gap-4"
+          className="animate-fade relative flex min-h-[420px] items-end justify-center md:min-h-[560px]"
           style={{ animationDelay: "140ms" }}
         >
-          <div className="relative overflow-hidden rounded-md bg-[#f4f7fb]">
-            <Image
-              src={primary.src}
-              alt={primary.alt}
-              width={1000}
-              height={1280}
-              priority
-              className="mx-auto h-auto w-full max-h-[78vh] object-contain p-2 md:p-3"
-              sizes="(max-width: 768px) 75vw, 48vw"
+          <div className="relative flex w-full max-w-[460px] flex-col items-center md:max-w-[520px]">
+            <div className="animate-drift hero-kiosk-float relative z-10 w-full">
+              <Image
+                src="/products/kiosk-hero.png"
+                alt="کیوسک ایستاده ارتباط اول"
+                width={500}
+                height={500}
+                priority
+                className="mx-auto h-auto w-full object-contain"
+                sizes="(max-width: 768px) 85vw, 42vw"
+              />
+            </div>
+            <div
+              aria-hidden
+              className="animate-float-shadow pointer-events-none absolute bottom-2 left-1/2 z-0 h-5 w-[58%] -translate-x-1/2 rounded-[100%] bg-brand-navy/40 blur-md"
             />
-          </div>
-
-          <div className="flex flex-col gap-3 md:gap-4">
-            {thumbs.map((image, index) => (
-              <div
-                key={image.src}
-                className="relative overflow-hidden rounded-md bg-[#f4f7fb]"
-                style={{ animationDelay: `${180 + index * 80}ms` }}
-              >
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  width={520}
-                  height={640}
-                  className="h-auto w-full object-contain p-1.5 md:p-2"
-                  sizes="(max-width: 768px) 32vw, 18vw"
-                />
-              </div>
-            ))}
           </div>
         </div>
       </div>
