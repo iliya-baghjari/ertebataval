@@ -87,10 +87,10 @@ export function Hero() {
               <Image
                 src="/products/kiosk-hero.png"
                 alt="کیوسک ایستاده ارتباط اول"
-                width={500}
-                height={500}
+                width={654}
+                height={2037}
                 priority
-                className="mx-auto h-auto w-full object-contain"
+                className="mx-auto h-auto w-full max-h-[78vh] object-contain"
                 sizes="(max-width: 768px) 85vw, 42vw"
               />
             </div>
