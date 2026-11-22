@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowDownLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -37,7 +38,7 @@ export function Hero() {
         className="pointer-events-none absolute bottom-[10%] left-[4%] hidden h-44 w-44 rounded-md border-[10px] border-brand-sky/40 border-t-transparent border-r-transparent md:block"
       />
 
-      <div className="relative mx-auto grid min-h-[calc(100svh-5rem)] max-w-6xl items-center gap-10 px-5 py-10 md:grid-cols-2 md:gap-8 md:px-8 md:py-14">
+      <div className="relative mx-auto grid min-h-[calc(100svh-5rem)] max-w-6xl items-center gap-8 px-5 py-8 md:grid-cols-[0.9fr_1.15fr] md:gap-6 md:px-8 md:py-10">
         <div className="relative z-10 max-w-xl space-y-6 md:space-y-7">
           <p className="animate-rise font-heading text-4xl font-extrabold leading-[1.15] tracking-tight text-brand-navy sm:text-5xl md:text-6xl lg:text-[4.1rem]">
             ارتباط
@@ -77,7 +78,7 @@ export function Hero() {
               size="lg"
               className="h-12 rounded-md bg-brand-navy/6 px-6 text-sm font-semibold text-brand-navy hover:bg-brand-navy/10"
             >
-              <a href="#experience">نمای سه‌بعدی</a>
+              <Link href="/farakhwan">شرکت در فراخوان</Link>
             </Button>
           </div>
 
@@ -97,22 +98,22 @@ export function Hero() {
         </div>
 
         <div
-          className="animate-fade relative grid grid-cols-[1fr_0.42fr] items-end gap-3 md:gap-4"
+          className="animate-fade relative grid grid-cols-[1fr_0.48fr] items-end gap-3 md:gap-4"
           style={{ animationDelay: "140ms" }}
         >
           <div className="relative overflow-hidden rounded-md bg-[#f4f7fb]">
             <Image
               src={primary.src}
               alt={primary.alt}
-              width={900}
-              height={1100}
+              width={1000}
+              height={1280}
               priority
-              className="mx-auto h-auto w-full max-h-[62vh] object-contain p-4 md:p-6"
-              sizes="(max-width: 768px) 70vw, 40vw"
+              className="mx-auto h-auto w-full max-h-[78vh] object-contain p-2 md:p-3"
+              sizes="(max-width: 768px) 75vw, 48vw"
             />
           </div>
 
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3 md:gap-4">
             {thumbs.map((image, index) => (
               <div
                 key={image.src}
@@ -122,10 +123,10 @@ export function Hero() {
                 <Image
                   src={image.src}
                   alt={image.alt}
-                  width={420}
-                  height={520}
-                  className="h-auto w-full object-contain p-2 md:p-3"
-                  sizes="(max-width: 768px) 28vw, 14vw"
+                  width={520}
+                  height={640}
+                  className="h-auto w-full object-contain p-1.5 md:p-2"
+                  sizes="(max-width: 768px) 32vw, 18vw"
                 />
               </div>
             ))}

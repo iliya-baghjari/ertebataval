@@ -1,11 +1,13 @@
+import Link from "next/link";
 import { BrandMark } from "@/components/BrandMark";
 
 const footerLinks = [
-  { href: "#gallery", label: "گالری" },
-  { href: "#experience", label: "سه‌بعدی" },
-  { href: "#products", label: "محصولات" },
-  { href: "#about", label: "درباره ما" },
-  { href: "#contact", label: "تماس با ما" },
+  { href: "/#gallery", label: "گالری" },
+  { href: "/#experience", label: "سه‌بعدی" },
+  { href: "/#products", label: "محصولات" },
+  { href: "/farakhwan", label: "شرکت در فراخوان" },
+  { href: "/#about", label: "درباره ما" },
+  { href: "/#contact", label: "تماس با ما" },
 ];
 
 export function Footer() {
@@ -28,13 +30,13 @@ export function Footer() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-10">
           <nav className="flex flex-wrap gap-5 text-sm text-white/70">
             {footerLinks.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 className="transition-colors hover:text-brand-sky"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
           <p className="text-xs text-white/45">
