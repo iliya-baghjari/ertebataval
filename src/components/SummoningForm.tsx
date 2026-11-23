@@ -80,7 +80,7 @@ export function SummoningForm() {
 
   return (
     <section className="bg-[#FAFAFB] py-12 md:py-20">
-      <div className="mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-[0.85fr_1.15fr] md:gap-16 md:px-8">
+      <div className="mx-auto grid max-w-6xl gap-8 px-5 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 md:px-8">
         <div>
           <span className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-navy">
             <span className="size-1.5 rounded-full bg-brand-orange" />

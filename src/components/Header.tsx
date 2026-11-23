@@ -67,12 +67,12 @@ export function Header() {
               <BrandMark size="lg" />
             </Link>
 
-            <nav className="hidden items-center gap-5 lg:flex">
+            <nav className="hidden items-center gap-4 xl:gap-5 lg:flex">
               {links.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-sm font-medium whitespace-nowrap text-[#3A3F47] transition-colors hover:text-brand-navy"
+                  className="text-[13px] font-medium whitespace-nowrap text-[#3A3F47] transition-colors hover:text-brand-navy xl:text-sm"
                 >
                   {link.label}
                 </Link>
@@ -80,11 +80,11 @@ export function Header() {
             </nav>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <Button
               asChild
               size="lg"
-              className="hidden h-10 rounded-lg bg-brand-navy px-5 text-sm font-bold text-white hover:bg-brand-navy/90 md:inline-flex"
+              className="hidden h-10 rounded-lg bg-brand-navy px-4 text-sm font-bold text-white hover:bg-brand-navy/90 sm:inline-flex sm:px-5"
             >
               <Link href="/summoning">ثبت سفارش</Link>
             </Button>
@@ -101,7 +101,7 @@ export function Header() {
         </div>
 
         {open && (
-          <div className="border-t border-border bg-white px-5 py-4 lg:hidden">
+          <div className="border-t border-border bg-white px-4 py-4 sm:px-5 lg:hidden">
             <nav className="flex flex-col gap-2">
               {links.map((link) => (
                 <Link

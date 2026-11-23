@@ -6,7 +6,7 @@ export function CtaBand() {
     <section className="relative overflow-hidden bg-brand-navy py-12 md:py-14">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-brand-orange"
+        className="pointer-events-none absolute inset-y-0 right-0 w-1 bg-brand-orange"
       />
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-center gap-5 px-5 text-center md:flex-row md:gap-8 md:px-8 md:text-start">
         <h3 className="font-heading text-lg font-extrabold leading-8 text-white sm:text-2xl sm:leading-normal">

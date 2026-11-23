@@ -31,12 +31,59 @@ const highlights = [
   },
 ];
 
+function HighlightGrid() {
+  return (
+    <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+      {highlights.map((item) => (
+        <div
+          key={item.title}
+          className="rounded-xl border border-[#E6EBF2] bg-white p-3.5 sm:p-4"
+        >
+          <div className="inline-flex size-9 items-center justify-center rounded-lg bg-brand-navy/8 text-brand-navy">
+            <item.icon className="size-5" strokeWidth={2.1} />
+          </div>
+          <h3 className="mt-3 font-heading text-sm font-extrabold text-[#1C1F24]">
+            {item.title}
+          </h3>
+          <p className="mt-1.5 text-[13px] leading-7 text-[#666]">{item.body}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function DashboardPreview() {
+  return (
+    <div className="relative">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -inset-3 rounded-[28px] bg-[radial-gradient(ellipse_at_center,rgba(41,92,171,0.16),transparent_70%)] sm:-inset-4"
+      />
+      <div className="relative overflow-hidden rounded-2xl border border-[#D7DEE8] bg-white p-1.5 shadow-[0_24px_60px_-28px_rgba(20,25,60,0.45)] sm:p-2 md:p-3">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-[#EEF2F7]">
+          <Image
+            src="/products/admin-panel-hq.jpg"
+            alt="پنل مدیریت کیوسک ارتباط اول — نمای کلی داده‌ها و ناوگان"
+            fill
+            className="object-cover object-top"
+            sizes="(max-width: 1024px) 100vw, 48vw"
+            priority={false}
+          />
+        </div>
+      </div>
+      <p className="mt-3 px-2 text-center text-xs leading-6 text-[#8890A2]">
+        نمایی از داشبورد عملیاتی مدیریت کیوسک‌های دیجیتال همراه اول
+      </p>
+    </div>
+  );
+}
+
 export function AdminPanel() {
   return (
-    <section id="admin" className="bg-[#F8F9FA] py-16 md:py-20">
+    <section id="admin" className="bg-[#F8F9FA] py-14 md:py-20">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
-          <div className="order-1">
+        <div className="grid items-start gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
+          <div>
             <span className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-navy">
               <span className="size-1.5 rounded-full bg-brand-orange" />
               پنل مدیریت ارتباط اول
@@ -50,53 +97,27 @@ export function AdminPanel() {
               دقیق‌تری برای توسعه خدمات غیرحضوری همراه اول بگیرد.
             </p>
 
-            <div className="mt-8 grid gap-3 sm:grid-cols-2 sm:gap-4">
-              {highlights.map((item) => (
-                <div
-                  key={item.title}
-                  className="rounded-xl border border-[#E6EBF2] bg-white p-3.5 sm:p-4"
-                >
-                  <div className="inline-flex size-9 items-center justify-center rounded-lg bg-brand-navy/8 text-brand-navy">
-                    <item.icon className="size-5" strokeWidth={2.1} />
-                  </div>
-                  <h3 className="mt-3 font-heading text-sm font-extrabold text-[#1C1F24]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-[13px] leading-7 text-[#666]">
-                    {item.body}
-                  </p>
-                </div>
-              ))}
+            <div className="mt-8 hidden lg:block">
+              <HighlightGrid />
+              <Button
+                asChild
+                className="mt-8 h-11 rounded-lg bg-brand-navy px-6 text-sm font-bold text-white hover:bg-brand-navy/90"
+              >
+                <Link href="/#contact">مشاوره درباره پنل مدیریت</Link>
+              </Button>
             </div>
+          </div>
 
+          <DashboardPreview />
+
+          <div className="lg:hidden">
+            <HighlightGrid />
             <Button
               asChild
               className="mt-8 h-11 w-full rounded-lg bg-brand-navy px-6 text-sm font-bold text-white hover:bg-brand-navy/90 sm:w-auto"
             >
               <Link href="/#contact">مشاوره درباره پنل مدیریت</Link>
             </Button>
-          </div>
-
-          <div className="relative order-2">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -inset-3 rounded-[28px] bg-[radial-gradient(ellipse_at_center,rgba(41,92,171,0.16),transparent_70%)] sm:-inset-4"
-            />
-            <div className="relative overflow-hidden rounded-2xl border border-[#D7DEE8] bg-white p-1.5 shadow-[0_24px_60px_-28px_rgba(20,25,60,0.45)] sm:p-2 md:p-3">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-[#EEF2F7]">
-                <Image
-                  src="/products/admin-panel-hq.jpg"
-                  alt="پنل مدیریت کیوسک ارتباط اول — نمای کلی داده‌ها و ناوگان"
-                  fill
-                  className="object-cover object-top"
-                  sizes="(max-width: 1024px) 100vw, 48vw"
-                  priority={false}
-                />
-              </div>
-            </div>
-            <p className="mt-3 px-2 text-center text-xs leading-6 text-[#8890A2]">
-              نمایی از داشبورد عملیاتی مدیریت کیوسک‌های دیجیتال همراه اول
-            </p>
           </div>
         </div>
       </div>

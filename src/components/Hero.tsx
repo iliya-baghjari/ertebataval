@@ -27,14 +27,14 @@ export function Hero() {
       />
 
       <div className="relative mx-auto max-w-6xl px-5 md:px-8">
-        <div className="grid items-center gap-8 py-10 md:grid-cols-[1.05fr_0.95fr] md:gap-8 md:py-16 lg:py-20">
-          <div className="order-2 space-y-5 md:order-1 md:space-y-6">
+        <div className="grid items-center gap-8 py-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:py-20">
+          <div className="order-2 space-y-5 md:space-y-6 lg:order-1">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/8 px-4 py-1.5 text-[13px] font-semibold text-[#C7CCD4]">
               <span className="size-1.5 rounded-full bg-brand-orange" />
               ارتباط اول
             </span>
 
-            <h1 className="animate-rise font-heading text-[1.55rem] font-extrabold leading-[1.5] tracking-tight sm:text-4xl sm:leading-[1.4] md:text-[2.35rem]">
+            <h1 className="animate-rise font-heading text-[1.55rem] font-extrabold leading-[1.5] tracking-tight sm:text-3xl sm:leading-[1.4] lg:text-[2.35rem]">
               کیوسک‌های دیجیتال همراه اول؛ گامی در مسیر توسعه خدمات هوشمند و
               غیرحضوری
             </h1>
@@ -81,18 +81,18 @@ export function Hero() {
           </div>
 
           <div
-            className="animate-fade relative order-1 flex min-h-[280px] items-end justify-center sm:min-h-[340px] md:order-2 md:min-h-[460px]"
+            className="animate-fade relative order-1 flex min-h-[280px] items-end justify-center sm:min-h-[360px] lg:order-2 lg:min-h-[460px]"
             style={{ animationDelay: "120ms" }}
           >
-            <div className="animate-drift relative w-full max-w-[280px] sm:max-w-[420px] md:max-w-[480px]">
+            <div className="animate-drift relative w-full max-w-[280px] sm:max-w-[360px] lg:max-w-[480px]">
               <Image
                 src="/products/kiosk-hero.png"
                 alt="کیوسک دیجیتال همراه اول — ارتباط اول"
                 width={654}
                 height={2037}
                 priority
-                className="mx-auto h-auto w-full max-h-[52vh] object-contain drop-shadow-[0_12px_28px_rgba(255,255,255,0.22)] drop-shadow-[0_4px_14px_rgba(94,184,239,0.2)] sm:max-h-[70vh]"
-                sizes="(max-width: 640px) 75vw, (max-width: 768px) 85vw, 42vw"
+                className="mx-auto h-auto w-full max-h-[52vh] object-contain drop-shadow-[0_12px_28px_rgba(255,255,255,0.22)] drop-shadow-[0_4px_14px_rgba(94,184,239,0.2)] sm:max-h-[60vh] lg:max-h-[70vh]"
+                sizes="(max-width: 1024px) 70vw, 42vw"
               />
             </div>
           </div>
