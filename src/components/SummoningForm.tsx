@@ -9,10 +9,10 @@ import { Textarea } from "@/components/ui/textarea";
 type Status = "idle" | "sending" | "sent" | "error";
 
 type FormState = {
-  officeCode: string;
-  officeName: string;
   managerName: string;
-  managerNationalId: string;
+  contactPhone: string;
+  nationalId: string;
+  counterOfficeCode: string;
   hamrahAgencyCode: string;
   province: string;
   city: string;
@@ -23,10 +23,10 @@ type FormState = {
 };
 
 const emptyForm: FormState = {
-  officeCode: "",
-  officeName: "",
   managerName: "",
-  managerNationalId: "",
+  contactPhone: "",
+  nationalId: "",
+  counterOfficeCode: "",
   hamrahAgencyCode: "",
   province: "",
   city: "",
@@ -37,10 +37,10 @@ const emptyForm: FormState = {
 };
 
 const requiredFields: (keyof FormState)[] = [
-  "officeCode",
-  "officeName",
   "managerName",
-  "managerNationalId",
+  "contactPhone",
+  "nationalId",
+  "counterOfficeCode",
   "province",
   "city",
   "address",
@@ -92,8 +92,8 @@ export function SummoningForm() {
             اطلاعات دفتر و نمایندگی
           </h1>
           <p className="mt-4 max-w-md text-[15px] leading-8 text-[#555B63]">
-            مشخصات دفتر و مدیر دفتر را وارد کنید تا درخواست شما در فراخوان ثبت
-            شود و برای هماهنگی استقرار کیوسک با شما تماس گرفته شود.
+            مشخصات مدیر و دفتر پیشخوان را وارد کنید تا درخواست اعتبارسنجی شما
+            ثبت شود.
           </p>
           <ul className="mt-8 space-y-3 text-sm leading-7 text-[#2C313A]">
             <li className="flex gap-2">
@@ -106,7 +106,7 @@ export function SummoningForm() {
             </li>
             <li className="flex gap-2">
               <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-navy" />
-              پیگیری از طریق تلفن دفتر و همراه مدیر
+              پیگیری از طریق شماره تماس و همراه مدیر
             </li>
           </ul>
         </div>
@@ -116,61 +116,62 @@ export function SummoningForm() {
           className="space-y-5 rounded-2xl border border-[#EDF0F6] bg-white p-6 md:p-8"
           noValidate
         >
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="officeCode">کد دفتر</Label>
-              <Input
-                id="officeCode"
-                name="officeCode"
-                value={form.officeCode}
-                onChange={(event) => updateField("officeCode", event.target.value)}
-                placeholder="کد دفتر"
-                className="h-10 rounded-lg bg-[#FAFAFB]"
-                dir="ltr"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="officeName">نام دفتر</Label>
-              <Input
-                id="officeName"
-                name="officeName"
-                value={form.officeName}
-                onChange={(event) => updateField("officeName", event.target.value)}
-                placeholder="نام دفتر"
-                className="h-10 rounded-lg bg-[#FAFAFB]"
-              />
-            </div>
+          <div className="space-y-2">
+            <Label htmlFor="managerName">نام و نام خانوادگی مدیر دفتر</Label>
+            <Input
+              id="managerName"
+              name="managerName"
+              value={form.managerName}
+              onChange={(event) => updateField("managerName", event.target.value)}
+              placeholder="نام و نام خانوادگی"
+              className="h-10 rounded-lg bg-[#FAFAFB]"
+              autoComplete="name"
+            />
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="managerName">نام و نام خانوادگی مدیر دفتر</Label>
-              <Input
-                id="managerName"
-                name="managerName"
-                value={form.managerName}
-                onChange={(event) => updateField("managerName", event.target.value)}
-                placeholder="نام و نام خانوادگی"
-                className="h-10 rounded-lg bg-[#FAFAFB]"
-                autoComplete="name"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="managerNationalId">کد ملی مدیر دفتر</Label>
-              <Input
-                id="managerNationalId"
-                name="managerNationalId"
-                value={form.managerNationalId}
-                onChange={(event) =>
-                  updateField("managerNationalId", event.target.value)
-                }
-                placeholder="۱۰ رقم"
-                className="h-10 rounded-lg bg-[#FAFAFB]"
-                inputMode="numeric"
-                maxLength={10}
-                dir="ltr"
-              />
-            </div>
+          <div className="space-y-2">
+            <Label htmlFor="contactPhone">شماره تماس</Label>
+            <Input
+              id="contactPhone"
+              name="contactPhone"
+              type="tel"
+              value={form.contactPhone}
+              onChange={(event) => updateField("contactPhone", event.target.value)}
+              placeholder="شماره تماس"
+              className="h-10 rounded-lg bg-[#FAFAFB]"
+              autoComplete="tel"
+              dir="ltr"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="nationalId">کد ملی</Label>
+            <Input
+              id="nationalId"
+              name="nationalId"
+              value={form.nationalId}
+              onChange={(event) => updateField("nationalId", event.target.value)}
+              placeholder="۱۰ رقم"
+              className="h-10 rounded-lg bg-[#FAFAFB]"
+              inputMode="numeric"
+              maxLength={10}
+              dir="ltr"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="counterOfficeCode">کد دفتر پیشخوان</Label>
+            <Input
+              id="counterOfficeCode"
+              name="counterOfficeCode"
+              value={form.counterOfficeCode}
+              onChange={(event) =>
+                updateField("counterOfficeCode", event.target.value)
+              }
+              placeholder="کد دفتر پیشخوان"
+              className="h-10 rounded-lg bg-[#FAFAFB]"
+              dir="ltr"
+            />
           </div>
 
           <div className="space-y-2">
@@ -228,35 +229,34 @@ export function SummoningForm() {
             />
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="postalCode">کد پستی</Label>
-              <Input
-                id="postalCode"
-                name="postalCode"
-                value={form.postalCode}
-                onChange={(event) => updateField("postalCode", event.target.value)}
-                placeholder="۱۰ رقم"
-                className="h-10 rounded-lg bg-[#FAFAFB]"
-                inputMode="numeric"
-                maxLength={10}
-                dir="ltr"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="officePhone">تلفن ثابت دفتر</Label>
-              <Input
-                id="officePhone"
-                name="officePhone"
-                type="tel"
-                value={form.officePhone}
-                onChange={(event) => updateField("officePhone", event.target.value)}
-                placeholder="۰۲۱xxxxxxx"
-                className="h-10 rounded-lg bg-[#FAFAFB]"
-                autoComplete="tel"
-                dir="ltr"
-              />
-            </div>
+          <div className="space-y-2">
+            <Label htmlFor="postalCode">کد پستی</Label>
+            <Input
+              id="postalCode"
+              name="postalCode"
+              value={form.postalCode}
+              onChange={(event) => updateField("postalCode", event.target.value)}
+              placeholder="۱۰ رقم"
+              className="h-10 rounded-lg bg-[#FAFAFB]"
+              inputMode="numeric"
+              maxLength={10}
+              dir="ltr"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="officePhone">تلفن ثابت دفتر</Label>
+            <Input
+              id="officePhone"
+              name="officePhone"
+              type="tel"
+              value={form.officePhone}
+              onChange={(event) => updateField("officePhone", event.target.value)}
+              placeholder="۰۲۱xxxxxxx"
+              className="h-10 rounded-lg bg-[#FAFAFB]"
+              autoComplete="tel"
+              dir="ltr"
+            />
           </div>
 
           <div className="space-y-2">
@@ -282,7 +282,7 @@ export function SummoningForm() {
           )}
           {status === "sent" && (
             <p className="text-sm font-medium text-brand-navy" role="status">
-              درخواست شما در فراخوان ثبت شد؛ به‌زودی با شما تماس می‌گیریم.
+              درخواست اعتبارسنجی شما ثبت شد؛ به‌زودی با شما تماس می‌گیریم.
             </p>
           )}
 
@@ -293,7 +293,7 @@ export function SummoningForm() {
             disabled={status === "sending"}
             onClick={sendOrder}
           >
-            {status === "sending" ? "در حال ثبت…" : "ثبت درخواست فراخوان"}
+            {status === "sending" ? "در حال ثبت…" : "ثبت درخواست اعتبارسنجی"}
           </Button>
         </form>
       </div>
