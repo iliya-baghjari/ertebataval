@@ -3,11 +3,9 @@ import { Clock3, Mail, MapPin, Phone } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
 
 const footerLinks = [
-  { href: "/#products", label: "محصولات" },
-  { href: "/#solutions", label: "راهکارها" },
-  { href: "/#experience", label: "سه‌بعدی" },
-  { href: "/#about", label: "درباره ما" },
   { href: "/farakhwan", label: "شرکت در فراخوان" },
+  { href: "/#gallery", label: "گالری" },
+  { href: "/#about", label: "درباره ما" },
   { href: "/#contact", label: "تماس با ما" },
 ];
 

@@ -28,7 +28,7 @@ const products = [
 
 export function Products() {
   return (
-    <section id="products" className="bg-white py-16 md:py-20">
+    <section id="gallery" className="bg-white py-16 md:py-20">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="mb-10 flex flex-col items-center gap-2 text-center">
           <span className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-navy">

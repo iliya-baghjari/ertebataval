@@ -8,12 +8,10 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { href: "/#products", label: "محصولات" },
-  { href: "/#solutions", label: "راهکارها" },
-  { href: "/#experience", label: "سه‌بعدی" },
+  { href: "/farakhwan", label: "شرکت در فراخوان" },
+  { href: "/#gallery", label: "گالری" },
   { href: "/#about", label: "درباره ما" },
-  { href: "/farakhwan", label: "فراخوان" },
-  { href: "/#contact", label: "تماس" },
+  { href: "/#contact", label: "تماس با ما" },
 ];
 
 export function Header() {

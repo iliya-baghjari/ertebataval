@@ -61,7 +61,7 @@ export function Hero() {
                 size="lg"
                 className="h-12 rounded-lg bg-brand-navy px-6 text-sm font-bold text-white hover:bg-brand-navy/90"
               >
-                <a href="#products">مشاهده محصولات</a>
+                <a href="#gallery">مشاهده محصولات</a>
               </Button>
               <Button
                 asChild
