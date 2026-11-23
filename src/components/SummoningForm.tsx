@@ -3,84 +3,56 @@
 import { FormEvent, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { FloatingField } from "@/components/ui/floating-field";
+import {
+  EMPTY_SUMMONING_FORM,
+  SUMMONING_USER_MESSAGES,
+  submitSummoningRequest,
+  type SummoningFormValues,
+} from "@/lib/summoning/client";
 
-type Status = "idle" | "sending" | "sent" | "error";
-
-type FormState = {
-  managerName: string;
-  contactPhone: string;
-  nationalId: string;
-  counterOfficeCode: string;
-  hamrahAgencyCode: string;
-  province: string;
-  city: string;
-  postalCode: string;
-  officePhone: string;
-  managerMobile: string;
-  address: string;
-};
-
-const emptyForm: FormState = {
-  managerName: "",
-  contactPhone: "",
-  nationalId: "",
-  counterOfficeCode: "",
-  hamrahAgencyCode: "",
-  province: "",
-  city: "",
-  postalCode: "",
-  officePhone: "",
-  managerMobile: "",
-  address: "",
-};
-
-const requiredFields: (keyof FormState)[] = [
-  "managerName",
-  "contactPhone",
-  "nationalId",
-  "counterOfficeCode",
-  "province",
-  "city",
-  "postalCode",
-  "officePhone",
-  "managerMobile",
-  "address",
-];
+type Status = "idle" | "sending" | "sent" | "validation_error" | "server_error";
 
 export function SummoningForm() {
   const [status, setStatus] = useState<Status>("idle");
-  const [form, setForm] = useState<FormState>(emptyForm);
+  const [message, setMessage] = useState("");
+  const [form, setForm] = useState<SummoningFormValues>({
+    ...EMPTY_SUMMONING_FORM,
+  });
 
-  function updateField<K extends keyof FormState>(key: K, value: FormState[K]) {
+  function updateField<K extends keyof SummoningFormValues>(
+    key: K,
+    value: SummoningFormValues[K]
+  ) {
     setForm((current) => ({ ...current, [key]: value }));
-    if (status === "error" || status === "sent") {
+    if (status !== "idle" && status !== "sending") {
       setStatus("idle");
+      setMessage("");
     }
   }
 
   async function sendOrder() {
-    const missing = requiredFields.some((key) => !form[key].trim());
-    if (missing) {
-      setStatus("error");
+    if (status === "sending") return;
+
+    setStatus("sending");
+    setMessage("");
+
+    const result = await submitSummoningRequest(form);
+
+    if (result.status === "success") {
+      setStatus("sent");
+      setMessage(SUMMONING_USER_MESSAGES.success);
+      setForm({ ...EMPTY_SUMMONING_FORM });
       return;
     }
 
-    setStatus("sending");
-    try {
-      const response = await fetch("/api/summoning", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-      if (!response.ok) {
-        setStatus("error");
-        return;
-      }
-      setStatus("sent");
-      setForm(emptyForm);
-    } catch {
-      setStatus("error");
+    if (result.status === "validation_error") {
+      setStatus("validation_error");
+      setMessage(result.message);
+      return;
     }
+
+    setStatus("server_error");
+    setMessage(result.message);
   }
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -189,24 +161,22 @@ export function SummoningForm() {
             onValueChange={(value) => updateField("address", value)}
           />
 
-          {status === "error" && (
+          {(status === "validation_error" || status === "server_error") && (
             <p className="text-sm text-destructive" role="alert">
-              ثبت انجام نشد. فیلدهای الزامی را کامل کنید یا دوباره تلاش کنید.
-              فقط کد نمایندگی همراه اول اختیاری است.
+              {message}
             </p>
           )}
           {status === "sent" && (
             <p className="text-sm font-medium text-brand-navy" role="status">
-              درخواست اعتبارسنجی شما ثبت شد؛ به‌زودی با شما تماس می‌گیریم.
+              {message || SUMMONING_USER_MESSAGES.success}
             </p>
           )}
 
           <Button
-            type="button"
+            type="submit"
             size="lg"
             className="h-11 w-full rounded-lg bg-brand-navy px-6 font-bold text-white hover:bg-brand-navy/90 sm:w-auto"
             disabled={status === "sending"}
-            onClick={() => void sendOrder()}
           >
             {status === "sending" ? "در حال ثبت…" : "ثبت درخواست اعتبارسنجی"}
           </Button>

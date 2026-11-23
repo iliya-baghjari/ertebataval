@@ -1,3 +1,5 @@
+import "server-only";
+
 import { readdir, readFile } from "node:fs/promises";
 import { PGlite } from "@electric-sql/pglite";
 import pg from "pg";
