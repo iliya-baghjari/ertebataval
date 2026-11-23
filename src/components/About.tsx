@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BrandMark } from "@/components/BrandMark";
 import { Button } from "@/components/ui/button";
 
 export function About() {
@@ -10,7 +11,7 @@ export function About() {
           <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#F6F8FB]">
             <Image
               src="/products/hamrah-aval-source.jpg"
-              alt="کیوسک دیجیتال ارتباط اول"
+              alt="کیوسک دیجیتال همراه اول — ارتباط اول"
               fill
               className="object-contain p-6"
               sizes="(max-width: 768px) 100vw, 45vw"
@@ -19,38 +20,39 @@ export function About() {
         </div>
 
         <div>
+          <div className="mb-5">
+            <BrandMark size="md" />
+          </div>
           <span className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-navy">
             <span className="size-1.5 rounded-full bg-brand-orange" />
             درباره ارتباط اول
           </span>
           <h2 className="mt-3 font-heading text-2xl font-extrabold leading-10 tracking-tight text-[#1C1F24] sm:text-[1.75rem]">
-            از ایده تا محصول نهایی
+            توسعه خدمات ارتباطی و دیجیتال
           </h2>
-          <p className="mt-4 text-[15px] leading-8 text-[#555B63]">
-            ارتباط اول سامانه‌های سلف‌سرویس ایستاده می‌سازد؛ برای اپراتورهایی که به
-            پایداری، نمایشگر آماده برند و سخت‌افزار پرداخت مقاوم در لابی‌های واقعی
-            نیاز دارند. کیوسک‌های دیجیتال همراه اول دسترسی به خدمات ارتباطی را
-            سریع‌تر، هوشمندتر و بدون صف‌های طولانی می‌کنند.
-          </p>
-
-          <ul className="mt-6 space-y-3 text-sm text-[#2C313A]">
-            {[
-              "بدنه صنعتی با مدیریت کابل داخلی",
-              "POS، اسکنر و پرینتر در یک سکوی یکپارچه",
-              "پیکربندی، قطعات یدکی و برنامه‌ریزی استقرار محلی",
-            ].map((item) => (
-              <li key={item} className="flex items-start gap-2.5">
-                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-navy" />
-                {item}
-              </li>
-            ))}
-          </ul>
+          <div className="mt-5 space-y-4 text-[15px] leading-8 text-[#555B63]">
+            <p>
+              ارتباط اول با هدف توسعه و گسترش خدمات ارتباطی و دیجیتال، در بستر
+              همکاری با همراه اول و شبکه گسترده دفاتر و نمایندگی‌های خدماتی فعالیت
+              می‌کند.
+            </p>
+            <p>
+              این مجموعه با بهره‌گیری از ظرفیت بیش از ۷۰۰۰ دفتر و نمایندگی فعال، در
+              مسیر توسعه خدمات نوین، هوشمندسازی فرایندها و ایجاد دسترسی آسان‌تر به
+              خدمات ارتباطی برای مشتریان گام برمی‌دارد.
+            </p>
+            <p>
+              کیوسک‌های دیجیتال همراه اول نیز یکی از راهکارهای این مجموعه برای
+              توسعه خدمات غیرحضوری، تسهیل فرایند ارائه خدمات و ایجاد تجربه‌ای
+              سریع‌تر و هوشمندتر برای کاربران است.
+            </p>
+          </div>
 
           <Button
             asChild
-            className="mt-8 h-11 rounded-lg bg-[#1C1F24] px-6 text-sm font-bold text-white hover:bg-black"
+            className="mt-8 h-11 rounded-lg bg-brand-navy px-6 text-sm font-bold text-white hover:bg-brand-navy/90"
           >
-            <Link href="/#contact">مشاوره با کارشناسان</Link>
+            <Link href="/#contact">تماس با ارتباط اول</Link>
           </Button>
         </div>
       </div>

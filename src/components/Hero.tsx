@@ -2,18 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import {
-  Headphones,
-  Package,
-  ShieldCheck,
-  Wrench,
-} from "lucide-react";
+import { Headphones, ShieldCheck, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const stats = [
   { value: "۱۱+", label: "سال تجربه", icon: Wrench },
-  { value: "۳۰+", label: "مدل کیوسک", icon: Package },
-  { value: "۵۰۰+", label: "پروژه اجراشده", icon: Headphones },
+  { value: "۵۰+", label: "پروژه اجراشده", icon: Headphones },
   { value: "۱۰۰٪", label: "پشتیبانی محلی", icon: ShieldCheck },
 ];
 
@@ -37,38 +31,51 @@ export function Hero() {
           <div className="space-y-6">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/8 px-4 py-1.5 text-[13px] font-semibold text-[#C7CCD4]">
               <span className="size-1.5 rounded-full bg-brand-orange" />
-              تولیدکننده تجهیزات لمسی و سلف‌سرویس
+              ارتباط اول
             </span>
 
             <h1 className="animate-rise font-heading text-[1.7rem] font-extrabold leading-[1.45] tracking-tight sm:text-4xl sm:leading-[1.4] md:text-[2.35rem]">
-              راهکارهای لمسی و سلف‌سرویس، طراحی و ساخت ایران
+              کیوسک‌های دیجیتال همراه اول؛ گامی در مسیر توسعه خدمات هوشمند و
+              غیرحضوری
             </h1>
 
             <p
               className="animate-rise max-w-xl text-base leading-8 text-[#C7CCD4]"
               style={{ animationDelay: "100ms" }}
             >
-              کیوسک‌های دیجیتال همراه اول با هدف دسترسی آسان، سریع و هوشمند به
-              خدمات ارتباطی طراحی شده‌اند — از سخت‌افزار تا استقرار و پشتیبانی.
+              کیوسک‌های دیجیتال همراه اول با هدف توسعه دسترسی آسان، سریع و هوشمند
+              به خدمات ارتباطی و دیجیتال طراحی شده‌اند. این دستگاه‌ها با بهره‌گیری
+              از فناوری‌های نوین و زیرساخت‌های نرم‌افزاری و سخت‌افزاری، امکان ارائه
+              بخشی از خدمات همراه اول را به‌صورت خودکار و بدون نیاز به مراجعه
+              مستقیم به کارشناسان فراهم می‌کنند.
+            </p>
+
+            <p
+              className="animate-rise max-w-xl text-base leading-8 text-[#9AA1AC]"
+              style={{ animationDelay: "160ms" }}
+            >
+              این راهکار با ساده‌سازی فرآیند دریافت خدمات، کاهش زمان انتظار، افزایش
+              دسترس‌پذیری و بهبود تجربه مشتریان، نقش مؤثری در توسعه شبکه خدمات
+              دیجیتال همراه اول ایفا می‌کند.
             </p>
 
             <div
               className="animate-rise flex flex-wrap items-center gap-3 pt-1"
-              style={{ animationDelay: "180ms" }}
+              style={{ animationDelay: "220ms" }}
             >
               <Button
                 asChild
                 size="lg"
                 className="h-12 rounded-lg bg-brand-navy px-6 text-sm font-bold text-white hover:bg-brand-navy/90"
               >
-                <a href="#gallery">مشاهده محصولات</a>
+                <a href="#gallery">مشاهده گالری</a>
               </Button>
               <Button
                 asChild
                 size="lg"
                 className="h-12 rounded-lg border border-white/25 bg-white/5 px-6 text-sm font-semibold text-white hover:bg-white/14"
               >
-                <Link href="/summoning">مشاوره و سفارش پروژه</Link>
+                <Link href="/summoning">شرکت در فراخوان</Link>
               </Button>
             </div>
           </div>
@@ -80,7 +87,7 @@ export function Hero() {
             <div className="animate-drift relative w-full max-w-[420px] md:max-w-[480px]">
               <Image
                 src="/products/kiosk-hero.png"
-                alt="کیوسک دیجیتال همراه اول"
+                alt="کیوسک دیجیتال همراه اول — ارتباط اول"
                 width={654}
                 height={2037}
                 priority
@@ -91,7 +98,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
           {stats.map((stat) => (
             <div
               key={stat.label}

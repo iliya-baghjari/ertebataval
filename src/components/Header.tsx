@@ -35,24 +35,22 @@ export function Header() {
       >
         <div className="mx-auto flex h-10 max-w-6xl items-center justify-between gap-4 px-5 text-[12px] font-medium md:px-8">
           <div className="flex min-w-0 items-center gap-4 overflow-hidden">
-            <span className="truncate">
-              تولیدکننده کیوسک‌های دیجیتال همراه اول از ۱۳۹۲
-            </span>
+            <span className="truncate">ارتباط اول · کیوسک دیجیتال همراه اول</span>
             <a
-              href="tel:+982191000000"
+              href="tel:+98219105656"
               className="hidden shrink-0 items-center gap-1.5 sm:inline-flex hover:opacity-90"
               dir="ltr"
             >
               <Phone className="size-3.5 text-brand-orange" />
-              ۰۲۱-۹۱۰۰۰۰۰۰
+              ۰۲۱-۹۱۰۵۶۵۶
             </a>
           </div>
           <a
-            href="mailto:info@ertebataval.com"
+            href="mailto:esimcorporation@gmail.com"
             className="hidden shrink-0 hover:opacity-90 md:inline"
             dir="ltr"
           >
-            info@ertebataval.com
+            esimcorporation@gmail.com
           </a>
         </div>
       </div>
@@ -63,10 +61,10 @@ export function Header() {
           scrolled && "shadow-[0_4px_18px_rgba(0,0,0,0.06)]"
         )}
       >
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 md:h-[4.25rem] md:px-8">
+        <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-4 px-5 md:h-[4.75rem] md:px-8">
           <div className="flex min-w-0 items-center gap-5 lg:gap-8">
             <Link href="/" className="shrink-0" aria-label="ارتباط اول">
-              <BrandMark />
+              <BrandMark size="lg" />
             </Link>
 
             <nav className="hidden items-center gap-5 lg:flex">

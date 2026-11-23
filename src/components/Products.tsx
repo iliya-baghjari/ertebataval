@@ -2,26 +2,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
-const products = [
+const angles = [
   {
-    name: "کیوسک ایستاده ارتباط اول",
-    category: "سلف‌سرویس ایستاده",
-    summary:
-      "پایه تمام‌قد با نمایشگر لمسی عمودی، سکوی پرداخت و پرینتر رسید — مناسب شعب پرتردد.",
+    name: "نمای روبرو",
     image: "/products/0a4ee4ba-5a4b-4890-9384-d4f8e333a071.jpg",
   },
   {
-    name: "ایستگاه خدماتی ارتباط اول",
-    category: "لابی و شوروم",
-    summary:
-      "بدنه مشکی مات برای لابی‌های مخابراتی؛ اسکنر مدارک و پایه امن یکپارچه.",
+    name: "نمای سه‌رخ",
     image: "/products/0cbba622-79db-4a7b-93fa-7bef91c57ace.jpg",
   },
   {
-    name: "ترمینال پرداخت ارتباط اول",
-    category: "پرداخت و صندوق",
-    summary:
-      "آماده سلف‌چک‌اوت با ماژول POS نارنجی و پرداخت بدون تماس.",
+    name: "نمای جانبی",
     image: "/products/37f7bee5-77d3-4487-b1e7-35e333c37019.jpg",
   },
 ];
@@ -33,42 +24,32 @@ export function Products() {
         <div className="mb-10 flex flex-col items-center gap-2 text-center">
           <span className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-navy">
             <span className="size-1.5 rounded-full bg-brand-orange" />
-            محصولات منتخب
+            گالری ارتباط اول
           </span>
           <h2 className="font-heading text-2xl font-extrabold tracking-tight text-[#1C1F24] sm:text-3xl">
-            انتخاب ارتباط اول
+            کیوسک دیجیتال همراه اول
           </h2>
-          <p className="mt-1 max-w-2xl text-sm leading-7 text-[#666] sm:text-base">
-            سه پیکربندی برای شعب، لابی و پرداخت — با زبان طراحی یکسان و سخت‌افزار
-            آماده استقرار.
-          </p>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {products.map((product) => (
+          {angles.map((angle) => (
             <article
-              key={product.name}
+              key={angle.name}
               className="group flex flex-col rounded-xl border border-[#e0e0e0] bg-white p-3 pb-4 shadow-[0_4px_12px_rgba(0,0,0,0.04)] transition-all duration-250 hover:-translate-y-1 hover:shadow-[0_4px_16px_rgba(0,0,0,0.1)]"
             >
               <div className="relative aspect-square overflow-hidden rounded-[10px] bg-[#F6F8FB]">
                 <Image
-                  src={product.image}
-                  alt={product.name}
+                  src={angle.image}
+                  alt={`کیوسک دیجیتال همراه اول — ${angle.name}`}
                   fill
                   className="object-contain p-4 transition-transform duration-300 group-hover:scale-[1.03]"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
               </div>
-              <div className="mt-3 flex flex-1 flex-col space-y-1.5 px-1">
-                <p className="text-[13px] font-medium text-[#666]">
-                  {product.category}
-                </p>
+              <div className="mt-3 flex flex-1 flex-col px-1">
                 <h3 className="font-heading text-[15px] font-extrabold leading-6 text-[#1C1F24]">
-                  {product.name}
+                  {angle.name}
                 </h3>
-                <p className="text-[13px] leading-7 text-[#666]">
-                  {product.summary}
-                </p>
                 <div className="mt-auto flex items-center gap-2 pt-4">
                   <Button
                     asChild
@@ -82,10 +63,10 @@ export function Products() {
                     className="h-10 rounded-lg border-[#25D366] px-3 text-[#25D366] hover:bg-[#25D366]/10 hover:text-[#1da851]"
                   >
                     <a
-                      href="https://wa.me/982191000000"
+                      href="https://wa.me/989921003811"
                       target="_blank"
                       rel="noreferrer"
-                      aria-label="واتساپ"
+                      aria-label="واتساپ ارتباط اول"
                     >
                       واتساپ
                     </a>

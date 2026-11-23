@@ -1,10 +1,8 @@
 import {
-  CreditCard,
   Headphones,
   MonitorSmartphone,
   Settings2,
   ShieldCheck,
-  Tablet,
   Touchpad,
   Tv,
 } from "lucide-react";
@@ -12,8 +10,6 @@ import {
 const features = [
   { icon: Touchpad, title: "کیوسک لمسی" },
   { icon: MonitorSmartphone, title: "استند دیجیتال" },
-  { icon: Tablet, title: "میز لمسی" },
-  { icon: CreditCard, title: "ترمینال پرداخت" },
   { icon: Settings2, title: "ساخت سفارشی" },
   { icon: ShieldCheck, title: "گارانتی و خدمات" },
   { icon: Headphones, title: "پشتیبانی محلی" },
@@ -27,14 +23,14 @@ export function Features() {
         <div className="mb-9 flex flex-col items-center gap-2 text-center">
           <span className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-navy">
             <span className="size-1.5 rounded-full bg-brand-orange" />
-            دسته‌بندی محصولات
+            دسته‌بندی محصولات ارتباط اول
           </span>
           <h2 className="font-heading text-2xl font-extrabold tracking-tight text-[#1C1F24] sm:text-3xl">
             بر اساس نیاز شما
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
           {features.map((feature) => (
             <div
               key={feature.title}

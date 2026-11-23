@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock3, Mail, MapPin, Phone } from "lucide-react";
+import { Clock3, Mail, Phone, Smartphone } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
 
 const footerLinks = [
@@ -16,8 +16,8 @@ export function Footer() {
         <div className="space-y-3">
           <BrandMark />
           <p className="text-sm leading-7 text-[#666]">
-            کیوسک‌های سلف‌سرویس برای فضاهای مخابراتی، فروشگاهی و بانکی — طراحی
-            مدرن، سخت‌افزار مطمئن و آماده استقرار روزانه.
+            ارتباط اول در مسیر توسعه خدمات هوشمند و غیرحضوری، کیوسک‌های دیجیتال
+            همراه اول را برای دفاتر و نمایندگی‌های خدماتی فراهم می‌کند.
           </p>
         </div>
 
@@ -35,31 +35,34 @@ export function Footer() {
         </nav>
 
         <div className="space-y-3 text-sm text-[#3A3F47]">
-          <p className="mb-1 font-bold text-[#1C1F24]">تماس با ما</p>
+          <p className="mb-1 font-bold text-[#1C1F24]">تماس با ارتباط اول</p>
           <a
-            href="tel:+982191000000"
+            href="tel:+98219105656"
             className="flex items-center gap-2.5 hover:text-brand-navy"
           >
             <span className="inline-flex size-8 items-center justify-center rounded-lg bg-brand-navy text-white">
               <Phone className="size-3.5" />
             </span>
-            <span dir="ltr">۰۲۱-۹۱۰۰۰۰۰۰</span>
+            <span dir="ltr">۰۲۱-۹۱۰۵۶۵۶</span>
           </a>
           <a
-            href="mailto:info@ertebataval.com"
+            href="tel:+989921003811"
+            className="flex items-center gap-2.5 hover:text-brand-navy"
+          >
+            <span className="inline-flex size-8 items-center justify-center rounded-lg bg-brand-navy text-white">
+              <Smartphone className="size-3.5" />
+            </span>
+            <span dir="ltr">۰۹۹۲۱۰۰۳۸۱۱</span>
+          </a>
+          <a
+            href="mailto:esimcorporation@gmail.com"
             className="flex items-center gap-2.5 hover:text-brand-navy"
           >
             <span className="inline-flex size-8 items-center justify-center rounded-lg bg-brand-navy text-white">
               <Mail className="size-3.5" />
             </span>
-            <span dir="ltr">info@ertebataval.com</span>
+            <span dir="ltr">esimcorporation@gmail.com</span>
           </a>
-          <p className="flex items-start gap-2.5">
-            <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-navy text-white">
-              <MapPin className="size-3.5" />
-            </span>
-            تهران، ایران
-          </p>
           <p className="flex items-start gap-2.5">
             <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-navy text-white">
               <Clock3 className="size-3.5" />

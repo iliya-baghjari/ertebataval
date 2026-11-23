@@ -11,9 +11,9 @@ const vazirmatn = Vazirmatn({
 });
 
 export const metadata: Metadata = {
-  title: "ارتباط اول | کیوسک و استند لمسی هوشمند",
+  title: "ارتباط اول | کیوسک‌های دیجیتال همراه اول",
   description:
-    "کیوسک‌های دیجیتال همراه اول — طراحی، ساخت و پشتیبانی راهکارهای سلف‌سرویس لمسی.",
+    "ارتباط اول؛ کیوسک‌های دیجیتال همراه اول گامی در مسیر توسعه خدمات هوشمند و غیرحضوری.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
