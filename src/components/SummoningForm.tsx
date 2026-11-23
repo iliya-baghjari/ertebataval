@@ -58,7 +58,7 @@ export function SummoningForm() {
     }
   }
 
-  function sendOrder() {
+  async function sendOrder() {
     const missing = requiredFields.some((key) => !form[key].trim());
     if (missing) {
       setStatus("error");
@@ -66,16 +66,27 @@ export function SummoningForm() {
     }
 
     setStatus("sending");
-    window.setTimeout(() => {
+    try {
+      const response = await fetch("/api/summoning", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!response.ok) {
+        setStatus("error");
+        return;
+      }
       setStatus("sent");
       setForm(emptyForm);
-    }, 700);
+    } catch {
+      setStatus("error");
+    }
   }
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     event.stopPropagation();
-    sendOrder();
+    void sendOrder();
   }
 
   return (
@@ -180,8 +191,8 @@ export function SummoningForm() {
 
           {status === "error" && (
             <p className="text-sm text-destructive" role="alert">
-              لطفاً همه فیلدهای الزامی را تکمیل کنید. فقط کد نمایندگی همراه اول
-              اختیاری است.
+              ثبت انجام نشد. فیلدهای الزامی را کامل کنید یا دوباره تلاش کنید.
+              فقط کد نمایندگی همراه اول اختیاری است.
             </p>
           )}
           {status === "sent" && (
@@ -195,7 +206,7 @@ export function SummoningForm() {
             size="lg"
             className="h-11 w-full rounded-lg bg-brand-navy px-6 font-bold text-white hover:bg-brand-navy/90 sm:w-auto"
             disabled={status === "sending"}
-            onClick={sendOrder}
+            onClick={() => void sendOrder()}
           >
             {status === "sending" ? "در حال ثبت…" : "ثبت درخواست اعتبارسنجی"}
           </Button>
