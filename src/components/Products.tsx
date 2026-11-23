@@ -74,7 +74,7 @@ export function Products() {
                     asChild
                     className="h-10 flex-1 rounded-lg bg-brand-navy text-sm font-bold text-white hover:bg-brand-navy/90"
                   >
-                    <Link href="/farakhwan">استعلام قیمت</Link>
+                    <Link href="/summoning">استعلام قیمت</Link>
                   </Button>
                   <Button
                     asChild

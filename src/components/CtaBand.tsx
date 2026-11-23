@@ -16,7 +16,7 @@ export function CtaBand() {
           asChild
           className="h-11 shrink-0 rounded-lg bg-white px-6 text-sm font-bold text-brand-navy hover:bg-white/90"
         >
-          <Link href="/farakhwan">تماس با کارشناسان ارتباط اول</Link>
+          <Link href="/summoning">تماس با کارشناسان ارتباط اول</Link>
         </Button>
       </div>
     </section>

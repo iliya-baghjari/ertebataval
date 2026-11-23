@@ -68,7 +68,7 @@ export function Hero() {
                 size="lg"
                 className="h-12 rounded-lg border border-white/25 bg-white/5 px-6 text-sm font-semibold text-white hover:bg-white/14"
               >
-                <Link href="/farakhwan">مشاوره و سفارش پروژه</Link>
+                <Link href="/summoning">مشاوره و سفارش پروژه</Link>
               </Button>
             </div>
           </div>

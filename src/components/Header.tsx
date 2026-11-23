@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { href: "/farakhwan", label: "شرکت در فراخوان" },
+  { href: "/summoning", label: "شرکت در فراخوان" },
   { href: "/#gallery", label: "گالری" },
   { href: "/#about", label: "درباره ما" },
   { href: "/#contact", label: "تماس با ما" },
@@ -88,7 +88,7 @@ export function Header() {
               size="lg"
               className="hidden h-10 rounded-lg bg-brand-navy px-5 text-sm font-bold text-white hover:bg-brand-navy/90 md:inline-flex"
             >
-              <Link href="/farakhwan">ثبت سفارش</Link>
+              <Link href="/summoning">ثبت سفارش</Link>
             </Button>
 
             <button
@@ -119,7 +119,7 @@ export function Header() {
                 asChild
                 className="mt-2 w-full rounded-lg bg-brand-navy text-white hover:bg-brand-navy/90"
               >
-                <Link href="/farakhwan" onClick={() => setOpen(false)}>
+                <Link href="/summoning" onClick={() => setOpen(false)}>
                   ثبت سفارش
                 </Link>
               </Button>
