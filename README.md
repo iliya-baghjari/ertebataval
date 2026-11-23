@@ -26,3 +26,13 @@ npm run dev
 npm run build
 npm start
 ```
+
+## پشتیبان Google Sheets برای فرم فراخوان
+
+فرم `/summoning` ابتدا در Postgres ذخیره می‌شود و سپس یک ردیف پشتیبان به Google Sheet اضافه می‌کند.
+
+۱. در Google Cloud یک Service Account بسازید و Sheets API را فعال کنید.
+۲. ایمیل و `private_key` سرویس‌اکانت را در Secrets اپ بگذارید (`GOOGLE_SERVICE_ACCOUNT_EMAIL` و `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY`؛ در کلید از `\n` برای خط جدید استفاده کنید).
+۳. همان شیت را با ایمیل Service Account به‌صورت Editor به‌اشتراک بگذارید.
+
+شناسه شیت از قبل در کد تنظیم شده است. بدون Secrets سرویس‌اکانت، ذخیرهٔ اصلی در Postgres انجام می‌شود و پشتیبان شیت رد می‌شود.

@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { createSummoningRequest } from "@/lib/summoning/repository";
 import {
   clientKeyFromRequest,
   consumeSummoningRateLimit,
@@ -11,6 +10,7 @@ import {
   type SummoningApiSuccess,
   type SummoningField,
 } from "@/lib/summoning/schema";
+import { acceptSummoningRequest } from "@/lib/summoning/service";
 
 const MAX_BODY_BYTES = 16_384;
 const JSON_HEADERS = {
@@ -97,7 +97,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const created = await createSummoningRequest(parsed.data);
+    const created = await acceptSummoningRequest(parsed.data);
     return jsonOk({ ok: true, id: created.id });
   } catch {
     // Do not leak DB internals or PII in the response.
