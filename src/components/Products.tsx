@@ -4,12 +4,12 @@ import { Button } from "@/components/ui/button";
 
 const angles = [
   {
-    name: "نمای روبرو",
-    image: "/products/0cbba622-79db-4a7b-93fa-7bef91c57ace.jpg",
-  },
-  {
     name: "نمای راست",
     image: "/products/0a4ee4ba-5a4b-4890-9384-d4f8e333a071.jpg",
+  },
+  {
+    name: "نمای روبرو",
+    image: "/products/0cbba622-79db-4a7b-93fa-7bef91c57ace.jpg",
   },
   {
     name: "نمای چپ",
