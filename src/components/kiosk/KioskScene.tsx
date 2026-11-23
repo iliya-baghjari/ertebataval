@@ -43,7 +43,7 @@ export function KioskScene({ onError }: KioskSceneProps) {
     <div className="relative h-full min-h-[420px] w-full">
       <CanvasErrorBoundary onError={() => onError?.()}>
         <Canvas
-          camera={{ position: [2.7, 1.05, 4.1], fov: 34 }}
+          camera={{ position: [3.1, 1.2, 4.4], fov: 34 }}
           dpr={[1, 1.5]}
           gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
           onCreated={({ gl }) => {
@@ -51,18 +51,18 @@ export function KioskScene({ onError }: KioskSceneProps) {
           }}
           className="!bg-transparent"
         >
-          <ambientLight intensity={0.8} />
-          <directionalLight position={[4, 7, 3]} intensity={1.35} />
-          <directionalLight position={[-3, 2, -2]} intensity={0.45} color="#5eb8ef" />
-          <hemisphereLight args={["#f8fbff", "#c5d7e8", 0.5]} />
+          <ambientLight intensity={0.85} />
+          <directionalLight position={[4, 7, 3]} intensity={1.45} castShadow />
+          <directionalLight position={[-3, 2, -2]} intensity={0.5} color="#5eb8ef" />
+          <hemisphereLight args={["#f8fbff", "#c5d7e8", 0.55]} />
           <Suspense fallback={<SceneFallback />}>
             <KioskModel />
             <ContactShadows
               position={[0, -1.15, 0]}
-              opacity={0.35}
-              scale={9}
-              blur={2.8}
-              far={4.5}
+              opacity={0.38}
+              scale={10}
+              blur={2.6}
+              far={5}
             />
           </Suspense>
           <OrbitControls
@@ -71,9 +71,9 @@ export function KioskScene({ onError }: KioskSceneProps) {
             enableRotate
             autoRotate
             autoRotateSpeed={0.55}
-            minPolarAngle={Math.PI / 3.5}
+            minPolarAngle={Math.PI / 3.6}
             maxPolarAngle={Math.PI / 2.05}
-            target={[0, 0.45, 0]}
+            target={[0, 0.35, 0]}
             makeDefault
           />
         </Canvas>
