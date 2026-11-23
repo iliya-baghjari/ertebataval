@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { SummoningForm } from "@/components/SummoningForm";
 
 export const metadata: Metadata = {
-  title: "شرکت در فراخوان | ارتباط اول",
+  title: "فراخوان سازمانی | ارتباط اول",
   description:
-    "ثبت اطلاعات دفتر و نمایندگی برای شرکت در فراخوان کیوسک‌های دیجیتال همراه اول.",
+    "دعوت به همکاری در توسعه شبکه کیوسک‌های دیجیتال همراه اول — ثبت اطلاعات برای بررسی و ارزیابی اولیه.",
 };
 
 export default function SummoningPage() {
@@ -16,12 +16,13 @@ export default function SummoningPage() {
             <span className="size-1.5 rounded-full bg-brand-orange" />
             فراخوان سازمانی
           </span>
-          <h1 className="mt-4 max-w-2xl font-heading text-3xl font-extrabold leading-[1.35] tracking-tight sm:text-4xl">
-            ثبت اطلاعات دفتر و نمایندگی
+          <h1 className="mt-4 max-w-3xl font-heading text-3xl font-extrabold leading-[1.35] tracking-tight sm:text-4xl">
+            دعوت به همکاری در توسعه شبکه کیوسک‌های دیجیتال همراه اول
           </h1>
-          <p className="mt-3 max-w-xl text-sm leading-7 text-[#C7CCD4] sm:text-base">
-            برای شرکت در فراخوان، مشخصات دفتر، مدیر و آدرس محل استقرار را تکمیل
-            کنید.
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-[#C7CCD4] sm:text-base">
+            از علاقه‌مندان و متقاضیان مشارکت در توسعه و بهره‌برداری از شبکه
+            کیوسک‌های دیجیتال همراه اول دعوت می‌شود با تکمیل پرسشنامه زیر، اطلاعات
+            و ظرفیت‌های خود را جهت بررسی و ارزیابی اولیه ثبت کنند.
           </p>
         </div>
       </div>

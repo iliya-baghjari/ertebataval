@@ -84,29 +84,15 @@ export function SummoningForm() {
         <div>
           <span className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-navy">
             <span className="size-1.5 rounded-full bg-brand-orange" />
-            شرکت در فراخوان
+            فراخوان سازمانی
           </span>
-          <h1 className="mt-3 font-heading text-3xl font-extrabold tracking-tight text-[#1C1F24] sm:text-4xl">
-            اطلاعات دفتر و نمایندگی
-          </h1>
+          <h2 className="mt-3 font-heading text-3xl font-extrabold tracking-tight text-[#1C1F24] sm:text-4xl">
+            ثبت اطلاعات دفتر و نمایندگی
+          </h2>
           <p className="mt-4 max-w-md text-[15px] leading-8 text-[#555B63]">
-            مشخصات مدیر و دفتر پیشخوان را وارد کنید تا درخواست اعتبارسنجی شما
-            ثبت شود.
+            برای شرکت در فراخوان، مشخصات دفتر، مدیر و آدرس محل استقرار را تکمیل
+            کنید.
           </p>
-          <ul className="mt-8 space-y-3 text-sm leading-7 text-[#2C313A]">
-            <li className="flex gap-2">
-              <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-orange" />
-              ویژه دفاتر و نمایندگی‌های همراه اول
-            </li>
-            <li className="flex gap-2">
-              <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-sky" />
-              ثبت مشخصات هویتی و آدرس دقیق محل استقرار
-            </li>
-            <li className="flex gap-2">
-              <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-navy" />
-              پیگیری از طریق شماره تماس و همراه مدیر
-            </li>
-          </ul>
         </div>
 
         <form
