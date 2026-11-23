@@ -2,9 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+import { FloatingField } from "@/components/ui/floating-field";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -117,162 +115,82 @@ export function SummoningForm() {
           noValidate
         >
           <div className="grid gap-5 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="managerName">نام و نام خانوادگی مدیر دفتر</Label>
-              <Input
-                id="managerName"
-                name="managerName"
-                value={form.managerName}
-                onChange={(event) => updateField("managerName", event.target.value)}
-                placeholder="نام و نام خانوادگی"
-                className="h-10 rounded-lg bg-[#FAFAFB]"
-                autoComplete="name"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="contactPhone">شماره تماس</Label>
-              <Input
-                id="contactPhone"
-                name="contactPhone"
-                type="tel"
-                value={form.contactPhone}
-                onChange={(event) => updateField("contactPhone", event.target.value)}
-                placeholder="شماره تماس"
-                className="h-10 rounded-lg bg-[#FAFAFB]"
-                autoComplete="tel"
-                dir="ltr"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="nationalId">کد ملی</Label>
-              <Input
-                id="nationalId"
-                name="nationalId"
-                value={form.nationalId}
-                onChange={(event) => updateField("nationalId", event.target.value)}
-                placeholder="۱۰ رقم"
-                className="h-10 rounded-lg bg-[#FAFAFB]"
-                inputMode="numeric"
-                maxLength={10}
-                dir="ltr"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="counterOfficeCode">کد دفتر پیشخوان</Label>
-              <Input
-                id="counterOfficeCode"
-                name="counterOfficeCode"
-                value={form.counterOfficeCode}
-                onChange={(event) =>
-                  updateField("counterOfficeCode", event.target.value)
-                }
-                placeholder="کد دفتر پیشخوان"
-                className="h-10 rounded-lg bg-[#FAFAFB]"
-                dir="ltr"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="hamrahAgencyCode">
-                کد نمایندگی همراه اول{" "}
-                <span className="font-normal text-muted-foreground">
-                  (در صورت وجود)
-                </span>
-              </Label>
-              <Input
-                id="hamrahAgencyCode"
-                name="hamrahAgencyCode"
-                value={form.hamrahAgencyCode}
-                onChange={(event) =>
-                  updateField("hamrahAgencyCode", event.target.value)
-                }
-                placeholder="اختیاری"
-                className="h-10 rounded-lg bg-[#FAFAFB]"
-                dir="ltr"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="province">استان</Label>
-              <Input
-                id="province"
-                name="province"
-                value={form.province}
-                onChange={(event) => updateField("province", event.target.value)}
-                placeholder="استان"
-                className="h-10 rounded-lg bg-[#FAFAFB]"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="city">شهر</Label>
-              <Input
-                id="city"
-                name="city"
-                value={form.city}
-                onChange={(event) => updateField("city", event.target.value)}
-                placeholder="شهر"
-                className="h-10 rounded-lg bg-[#FAFAFB]"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="postalCode">کد پستی</Label>
-              <Input
-                id="postalCode"
-                name="postalCode"
-                value={form.postalCode}
-                onChange={(event) => updateField("postalCode", event.target.value)}
-                placeholder="۱۰ رقم"
-                className="h-10 rounded-lg bg-[#FAFAFB]"
-                inputMode="numeric"
-                maxLength={10}
-                dir="ltr"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="officePhone">تلفن ثابت دفتر</Label>
-              <Input
-                id="officePhone"
-                name="officePhone"
-                type="tel"
-                value={form.officePhone}
-                onChange={(event) => updateField("officePhone", event.target.value)}
-                placeholder="۰۲۱xxxxxxx"
-                className="h-10 rounded-lg bg-[#FAFAFB]"
-                autoComplete="tel"
-                dir="ltr"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="managerMobile">شماره تلفن همراه مدیر دفتر</Label>
-              <Input
-                id="managerMobile"
-                name="managerMobile"
-                type="tel"
-                value={form.managerMobile}
-                onChange={(event) =>
-                  updateField("managerMobile", event.target.value)
-                }
-                placeholder="09xxxxxxxxx"
-                className="h-10 rounded-lg bg-[#FAFAFB]"
-                autoComplete="tel"
-                dir="ltr"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="address">آدرس کامل دفتر</Label>
-            <Textarea
-              id="address"
-              name="address"
-              value={form.address}
-              onChange={(event) => updateField("address", event.target.value)}
-              placeholder="خیابان، کوچه، پلاک، واحد…"
-              className="min-h-24 rounded-lg bg-[#FAFAFB]"
+            <FloatingField
+              label="نام و نام خانوادگی مدیر دفتر"
+              value={form.managerName}
+              onValueChange={(value) => updateField("managerName", value)}
+              autoComplete="name"
+            />
+            <FloatingField
+              label="شماره تماس"
+              type="tel"
+              value={form.contactPhone}
+              onValueChange={(value) => updateField("contactPhone", value)}
+              autoComplete="tel"
+              dir="ltr"
+            />
+            <FloatingField
+              label="کد ملی"
+              value={form.nationalId}
+              onValueChange={(value) => updateField("nationalId", value)}
+              inputMode="numeric"
+              maxLength={10}
+              dir="ltr"
+            />
+            <FloatingField
+              label="کد دفتر پیشخوان"
+              value={form.counterOfficeCode}
+              onValueChange={(value) => updateField("counterOfficeCode", value)}
+              dir="ltr"
+            />
+            <FloatingField
+              label="کد نمایندگی همراه اول (در صورت وجود)"
+              value={form.hamrahAgencyCode}
+              onValueChange={(value) => updateField("hamrahAgencyCode", value)}
+              dir="ltr"
+            />
+            <FloatingField
+              label="استان"
+              value={form.province}
+              onValueChange={(value) => updateField("province", value)}
+            />
+            <FloatingField
+              label="شهر"
+              value={form.city}
+              onValueChange={(value) => updateField("city", value)}
+            />
+            <FloatingField
+              label="کد پستی"
+              value={form.postalCode}
+              onValueChange={(value) => updateField("postalCode", value)}
+              inputMode="numeric"
+              maxLength={10}
+              dir="ltr"
+            />
+            <FloatingField
+              label="تلفن ثابت دفتر"
+              type="tel"
+              value={form.officePhone}
+              onValueChange={(value) => updateField("officePhone", value)}
+              autoComplete="tel"
+              dir="ltr"
+            />
+            <FloatingField
+              label="شماره تلفن همراه مدیر دفتر"
+              type="tel"
+              value={form.managerMobile}
+              onValueChange={(value) => updateField("managerMobile", value)}
+              autoComplete="tel"
+              dir="ltr"
             />
           </div>
+
+          <FloatingField
+            label="آدرس کامل دفتر"
+            multiline
+            value={form.address}
+            onValueChange={(value) => updateField("address", value)}
+          />
 
           {status === "error" && (
             <p className="text-sm text-destructive" role="alert">
