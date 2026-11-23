@@ -1,43 +1,53 @@
-import { Headphones, MapPinned, Settings2, ShieldCheck } from "lucide-react";
+import {
+  CreditCard,
+  Headphones,
+  MonitorSmartphone,
+  Settings2,
+  ShieldCheck,
+  Tablet,
+  Touchpad,
+  Tv,
+} from "lucide-react";
 
 const features = [
-  {
-    icon: Settings2,
-    title: "طراحی و ساخت سفارشی",
-    body: "ابعاد، رنگ، برندینگ و پیکربندی سخت‌افزار مطابق نیاز پروژه شما.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "گارانتی و خدمات",
-    body: "پشتیبانی پس از فروش، قطعات یدکی و پاسخ‌گویی مستقیم سازنده.",
-  },
-  {
-    icon: MapPinned,
-    title: "تحویل به سراسر کشور",
-    body: "ارسال، نصب و راه‌اندازی کیوسک در شعب و نقاط فروش شما.",
-  },
-  {
-    icon: Headphones,
-    title: "آماده خدمات همراه اول",
-    body: "رابط کاربری فارسی، پرداخت و اسکن مدارک برای جریان‌های مخابراتی.",
-  },
+  { icon: Touchpad, title: "کیوسک لمسی" },
+  { icon: MonitorSmartphone, title: "استند دیجیتال" },
+  { icon: Tablet, title: "میز لمسی" },
+  { icon: CreditCard, title: "ترمینال پرداخت" },
+  { icon: Settings2, title: "ساخت سفارشی" },
+  { icon: ShieldCheck, title: "گارانتی و خدمات" },
+  { icon: Headphones, title: "پشتیبانی محلی" },
+  { icon: Tv, title: "نمایشگر صنعتی" },
 ];
 
 export function Features() {
   return (
-    <section className="border-b border-[#ECECEC] bg-white py-14 md:py-16">
-      <div className="mx-auto grid max-w-6xl gap-8 px-5 sm:grid-cols-2 lg:grid-cols-4 md:px-8">
-        {features.map((feature) => (
-          <div key={feature.title} className="space-y-3">
-            <div className="inline-flex size-11 items-center justify-center rounded-xl bg-[#FFF3EA] text-brand-orange">
-              <feature.icon className="size-5" strokeWidth={2.1} />
+    <section id="solutions" className="bg-[#F8F9FA] py-14 md:py-16">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <div className="mb-9 flex flex-col items-center gap-2 text-center">
+          <span className="text-sm font-bold text-brand-orange">
+            دسته‌بندی محصولات
+          </span>
+          <h2 className="font-heading text-2xl font-extrabold tracking-tight text-[#1C1F24] sm:text-3xl">
+            بر اساس نیاز شما
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+          {features.map((feature) => (
+            <div
+              key={feature.title}
+              className="flex flex-col items-center gap-3 rounded-xl border border-[#e0e0e0] bg-white px-3 py-6 text-center transition-shadow hover:shadow-[0_4px_12px_rgba(0,0,0,0.08)]"
+            >
+              <div className="inline-flex size-12 items-center justify-center rounded-lg bg-[#FFF3EA] text-brand-orange">
+                <feature.icon className="size-6" strokeWidth={2} />
+              </div>
+              <h3 className="font-heading text-sm font-bold text-[#1C1F24] sm:text-[15px]">
+                {feature.title}
+              </h3>
             </div>
-            <h3 className="font-heading text-base font-extrabold text-[#1C1F24]">
-              {feature.title}
-            </h3>
-            <p className="text-sm leading-7 text-[#555B63]">{feature.body}</p>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );

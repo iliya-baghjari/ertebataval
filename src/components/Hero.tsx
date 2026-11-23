@@ -2,27 +2,33 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import {
+  Headphones,
+  Package,
+  ShieldCheck,
+  Wrench,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const stats = [
-  { value: "۱۱+", label: "سال تجربه" },
-  { value: "۳۰+", label: "مدل کیوسک" },
-  { value: "۵۰۰+", label: "پروژه اجراشده" },
-  { value: "۱۰۰٪", label: "پشتیبانی محلی" },
+  { value: "۱۱+", label: "سال تجربه", icon: Wrench },
+  { value: "۳۰+", label: "مدل کیوسک", icon: Package },
+  { value: "۵۰۰+", label: "پروژه اجراشده", icon: Headphones },
+  { value: "۱۰۰٪", label: "پشتیبانی محلی", icon: ShieldCheck },
 ];
 
 export function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-[linear-gradient(135deg,#1C1F24_0%,#2C313A_55%,#295cad_140%)] text-white"
+      className="relative overflow-hidden bg-[#1f1f1f] pb-16 text-white md:pb-20"
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-40"
+        className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 50% 45% at 85% 20%, rgba(94,184,239,0.35), transparent 55%), radial-gradient(ellipse 40% 40% at 10% 80%, rgba(240,120,24,0.22), transparent 50%)",
+            "radial-gradient(ellipse 55% 50% at 88% 18%, rgba(41,92,173,0.35), transparent 55%), radial-gradient(ellipse 40% 40% at 8% 78%, rgba(227,114,36,0.18), transparent 50%), linear-gradient(135deg,#1C1F24 0%,#2a2a2a 55%,#1f1f1f 100%)",
         }}
       />
 
@@ -30,7 +36,7 @@ export function Hero() {
         <div className="grid items-center gap-10 py-12 md:grid-cols-[1.05fr_0.95fr] md:gap-8 md:py-16 lg:py-20">
           <div className="space-y-6">
             <span className="inline-flex rounded-full bg-brand-orange/15 px-4 py-1.5 text-[13px] font-semibold text-[#FFB877]">
-              تولیدکننده کیوسک دیجیتال همراه اول
+              تولیدکننده تجهیزات لمسی و سلف‌سرویس
             </span>
 
             <h1 className="animate-rise font-heading text-[1.7rem] font-extrabold leading-[1.45] tracking-tight sm:text-4xl sm:leading-[1.4] md:text-[2.35rem]">
@@ -52,7 +58,7 @@ export function Hero() {
               <Button
                 asChild
                 size="lg"
-                className="h-12 rounded-lg bg-[#A64F12] px-6 text-sm font-bold text-white hover:bg-[#8E4310]"
+                className="h-12 rounded-lg bg-brand-orange px-6 text-sm font-bold text-white hover:bg-[#c85e15]"
               >
                 <a href="#products">مشاهده محصولات</a>
               </Button>
@@ -61,7 +67,7 @@ export function Hero() {
                 size="lg"
                 className="h-12 rounded-lg border border-white/25 bg-white/5 px-6 text-sm font-semibold text-white hover:bg-white/14"
               >
-                <Link href="/farakhwan">شرکت در فراخوان</Link>
+                <Link href="/farakhwan">مشاوره و سفارش پروژه</Link>
               </Button>
             </div>
           </div>
@@ -84,15 +90,24 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 border-t border-white/10 py-8 sm:grid-cols-4 md:gap-6 md:py-10">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
           {stats.map((stat) => (
-            <div key={stat.label} className="text-center">
-              <div className="font-heading text-3xl font-extrabold tracking-tight text-white md:text-4xl" dir="ltr">
+            <div
+              key={stat.label}
+              className="relative rounded-xl bg-white p-4 shadow-[0_8px_24px_rgba(0,0,0,0.12)] sm:p-5"
+            >
+              <div
+                className="font-heading text-2xl font-extrabold tracking-tight text-[#1C1F24] sm:text-3xl"
+                dir="ltr"
+              >
                 {stat.value}
               </div>
-              <div className="mt-1 text-[13px] font-medium text-[#9AA1AC]">
+              <div className="mt-1 text-[13px] font-medium text-[#666]">
                 {stat.label}
               </div>
+              <span className="absolute bottom-3 left-3 inline-flex size-8 items-center justify-center rounded-lg bg-brand-orange text-white">
+                <stat.icon className="size-4" strokeWidth={2.2} />
+              </span>
             </div>
           ))}
         </div>
