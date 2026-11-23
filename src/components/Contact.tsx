@@ -103,7 +103,7 @@ export function Contact() {
 
         <form
           onSubmit={onSubmit}
-          className="space-y-5 rounded-md border border-brand-sky/30 bg-white/80 p-6 shadow-[0_24px_60px_-40px_rgba(11,45,92,0.45)] backdrop-blur-sm md:p-8"
+          className="space-y-5 rounded-md border border-brand-sky/30 bg-white/80 p-6 shadow-[0_24px_60px_-40px_rgba(41,92,173,0.45)] backdrop-blur-sm md:p-8"
           noValidate
         >
           <div className="grid gap-5 sm:grid-cols-2">

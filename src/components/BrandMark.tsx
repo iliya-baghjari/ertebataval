@@ -4,7 +4,7 @@ export function BrandMark({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "brand-mark relative flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md text-sm font-bold text-white shadow-[0_8px_20px_-12px_rgba(11,45,92,0.7)]",
+        "brand-mark relative flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md text-sm font-bold text-white shadow-[0_8px_20px_-12px_rgba(41,92,173,0.7)]",
         className
       )}
       aria-hidden

@@ -58,17 +58,17 @@
 :root {
   --brand-orange: #f07818;
   --brand-sky: #5eb8ef;
-  --brand-navy: #0b2d5c;
+  --brand-navy: #295cad;
   --background: #f4f8fc;
-  --foreground: #0b2d5c;
+  --foreground: #295cad;
   --card: #ffffff;
-  --card-foreground: #0b2d5c;
+  --card-foreground: #295cad;
   --popover: #ffffff;
-  --popover-foreground: #0b2d5c;
-  --primary: #0b2d5c;
+  --popover-foreground: #295cad;
+  --primary: #295cad;
   --primary-foreground: #f7fbff;
   --secondary: #e3f2fb;
-  --secondary-foreground: #0b2d5c;
+  --secondary-foreground: #295cad;
   --muted: #e8f2fa;
   --muted-foreground: #4d6788;
   --accent: #fff1e4;
@@ -80,19 +80,19 @@
   --brand: #f07818;
   --brand-foreground: #ffffff;
   --surface: #ebf4fb;
-  --ink: #0b2d5c;
+  --ink: #295cad;
   --chart-1: #f07818;
   --chart-2: #5eb8ef;
-  --chart-3: #0b2d5c;
+  --chart-3: #295cad;
   --chart-4: #8ec8ee;
   --chart-5: #ffc089;
   --radius: 0.45rem;
   --sidebar: #f7fbff;
-  --sidebar-foreground: #0b2d5c;
-  --sidebar-primary: #0b2d5c;
+  --sidebar-foreground: #295cad;
+  --sidebar-primary: #295cad;
   --sidebar-primary-foreground: #f7fbff;
   --sidebar-accent: #e8f2fa;
-  --sidebar-accent-foreground: #0b2d5c;
+  --sidebar-accent-foreground: #295cad;
   --sidebar-border: #cfe0ef;
   --sidebar-ring: #5eb8ef;
 }
@@ -178,8 +178,8 @@
 }
 
 .hero-kiosk-float {
-  filter: drop-shadow(0 28px 40px rgba(11, 45, 92, 0.28))
-    drop-shadow(0 8px 14px rgba(11, 45, 92, 0.16));
+  filter: drop-shadow(0 28px 40px rgba(41, 92, 173, 0.28))
+    drop-shadow(0 8px 14px rgba(41, 92, 173, 0.16));
 }
 
 .animate-glow {
