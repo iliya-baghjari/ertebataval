@@ -37,13 +37,13 @@ export function Footer() {
         <div className="space-y-3 text-sm text-[#3A3F47]">
           <p className="mb-1 font-bold text-[#1C1F24]">تماس با ارتباط اول</p>
           <a
-            href="tel:+98219105656"
+            href="tel:+982191015656"
             className="flex items-center gap-2.5 hover:text-brand-navy"
           >
             <span className="inline-flex size-8 items-center justify-center rounded-lg bg-brand-navy text-white">
               <Phone className="size-3.5" />
             </span>
-            <span dir="ltr">۰۲۱-۹۱۰۵۶۵۶</span>
+            <span dir="ltr">۰۲۱-۹۱۰۱۵۶۵۶</span>
           </a>
           <a
             href="tel:+989921003811"

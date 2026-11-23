@@ -91,7 +91,7 @@ export function Hero() {
                 width={654}
                 height={2037}
                 priority
-                className="mx-auto h-auto w-full max-h-[70vh] object-contain drop-shadow-[0_24px_40px_rgba(0,0,0,0.45)]"
+                className="mx-auto h-auto w-full max-h-[70vh] object-contain drop-shadow-[0_12px_28px_rgba(255,255,255,0.22)] drop-shadow-[0_4px_14px_rgba(94,184,239,0.2)]"
                 sizes="(max-width: 768px) 85vw, 42vw"
               />
             </div>

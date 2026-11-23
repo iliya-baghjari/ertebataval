@@ -32,7 +32,7 @@ export function Contact() {
 
         <div className="mx-auto mt-10 grid max-w-4xl gap-4 sm:grid-cols-3">
           <a
-            href="tel:+98219105656"
+            href="tel:+982191015656"
             className="flex flex-col items-center gap-3 rounded-2xl border border-[#EDF0F6] bg-[#FAFAFB] px-5 py-6 text-center transition-shadow hover:shadow-[0_8px_24px_rgba(20,25,60,0.08)]"
           >
             <span className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-navy text-white">
@@ -40,7 +40,7 @@ export function Contact() {
             </span>
             <span className="text-sm font-bold text-[#1C1F24]">تلفن ثابت</span>
             <span className="text-sm font-medium text-brand-navy" dir="ltr">
-              ۰۲۱-۹۱۰۵۶۵۶
+              ۰۲۱-۹۱۰۱۵۶۵۶
             </span>
           </a>
           <a

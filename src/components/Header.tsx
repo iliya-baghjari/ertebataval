@@ -37,12 +37,12 @@ export function Header() {
           <div className="flex min-w-0 items-center gap-4 overflow-hidden">
             <span className="truncate">ارتباط اول · کیوسک دیجیتال همراه اول</span>
             <a
-              href="tel:+98219105656"
+              href="tel:+982191015656"
               className="hidden shrink-0 items-center gap-1.5 sm:inline-flex hover:opacity-90"
               dir="ltr"
             >
               <Phone className="size-3.5 text-brand-orange" />
-              ۰۲۱-۹۱۰۵۶۵۶
+              ۰۲۱-۹۱۰۱۵۶۵۶
             </a>
           </div>
           <a
