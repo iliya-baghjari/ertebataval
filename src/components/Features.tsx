@@ -25,7 +25,8 @@ export function Features() {
     <section id="solutions" className="bg-[#F8F9FA] py-14 md:py-16">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="mb-9 flex flex-col items-center gap-2 text-center">
-          <span className="text-sm font-bold text-brand-orange">
+          <span className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-navy">
+            <span className="size-1.5 rounded-full bg-brand-orange" />
             دسته‌بندی محصولات
           </span>
           <h2 className="font-heading text-2xl font-extrabold tracking-tight text-[#1C1F24] sm:text-3xl">
@@ -39,7 +40,7 @@ export function Features() {
               key={feature.title}
               className="flex flex-col items-center gap-3 rounded-xl border border-[#e0e0e0] bg-white px-3 py-6 text-center transition-shadow hover:shadow-[0_4px_12px_rgba(0,0,0,0.08)]"
             >
-              <div className="inline-flex size-12 items-center justify-center rounded-lg bg-[#FFF3EA] text-brand-orange">
+              <div className="inline-flex size-12 items-center justify-center rounded-lg bg-brand-navy/8 text-brand-navy">
                 <feature.icon className="size-6" strokeWidth={2} />
               </div>
               <h3 className="font-heading text-sm font-bold text-[#1C1F24] sm:text-[15px]">

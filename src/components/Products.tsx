@@ -31,7 +31,8 @@ export function Products() {
     <section id="products" className="bg-white py-16 md:py-20">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="mb-10 flex flex-col items-center gap-2 text-center">
-          <span className="text-sm font-bold text-brand-orange">
+          <span className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-navy">
+            <span className="size-1.5 rounded-full bg-brand-orange" />
             محصولات منتخب
           </span>
           <h2 className="font-heading text-2xl font-extrabold tracking-tight text-[#1C1F24] sm:text-3xl">
@@ -71,7 +72,7 @@ export function Products() {
                 <div className="mt-auto flex items-center gap-2 pt-4">
                   <Button
                     asChild
-                    className="h-10 flex-1 rounded-lg bg-brand-orange text-sm font-bold text-white hover:bg-[#c85e15]"
+                    className="h-10 flex-1 rounded-lg bg-brand-navy text-sm font-bold text-white hover:bg-brand-navy/90"
                   >
                     <Link href="/farakhwan">استعلام قیمت</Link>
                   </Button>

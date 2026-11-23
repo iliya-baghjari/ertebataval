@@ -13,7 +13,7 @@ const footerLinks = [
 
 export function Footer() {
   return (
-    <footer className="border-t-[3px] border-brand-orange bg-[#F4F5F7]">
+    <footer className="border-t-[3px] border-brand-navy bg-[#F4F5F7]">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-3 md:gap-8 md:px-8">
         <div className="space-y-3">
           <BrandMark />
@@ -29,7 +29,7 @@ export function Footer() {
             <Link
               key={link.href}
               href={link.href}
-              className="transition-colors hover:text-brand-orange"
+              className="transition-colors hover:text-brand-navy"
             >
               {link.label}
             </Link>
@@ -40,30 +40,30 @@ export function Footer() {
           <p className="mb-1 font-bold text-[#1C1F24]">تماس با ما</p>
           <a
             href="tel:+982191000000"
-            className="flex items-center gap-2.5 hover:text-brand-orange"
+            className="flex items-center gap-2.5 hover:text-brand-navy"
           >
-            <span className="inline-flex size-8 items-center justify-center rounded-lg bg-brand-orange text-white">
+            <span className="inline-flex size-8 items-center justify-center rounded-lg bg-brand-navy text-white">
               <Phone className="size-3.5" />
             </span>
             <span dir="ltr">۰۲۱-۹۱۰۰۰۰۰۰</span>
           </a>
           <a
             href="mailto:info@ertebataval.com"
-            className="flex items-center gap-2.5 hover:text-brand-orange"
+            className="flex items-center gap-2.5 hover:text-brand-navy"
           >
-            <span className="inline-flex size-8 items-center justify-center rounded-lg bg-brand-orange text-white">
+            <span className="inline-flex size-8 items-center justify-center rounded-lg bg-brand-navy text-white">
               <Mail className="size-3.5" />
             </span>
             <span dir="ltr">info@ertebataval.com</span>
           </a>
           <p className="flex items-start gap-2.5">
-            <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-orange text-white">
+            <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-navy text-white">
               <MapPin className="size-3.5" />
             </span>
             تهران، ایران
           </p>
           <p className="flex items-start gap-2.5">
-            <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-orange text-white">
+            <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-navy text-white">
               <Clock3 className="size-3.5" />
             </span>
             شنبه تا چهارشنبه ۸–۱۷

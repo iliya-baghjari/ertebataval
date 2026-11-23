@@ -19,7 +19,10 @@ export function About() {
         </div>
 
         <div>
-          <span className="text-sm font-bold text-[#A64F12]">درباره ارتباط اول</span>
+          <span className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-navy">
+            <span className="size-1.5 rounded-full bg-brand-orange" />
+            درباره ارتباط اول
+          </span>
           <h2 className="mt-3 font-heading text-2xl font-extrabold leading-10 tracking-tight text-[#1C1F24] sm:text-[1.75rem]">
             از ایده تا محصول نهایی
           </h2>
@@ -37,7 +40,7 @@ export function About() {
               "پیکربندی، قطعات یدکی و برنامه‌ریزی استقرار محلی",
             ].map((item) => (
               <li key={item} className="flex items-start gap-2.5">
-                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-orange" />
+                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-navy" />
                 {item}
               </li>
             ))}

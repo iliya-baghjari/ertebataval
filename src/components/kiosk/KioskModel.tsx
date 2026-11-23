@@ -61,7 +61,7 @@ export function KioskModel({
 
       <group position={[0.24, 1.72, 0.12]} rotation={[-0.35, 0.2, 0.08]}>
         <RoundedBox args={[0.14, 0.22, 0.05]} radius={0.015} smoothness={3}>
-          <meshStandardMaterial color="#f07818" roughness={0.45} metalness={0.2} />
+          <meshStandardMaterial color="#ff4f00" roughness={0.45} metalness={0.2} />
         </RoundedBox>
         <mesh position={[0, 0.04, 0.028]}>
           <planeGeometry args={[0.1, 0.08]} />

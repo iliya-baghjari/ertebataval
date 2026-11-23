@@ -42,6 +42,7 @@
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
   --color-brand-orange: var(--brand-orange);
+  --color-brand-accent: var(--brand-accent);
   --color-brand-sky: var(--brand-sky);
   --color-brand-navy: var(--brand-navy);
   --color-surface: var(--surface);
@@ -56,45 +57,46 @@
 }
 
 :root {
-  --brand-orange: #e37224;
+  --brand-navy: #295cab;
+  --brand-orange: #ff4f00;
+  --brand-accent: #ff4f00;
   --brand-sky: #5eb8ef;
-  --brand-navy: #295cad;
   --background: #ffffff;
   --foreground: #1c1f24;
   --card: #ffffff;
   --card-foreground: #1c1f24;
   --popover: #ffffff;
   --popover-foreground: #1c1f24;
-  --primary: #295cad;
+  --primary: #295cab;
   --primary-foreground: #ffffff;
   --secondary: #f6f8fb;
   --secondary-foreground: #1c1f24;
   --muted: #f4f5f7;
   --muted-foreground: #555b63;
-  --accent: #fff3ea;
-  --accent-foreground: #a64f12;
+  --accent: #fff1eb;
+  --accent-foreground: #ff4f00;
   --destructive: oklch(0.577 0.245 27.325);
   --border: #ececec;
   --input: #ececec;
-  --ring: #295cad;
-  --brand: #e37224;
+  --ring: #295cab;
+  --brand: #295cab;
   --brand-foreground: #ffffff;
   --surface: #fafafb;
   --ink: #1c1f24;
-  --chart-1: #e37224;
+  --chart-1: #295cab;
   --chart-2: #5eb8ef;
-  --chart-3: #295cad;
+  --chart-3: #ff4f00;
   --chart-4: #8ec8ee;
-  --chart-5: #ffc089;
+  --chart-5: #ffb089;
   --radius: 0.55rem;
   --sidebar: #fafafb;
   --sidebar-foreground: #1c1f24;
-  --sidebar-primary: #295cad;
+  --sidebar-primary: #295cab;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #f6f8fb;
   --sidebar-accent-foreground: #1c1f24;
   --sidebar-border: #ececec;
-  --sidebar-ring: #295cad;
+  --sidebar-ring: #295cab;
 }
 
 @layer base {

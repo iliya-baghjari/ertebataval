@@ -28,14 +28,15 @@ export function Hero() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 55% 50% at 88% 18%, rgba(41,92,173,0.35), transparent 55%), radial-gradient(ellipse 40% 40% at 8% 78%, rgba(227,114,36,0.18), transparent 50%), linear-gradient(135deg,#1C1F24 0%,#2a2a2a 55%,#1f1f1f 100%)",
+            "radial-gradient(ellipse 55% 50% at 88% 18%, rgba(41,92,171,0.4), transparent 55%), radial-gradient(ellipse 35% 35% at 8% 78%, rgba(255,79,0,0.12), transparent 50%), linear-gradient(135deg,#1C1F24 0%,#2a2a2a 55%,#1f1f1f 100%)",
         }}
       />
 
       <div className="relative mx-auto max-w-6xl px-5 md:px-8">
         <div className="grid items-center gap-10 py-12 md:grid-cols-[1.05fr_0.95fr] md:gap-8 md:py-16 lg:py-20">
           <div className="space-y-6">
-            <span className="inline-flex rounded-full bg-brand-orange/15 px-4 py-1.5 text-[13px] font-semibold text-[#FFB877]">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/8 px-4 py-1.5 text-[13px] font-semibold text-[#C7CCD4]">
+              <span className="size-1.5 rounded-full bg-brand-orange" />
               تولیدکننده تجهیزات لمسی و سلف‌سرویس
             </span>
 
@@ -58,7 +59,7 @@ export function Hero() {
               <Button
                 asChild
                 size="lg"
-                className="h-12 rounded-lg bg-brand-orange px-6 text-sm font-bold text-white hover:bg-[#c85e15]"
+                className="h-12 rounded-lg bg-brand-navy px-6 text-sm font-bold text-white hover:bg-brand-navy/90"
               >
                 <a href="#products">مشاهده محصولات</a>
               </Button>
@@ -105,7 +106,7 @@ export function Hero() {
               <div className="mt-1 text-[13px] font-medium text-[#666]">
                 {stat.label}
               </div>
-              <span className="absolute bottom-3 left-3 inline-flex size-8 items-center justify-center rounded-lg bg-brand-orange text-white">
+              <span className="absolute bottom-3 left-3 inline-flex size-8 items-center justify-center rounded-lg bg-brand-navy text-white">
                 <stat.icon className="size-4" strokeWidth={2.2} />
               </span>
             </div>

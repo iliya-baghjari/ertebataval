@@ -31,7 +31,7 @@ export function Header() {
     <header className="sticky top-0 z-50 bg-white">
       <div
         className={cn(
-          "overflow-hidden bg-brand-orange text-white transition-[height] duration-300",
+          "overflow-hidden bg-brand-navy text-white transition-[height] duration-300",
           scrolled ? "h-0" : "h-10"
         )}
       >
@@ -45,7 +45,7 @@ export function Header() {
               className="hidden shrink-0 items-center gap-1.5 sm:inline-flex hover:opacity-90"
               dir="ltr"
             >
-              <Phone className="size-3.5" />
+              <Phone className="size-3.5 text-brand-orange" />
               ۰۲۱-۹۱۰۰۰۰۰۰
             </a>
           </div>
@@ -88,7 +88,7 @@ export function Header() {
             <Button
               asChild
               size="lg"
-              className="hidden h-10 rounded-lg bg-brand-orange px-5 text-sm font-bold text-white hover:bg-[#c85e15] md:inline-flex"
+              className="hidden h-10 rounded-lg bg-brand-navy px-5 text-sm font-bold text-white hover:bg-brand-navy/90 md:inline-flex"
             >
               <Link href="/farakhwan">ثبت سفارش</Link>
             </Button>
@@ -119,7 +119,7 @@ export function Header() {
               ))}
               <Button
                 asChild
-                className="mt-2 w-full rounded-lg bg-brand-orange text-white hover:bg-[#c85e15]"
+                className="mt-2 w-full rounded-lg bg-brand-navy text-white hover:bg-brand-navy/90"
               >
                 <Link href="/farakhwan" onClick={() => setOpen(false)}>
                   ثبت سفارش

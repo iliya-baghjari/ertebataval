@@ -77,7 +77,10 @@ export function FarakhwanForm() {
     <section className="bg-[#FAFAFB] py-16 md:py-20">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[0.9fr_1.15fr] md:gap-16 md:px-8">
         <div>
-          <span className="text-sm font-bold text-[#A64F12]">شرکت در فراخوان</span>
+          <span className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-navy">
+            <span className="size-1.5 rounded-full bg-brand-orange" />
+            شرکت در فراخوان
+          </span>
           <h1 className="mt-3 font-heading text-3xl font-extrabold tracking-tight text-[#1C1F24] sm:text-4xl">
             فرم سفارش کیوسک برای سازمان‌ها
           </h1>
@@ -230,7 +233,7 @@ export function FarakhwanForm() {
             </p>
           )}
           {status === "sent" && (
-            <p className="text-sm font-medium text-brand-orange" role="status">
+            <p className="text-sm font-medium text-brand-navy" role="status">
               درخواست شما در فراخوان ثبت شد؛ به‌زودی با شما تماس می‌گیریم.
             </p>
           )}

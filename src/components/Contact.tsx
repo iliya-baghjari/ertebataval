@@ -60,7 +60,10 @@ export function Contact() {
     <section id="contact" className="bg-white py-16 md:py-20">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[0.9fr_1.1fr] md:gap-16 md:px-8">
         <div>
-          <span className="text-sm font-bold text-[#A64F12]">تماس با ما</span>
+          <span className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-navy">
+            <span className="size-1.5 rounded-full bg-brand-orange" />
+            تماس با ما
+          </span>
           <h2 className="mt-3 font-heading text-2xl font-extrabold tracking-tight text-[#1C1F24] sm:text-3xl">
             بگویید کیوسک باید کجا بایستد
           </h2>
@@ -73,7 +76,7 @@ export function Contact() {
               <span className="text-[#6B7280]">ایمیل</span>
               <br />
               <a
-                className="font-medium hover:text-brand-orange"
+                className="font-medium hover:text-brand-navy"
                 href="mailto:info@ertebataval.com"
                 dir="ltr"
               >
@@ -84,7 +87,7 @@ export function Contact() {
               <span className="text-[#6B7280]">تلفن</span>
               <br />
               <a
-                className="font-medium hover:text-brand-orange"
+                className="font-medium hover:text-brand-navy"
                 href="tel:+982191000000"
                 dir="ltr"
               >
@@ -162,7 +165,7 @@ export function Contact() {
             </p>
           )}
           {status === "sent" && (
-            <p className="text-sm font-medium text-brand-orange" role="status">
+            <p className="text-sm font-medium text-brand-navy" role="status">
               پیام شما دریافت شد؛ به‌زودی پاسخ می‌دهیم.
             </p>
           )}

@@ -61,7 +61,8 @@ export function KioskExperience() {
     <section id="experience" className="bg-white py-16 md:py-20">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="mx-auto mb-10 max-w-2xl text-center">
-          <span className="rounded bg-[#FFF3EA] px-2.5 py-0.5 text-sm font-bold text-[#A64F12]">
+          <span className="inline-flex items-center gap-1.5 rounded bg-brand-navy/8 px-2.5 py-0.5 text-sm font-bold text-brand-navy">
+            <span className="size-1.5 rounded-full bg-brand-orange" />
             تجربه تعاملی
           </span>
           <h2 className="mt-3 font-heading text-2xl font-extrabold tracking-tight text-[#1C1F24] sm:text-3xl">
