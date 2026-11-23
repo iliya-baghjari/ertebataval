@@ -7,13 +7,13 @@ type SceneProps = { onError?: () => void };
 
 function SceneFallback() {
   return (
-    <div className="relative flex h-full min-h-[420px] items-center justify-center">
+    <div className="relative flex h-full min-h-[280px] items-center justify-center sm:min-h-[360px]">
       <Image
         src="/products/0a4ee4ba-5a4b-4890-9384-d4f8e333a071.jpg"
         alt="کیوسک ایستاده ارتباط اول"
         width={640}
         height={820}
-        className="h-auto max-h-[60vh] w-auto object-contain drop-shadow-xl"
+        className="h-auto max-h-[48vh] w-auto object-contain drop-shadow-xl sm:max-h-[60vh]"
       />
     </div>
   );
@@ -43,14 +43,14 @@ function ExperienceCanvas() {
 
   if (!Scene) {
     return (
-      <div className="flex h-full min-h-[420px] items-center justify-center">
+      <div className="flex h-full min-h-[280px] items-center justify-center sm:min-h-[360px]">
         <div className="h-[65%] w-[34%] max-w-[200px] animate-pulse rounded-xl bg-[#EDF0F6]" />
       </div>
     );
   }
 
   return (
-    <div className="h-full min-h-[420px] w-full">
+    <div className="h-full min-h-[280px] w-full sm:min-h-[360px]">
       <Scene onError={() => setFailed(true)} />
     </div>
   );
@@ -74,7 +74,7 @@ export function KioskExperience() {
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-[#EDF0F6] bg-[#F6F8FB] h-[62vh] min-h-[440px] w-full md:h-[70vh] md:min-h-[560px]">
+        <div className="h-[52vh] min-h-[320px] w-full overflow-hidden rounded-2xl border border-[#EDF0F6] bg-[#F6F8FB] sm:h-[58vh] sm:min-h-[400px] md:h-[70vh] md:min-h-[560px]">
           <ExperienceCanvas />
         </div>
       </div>

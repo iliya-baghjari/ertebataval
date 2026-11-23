@@ -30,10 +30,10 @@ export function Contact() {
           </p>
         </div>
 
-        <div className="mx-auto mt-10 grid max-w-4xl gap-4 sm:grid-cols-3">
+        <div className="mx-auto mt-10 grid max-w-4xl gap-3 sm:grid-cols-3 sm:gap-4">
           <a
             href="tel:+982191015656"
-            className="flex flex-col items-center gap-3 rounded-2xl border border-[#EDF0F6] bg-[#FAFAFB] px-5 py-6 text-center transition-shadow hover:shadow-[0_8px_24px_rgba(20,25,60,0.08)]"
+            className="flex flex-col items-center gap-3 rounded-2xl border border-[#EDF0F6] bg-[#FAFAFB] px-4 py-5 text-center transition-shadow hover:shadow-[0_8px_24px_rgba(20,25,60,0.08)] sm:px-5 sm:py-6"
           >
             <span className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-navy text-white">
               <Phone className="size-5" />
@@ -45,7 +45,7 @@ export function Contact() {
           </a>
           <a
             href="tel:+989921003811"
-            className="flex flex-col items-center gap-3 rounded-2xl border border-[#EDF0F6] bg-[#FAFAFB] px-5 py-6 text-center transition-shadow hover:shadow-[0_8px_24px_rgba(20,25,60,0.08)]"
+            className="flex flex-col items-center gap-3 rounded-2xl border border-[#EDF0F6] bg-[#FAFAFB] px-4 py-5 text-center transition-shadow hover:shadow-[0_8px_24px_rgba(20,25,60,0.08)] sm:px-5 sm:py-6"
           >
             <span className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-navy text-white">
               <Smartphone className="size-5" />
@@ -57,22 +57,25 @@ export function Contact() {
           </a>
           <a
             href="mailto:esimcorporation@gmail.com"
-            className="flex flex-col items-center gap-3 rounded-2xl border border-[#EDF0F6] bg-[#FAFAFB] px-5 py-6 text-center transition-shadow hover:shadow-[0_8px_24px_rgba(20,25,60,0.08)]"
+            className="flex flex-col items-center gap-3 rounded-2xl border border-[#EDF0F6] bg-[#FAFAFB] px-4 py-5 text-center transition-shadow hover:shadow-[0_8px_24px_rgba(20,25,60,0.08)] sm:px-5 sm:py-6"
           >
             <span className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-navy text-white">
               <Mail className="size-5" />
             </span>
             <span className="text-sm font-bold text-[#1C1F24]">ایمیل</span>
-            <span className="text-sm font-medium text-brand-navy" dir="ltr">
+            <span
+              className="max-w-full break-all text-xs font-medium text-brand-navy sm:text-sm"
+              dir="ltr"
+            >
               esimcorporation@gmail.com
             </span>
           </a>
         </div>
 
-        <div className="mt-8 flex justify-center">
+        <div className="mt-8 flex justify-center px-1">
           <Button
             asChild
-            className="h-11 rounded-lg bg-brand-navy px-6 text-sm font-bold text-white hover:bg-brand-navy/90"
+            className="h-11 w-full max-w-md rounded-lg bg-brand-navy px-6 text-sm font-bold text-white hover:bg-brand-navy/90 sm:w-auto"
           >
             <Link href="/summoning">شرکت در فراخوان ارتباط اول</Link>
           </Button>

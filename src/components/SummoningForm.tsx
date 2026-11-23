@@ -79,14 +79,14 @@ export function SummoningForm() {
   }
 
   return (
-    <section className="bg-[#FAFAFB] py-16 md:py-20">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[0.85fr_1.15fr] md:gap-16 md:px-8">
+    <section className="bg-[#FAFAFB] py-12 md:py-20">
+      <div className="mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-[0.85fr_1.15fr] md:gap-16 md:px-8">
         <div>
           <span className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-navy">
             <span className="size-1.5 rounded-full bg-brand-orange" />
             فراخوان سازمانی
           </span>
-          <h2 className="mt-3 font-heading text-3xl font-extrabold tracking-tight text-[#1C1F24] sm:text-4xl">
+          <h2 className="mt-3 font-heading text-2xl font-extrabold tracking-tight text-[#1C1F24] sm:text-3xl md:text-4xl">
             ثبت اطلاعات دفتر و نمایندگی
           </h2>
           <p className="mt-4 max-w-md text-[15px] leading-8 text-[#555B63]">
@@ -97,10 +97,10 @@ export function SummoningForm() {
 
         <form
           onSubmit={onSubmit}
-          className="space-y-5 rounded-2xl border border-[#EDF0F6] bg-white p-6 md:p-8"
+          className="space-y-5 rounded-2xl border border-[#EDF0F6] bg-white p-4 sm:p-6 md:p-8"
           noValidate
         >
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-5 md:grid-cols-2">
             <FloatingField
               label="نام و نام خانوادگی مدیر دفتر"
               value={form.managerName}

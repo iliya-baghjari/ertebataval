@@ -62,9 +62,9 @@ export function FloatingField({
       <label
         htmlFor={id}
         className={cn(
-          "pointer-events-none absolute right-3.5 origin-right text-[#6B7280] transition-all duration-200 ease-out",
+          "pointer-events-none absolute right-3.5 left-3.5 origin-right truncate text-[#6B7280] transition-all duration-200 ease-out",
           floated
-            ? "top-1.5 text-[11px] font-medium text-brand-navy"
+            ? "top-1.5 left-auto max-w-[calc(100%-1.75rem)] text-[11px] font-medium text-brand-navy"
             : multiline
               ? "top-4 text-sm"
               : "top-1/2 -translate-y-1/2 text-sm"

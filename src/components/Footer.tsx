@@ -12,7 +12,7 @@ const footerLinks = [
 export function Footer() {
   return (
     <footer className="border-t-[3px] border-brand-navy bg-[#F4F5F7]">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-3 md:gap-8 md:px-8">
+      <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 sm:gap-10 sm:py-12 md:grid-cols-3 md:gap-8 md:px-8">
         <div className="space-y-3">
           <BrandMark />
           <p className="text-sm leading-7 text-[#666]">
@@ -38,30 +38,32 @@ export function Footer() {
           <p className="mb-1 font-bold text-[#1C1F24]">تماس با ارتباط اول</p>
           <a
             href="tel:+982191015656"
-            className="flex items-center gap-2.5 hover:text-brand-navy"
+            className="flex min-w-0 items-center gap-2.5 hover:text-brand-navy"
           >
-            <span className="inline-flex size-8 items-center justify-center rounded-lg bg-brand-navy text-white">
+            <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-navy text-white">
               <Phone className="size-3.5" />
             </span>
             <span dir="ltr">۰۲۱-۹۱۰۱۵۶۵۶</span>
           </a>
           <a
             href="tel:+989921003811"
-            className="flex items-center gap-2.5 hover:text-brand-navy"
+            className="flex min-w-0 items-center gap-2.5 hover:text-brand-navy"
           >
-            <span className="inline-flex size-8 items-center justify-center rounded-lg bg-brand-navy text-white">
+            <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-navy text-white">
               <Smartphone className="size-3.5" />
             </span>
             <span dir="ltr">۰۹۹۲۱۰۰۳۸۱۱</span>
           </a>
           <a
             href="mailto:esimcorporation@gmail.com"
-            className="flex items-center gap-2.5 hover:text-brand-navy"
+            className="flex min-w-0 items-start gap-2.5 hover:text-brand-navy"
           >
-            <span className="inline-flex size-8 items-center justify-center rounded-lg bg-brand-navy text-white">
+            <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-navy text-white">
               <Mail className="size-3.5" />
             </span>
-            <span dir="ltr">esimcorporation@gmail.com</span>
+            <span className="min-w-0 break-all" dir="ltr">
+              esimcorporation@gmail.com
+            </span>
           </a>
           <p className="flex items-start gap-2.5">
             <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-navy text-white">

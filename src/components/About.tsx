@@ -6,20 +6,20 @@ import { Button } from "@/components/ui/button";
 export function About() {
   return (
     <section id="about" className="bg-[#FAFAFB] py-16 md:py-20">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-2 md:gap-14 md:px-8">
-        <div className="relative overflow-hidden rounded-2xl border border-[#EDF0F6] bg-white p-4 shadow-[0_18px_40px_rgba(20,25,60,0.08)]">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#F6F8FB]">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 md:grid-cols-2 md:gap-14 md:px-8">
+        <div className="relative order-2 overflow-hidden rounded-2xl border border-[#EDF0F6] bg-white p-3 shadow-[0_18px_40px_rgba(20,25,60,0.08)] sm:p-4 md:order-1">
+          <div className="relative aspect-[4/5] max-h-[420px] overflow-hidden rounded-xl bg-[#F6F8FB] md:max-h-none">
             <Image
               src="/products/hamrah-aval-source.jpg"
               alt="کیوسک دیجیتال همراه اول — ارتباط اول"
               fill
-              className="object-contain p-6"
+              className="object-contain p-4 sm:p-6"
               sizes="(max-width: 768px) 100vw, 45vw"
             />
           </div>
         </div>
 
-        <div>
+        <div className="order-1 md:order-2">
           <div className="mb-5">
             <BrandMark size="md" />
           </div>

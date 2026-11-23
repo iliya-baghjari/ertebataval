@@ -33,7 +33,7 @@ export function Header() {
           scrolled ? "h-0" : "h-10"
         )}
       >
-        <div className="mx-auto flex h-10 max-w-6xl items-center justify-between gap-4 px-5 text-[12px] font-medium md:px-8">
+        <div className="mx-auto flex h-10 max-w-6xl items-center justify-between gap-3 px-4 text-[11px] font-medium sm:px-5 sm:text-[12px] md:px-8">
           <div className="flex min-w-0 items-center gap-4 overflow-hidden">
             <span className="truncate">ارتباط اول · کیوسک دیجیتال همراه اول</span>
             <a
@@ -61,7 +61,7 @@ export function Header() {
           scrolled && "shadow-[0_4px_18px_rgba(0,0,0,0.06)]"
         )}
       >
-        <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-4 px-5 md:h-[4.75rem] md:px-8">
+        <div className="mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between gap-3 px-4 sm:h-[4.5rem] sm:px-5 md:h-[4.75rem] md:px-8">
           <div className="flex min-w-0 items-center gap-5 lg:gap-8">
             <Link href="/" className="shrink-0" aria-label="ارتباط اول">
               <BrandMark size="lg" />
