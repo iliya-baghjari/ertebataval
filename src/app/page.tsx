@@ -14,8 +14,8 @@ export default function Home() {
       <Features />
       <Products />
       <KioskExperience />
-      <About />
       <AdminPanel />
+      <About />
       <CtaBand />
       <Contact />
     </>
