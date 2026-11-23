@@ -74,30 +74,28 @@ export function FarakhwanForm() {
   }
 
   return (
-    <section className="section-atmosphere border-t border-border/60 py-16 md:py-24">
+    <section className="bg-[#FAFAFB] py-16 md:py-20">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[0.9fr_1.15fr] md:gap-16 md:px-8">
         <div>
-          <p className="text-sm font-semibold tracking-[0.18em] text-brand-orange">
-            شرکت در فراخوان
-          </p>
-          <h1 className="mt-3 font-heading text-3xl font-extrabold tracking-tight text-brand-navy sm:text-4xl">
+          <span className="text-sm font-bold text-[#A64F12]">شرکت در فراخوان</span>
+          <h1 className="mt-3 font-heading text-3xl font-extrabold tracking-tight text-[#1C1F24] sm:text-4xl">
             فرم سفارش کیوسک برای سازمان‌ها
           </h1>
-          <p className="mt-4 max-w-md text-base leading-8 text-muted-foreground">
+          <p className="mt-4 max-w-md text-[15px] leading-8 text-[#555B63]">
             مشخصات شرکت، تعداد و مدل کیوسک را وارد کنید تا درخواست شما در
             فراخوان ثبت شود و تیم فروش برای هماهنگی استقرار تماس بگیرد.
           </p>
-          <ul className="mt-8 space-y-3 text-sm leading-7 text-brand-navy/80">
+          <ul className="mt-8 space-y-3 text-sm leading-7 text-[#2C313A]">
             <li className="flex gap-2">
-              <span className="mt-2 size-1.5 shrink-0 bg-brand-orange" />
+              <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-orange" />
               مناسب اپراتورها، بانک‌ها، فروشگاه‌ها و مراکز خدماتی
             </li>
             <li className="flex gap-2">
-              <span className="mt-2 size-1.5 shrink-0 bg-brand-sky" />
+              <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-sky" />
               امکان سفارش مدل‌های ایستاده، خدماتی و پرداخت
             </li>
             <li className="flex gap-2">
-              <span className="mt-2 size-1.5 shrink-0 bg-brand-navy" />
+              <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-navy" />
               پشتیبانی پیکربندی، ارسال و استقرار در سایت
             </li>
           </ul>
@@ -105,7 +103,7 @@ export function FarakhwanForm() {
 
         <form
           onSubmit={onSubmit}
-          className="space-y-5 rounded-md border border-brand-sky/30 bg-white/90 p-6 shadow-[0_24px_60px_-40px_rgba(41,92,173,0.45)] md:p-8"
+          className="space-y-5 rounded-2xl border border-[#EDF0F6] bg-white p-6 md:p-8"
           noValidate
         >
           <div className="space-y-2">
@@ -116,7 +114,7 @@ export function FarakhwanForm() {
               value={form.company}
               onChange={(event) => updateField("company", event.target.value)}
               placeholder="نام حقوقی شرکت"
-              className="h-10 bg-white"
+                className="h-10 rounded-lg bg-[#FAFAFB]"
               autoComplete="organization"
             />
           </div>
@@ -132,7 +130,7 @@ export function FarakhwanForm() {
                   updateField("contactName", event.target.value)
                 }
                 placeholder="نام و نام خانوادگی"
-                className="h-10 bg-white"
+                className="h-10 rounded-lg bg-[#FAFAFB]"
                 autoComplete="name"
               />
             </div>
@@ -145,7 +143,7 @@ export function FarakhwanForm() {
                 value={form.phone}
                 onChange={(event) => updateField("phone", event.target.value)}
                 placeholder="09xxxxxxxxx"
-                className="h-10 bg-white"
+                className="h-10 rounded-lg bg-[#FAFAFB]"
                 autoComplete="tel"
                 dir="ltr"
               />
@@ -162,7 +160,7 @@ export function FarakhwanForm() {
                 value={form.email}
                 onChange={(event) => updateField("email", event.target.value)}
                 placeholder="orders@company.com"
-                className="h-10 bg-white"
+                className="h-10 rounded-lg bg-[#FAFAFB]"
                 autoComplete="email"
                 dir="ltr"
               />
@@ -177,7 +175,7 @@ export function FarakhwanForm() {
                 value={form.quantity}
                 onChange={(event) => updateField("quantity", event.target.value)}
                 placeholder="مثلاً ۱۰"
-                className="h-10 bg-white"
+                className="h-10 rounded-lg bg-[#FAFAFB]"
                 dir="ltr"
               />
             </div>
@@ -191,7 +189,7 @@ export function FarakhwanForm() {
                 name="model"
                 value={form.model}
                 onChange={(event) => updateField("model", event.target.value)}
-                className="h-10 w-full rounded-md border border-input bg-white px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="h-10 w-full rounded-lg border border-input bg-[#FAFAFB] px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 <option value="">انتخاب کنید</option>
                 {models.map((model) => (
@@ -209,7 +207,7 @@ export function FarakhwanForm() {
                 value={form.cities}
                 onChange={(event) => updateField("cities", event.target.value)}
                 placeholder="تهران، اصفهان، …"
-                className="h-10 bg-white"
+                className="h-10 rounded-lg bg-[#FAFAFB]"
               />
             </div>
           </div>
@@ -222,7 +220,7 @@ export function FarakhwanForm() {
               value={form.message}
               onChange={(event) => updateField("message", event.target.value)}
               placeholder="نیازمندی‌های پرداخت، زمان‌بندی تحویل، شرایط استقرار…"
-              className="min-h-32 bg-white"
+              className="min-h-32 rounded-lg bg-[#FAFAFB]"
             />
           </div>
 
@@ -240,7 +238,7 @@ export function FarakhwanForm() {
           <Button
             type="button"
             size="lg"
-            className="h-11 w-full rounded-md bg-brand-navy px-6 text-white hover:bg-brand-navy/90 sm:w-auto"
+            className="h-11 w-full rounded-lg bg-brand-navy px-6 font-bold text-white hover:bg-brand-navy/90 sm:w-auto"
             disabled={status === "sending"}
             onClick={sendOrder}
           >

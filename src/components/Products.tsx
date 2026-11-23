@@ -1,93 +1,81 @@
 import Image from "next/image";
+import Link from "next/link";
 
 const products = [
   {
     name: "کیوسک ایستاده ارتباط اول",
+    category: "سلف‌سرویس ایستاده",
     summary:
-      "پایه تمام‌قد با نمایشگر لمسی عمودی، سکوی پرداخت و پرینتر رسید.",
+      "پایه تمام‌قد با نمایشگر لمسی عمودی، سکوی پرداخت و پرینتر رسید — مناسب شعب پرتردد.",
     image: "/products/0a4ee4ba-5a4b-4890-9384-d4f8e333a071.jpg",
-    specs: ["نمایشگر عمودی ۳۲ اینچ", "کارتخوان یکپارچه", "پرینتر رسید"],
   },
   {
     name: "ایستگاه خدماتی ارتباط اول",
+    category: "لابی و شوروم",
     summary:
-      "بدنه مشکی مات، مناسب لابی‌های پرتردد و شوروم اپراتورهای مخابراتی.",
+      "بدنه مشکی مات برای لابی‌های مخابراتی؛ اسکنر مدارک و پایه امن یکپارچه.",
     image: "/products/0cbba622-79db-4a7b-93fa-7bef91c57ace.jpg",
-    specs: ["اسکنر کارت / مدارک", "پایه امن", "مدیریت کابل داخلی"],
   },
   {
     name: "ترمینال پرداخت ارتباط اول",
+    category: "پرداخت و صندوق",
     summary:
       "آماده سلف‌چک‌اوت با ماژول POS نارنجی و پرداخت بدون تماس.",
     image: "/products/37f7bee5-77d3-4487-b1e7-35e333c37019.jpg",
-    specs: ["پرداخت بدون تماس", "خنک‌سازی بی‌صدا", "لوازم جانبی ماژولار"],
   },
 ];
 
 export function Products() {
   return (
-    <section id="products" className="section-atmosphere border-t border-border/60 py-20 md:py-28">
+    <section id="products" className="bg-[#FAFAFB] py-16 md:py-20">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <div className="max-w-2xl">
-          <p className="text-sm font-semibold tracking-[0.18em] text-brand-orange">
-            محصولات
-          </p>
-          <h2 className="mt-3 font-heading text-3xl font-extrabold tracking-tight text-brand-navy sm:text-4xl">
-            سخت‌افزاری برای صف‌هایی که تمام نمی‌شوند.
+        <div className="mb-10 flex flex-col items-center gap-2 text-center">
+          <span className="rounded bg-white px-2.5 py-0.5 text-sm font-bold text-[#A64F12]">
+            محصولات منتخب
+          </span>
+          <h2 className="font-heading text-2xl font-extrabold tracking-tight text-[#1C1F24] sm:text-3xl">
+            انتخاب ارتباط اول
           </h2>
-          <p className="mt-4 text-base leading-8 text-muted-foreground sm:text-lg">
-            سه پیکربندی با یک زبان طراحی: بدنه مشکی آرام، رابط عمودی روشن و
-            سخت‌افزار پرداخت در دسترس کاربر.
+          <p className="mt-1 max-w-2xl text-sm leading-7 text-[#555B63] sm:text-base">
+            سه پیکربندی برای شعب، لابی و پرداخت — با زبان طراحی یکسان و سخت‌افزار
+            آماده استقرار.
           </p>
         </div>
 
-        <div className="mt-14 space-y-16 md:space-y-24">
-          {products.map((product, index) => {
-            const reversed = index % 2 === 1;
-            return (
-              <article
-                key={product.name}
-                className="grid items-center gap-8 md:grid-cols-2 md:gap-14"
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {products.map((product) => (
+            <article
+              key={product.name}
+              className="group flex flex-col rounded-2xl border border-[#EDF0F6] bg-white p-3 pb-4 transition-all duration-250 hover:-translate-y-1 hover:border-[#DBE1EE] hover:shadow-[0_14px_30px_rgba(20,25,60,0.11)]"
+            >
+              <div className="relative aspect-square overflow-hidden rounded-[11px] bg-[#F6F8FB]">
+                <Image
+                  src={product.image}
+                  alt={product.name}
+                  fill
+                  className="object-contain p-4 transition-transform duration-300 group-hover:scale-[1.03]"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+              </div>
+              <div className="mt-3 space-y-1.5 px-1">
+                <p className="text-[13px] font-medium text-[#5C6270]">
+                  {product.category}
+                </p>
+                <h3 className="font-heading text-[15px] font-extrabold leading-6 text-[#1C1F24]">
+                  {product.name}
+                </h3>
+                <p className="text-[13px] leading-7 text-[#555B63]">
+                  {product.summary}
+                </p>
+              </div>
+              <Link
+                href="/farakhwan"
+                className="mt-3 px-1 text-sm font-bold text-brand-navy transition-colors hover:text-brand-orange"
               >
-                <div className={reversed ? "md:order-2" : undefined}>
-                  <div className="relative overflow-hidden rounded-md bg-[linear-gradient(160deg,#f8fbff,#d7eaf7)] ring-1 ring-brand-sky/25">
-                    <div
-                      aria-hidden
-                      className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-brand-orange via-brand-sky to-brand-navy"
-                    />
-                    <Image
-                      src={product.image}
-                      alt={product.name}
-                      width={900}
-                      height={1100}
-                      className="mx-auto h-auto w-full max-w-md object-contain p-6 md:p-10"
-                      sizes="(max-width: 768px) 100vw, 40vw"
-                      priority={index === 0}
-                    />
-                  </div>
-                </div>
-                <div className={reversed ? "md:order-1" : undefined}>
-                  <h3 className="font-heading text-2xl font-extrabold tracking-tight text-brand-navy sm:text-3xl">
-                    {product.name}
-                  </h3>
-                  <p className="mt-4 max-w-md text-base leading-8 text-muted-foreground">
-                    {product.summary}
-                  </p>
-                  <ul className="mt-6 space-y-2.5">
-                    {product.specs.map((spec) => (
-                      <li
-                        key={spec}
-                        className="flex items-center gap-3 text-sm text-brand-navy/80"
-                      >
-                        <span className="size-1.5 rounded-none bg-gradient-to-l from-brand-orange to-brand-sky" />
-                        {spec}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            );
-          })}
+                درخواست قیمت ←
+              </Link>
+            </article>
+          ))}
         </div>
       </div>
     </section>

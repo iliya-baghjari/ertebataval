@@ -1,18 +1,20 @@
 import { Hero } from "@/components/Hero";
-import { KioskCarousel } from "@/components/KioskCarousel";
-import { KioskExperience } from "@/components/KioskExperience";
+import { Features } from "@/components/Features";
 import { Products } from "@/components/Products";
+import { KioskExperience } from "@/components/KioskExperience";
 import { About } from "@/components/About";
+import { CtaBand } from "@/components/CtaBand";
 import { Contact } from "@/components/Contact";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <KioskCarousel />
-      <KioskExperience />
+      <Features />
       <Products />
+      <KioskExperience />
       <About />
+      <CtaBand />
       <Contact />
     </>
   );

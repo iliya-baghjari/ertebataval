@@ -1,57 +1,54 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+
 export function About() {
   return (
-    <section
-      id="about"
-      className="relative overflow-hidden bg-brand-navy py-20 text-white md:py-28"
-    >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 55% 50% at 10% 20%, rgba(94,184,239,0.28), transparent 55%), radial-gradient(ellipse 45% 40% at 90% 80%, rgba(240,120,24,0.22), transparent 50%)",
-        }}
-      />
-      <div className="relative mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[1.1fr_0.9fr] md:gap-16 md:px-8">
-        <div>
-          <p className="text-sm font-semibold tracking-[0.18em] text-brand-sky">
-            درباره ما
-          </p>
-          <h2 className="mt-3 font-heading text-3xl font-extrabold tracking-tight sm:text-4xl">
-            ماشین‌هایی طراحی می‌کنیم که کاربر بدون فکر اضافه سراغشان می‌رود.
-          </h2>
-          <p className="mt-5 max-w-xl text-base leading-8 text-white/65 sm:text-lg">
-            ارتباط اول سامانه‌های سلف‌سرویس ایستاده می‌سازد؛ برای اپراتورهایی که
-            به پایداری، نمایشگر آماده برند و سخت‌افزار پرداخت مقاوم در لابی‌های
-            واقعی نیاز دارند — نه فقط شوروم.
-          </p>
+    <section id="about" className="bg-[#FAFAFB] py-16 md:py-20">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-2 md:gap-14 md:px-8">
+        <div className="relative overflow-hidden rounded-2xl border border-[#EDF0F6] bg-white p-4 shadow-[0_18px_40px_rgba(20,25,60,0.08)]">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#F6F8FB]">
+            <Image
+              src="/products/hamrah-aval-source.jpg"
+              alt="کیوسک دیجیتال ارتباط اول"
+              fill
+              className="object-contain p-6"
+              sizes="(max-width: 768px) 100vw, 45vw"
+            />
+          </div>
         </div>
-        <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
-          {[
-            {
-              title: "پایانه‌سازی صنعتی",
-              body: "بدنه مات، قاب گرد و پایه با مدیریت کابل داخلی.",
-            },
-            {
-              title: "آماده خدمت‌رسانی",
-              body: "POS، اسکنر و پرینتر در یک سکوی آرام و یکپارچه.",
-            },
-            {
-              title: "تمرکز بر استقرار",
-              body: "بهینه برای جریان‌های مخابراتی، بانکی و فروشگاهی.",
-            },
-            {
-              title: "پشتیبانی محلی",
-              body: "پیکربندی، قطعات یدکی و برنامه‌ریزی استقرار.",
-            },
-          ].map((item) => (
-            <div key={item.title} className="border-t border-white/15 pt-4">
-              <h3 className="font-heading text-lg font-bold text-brand-sky">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-sm leading-7 text-white/55">{item.body}</p>
-            </div>
-          ))}
+
+        <div>
+          <span className="text-sm font-bold text-[#A64F12]">درباره ارتباط اول</span>
+          <h2 className="mt-3 font-heading text-2xl font-extrabold leading-10 tracking-tight text-[#1C1F24] sm:text-[1.75rem]">
+            از ایده تا محصول نهایی
+          </h2>
+          <p className="mt-4 text-[15px] leading-8 text-[#555B63]">
+            ارتباط اول سامانه‌های سلف‌سرویس ایستاده می‌سازد؛ برای اپراتورهایی که به
+            پایداری، نمایشگر آماده برند و سخت‌افزار پرداخت مقاوم در لابی‌های واقعی
+            نیاز دارند. کیوسک‌های دیجیتال همراه اول دسترسی به خدمات ارتباطی را
+            سریع‌تر، هوشمندتر و بدون صف‌های طولانی می‌کنند.
+          </p>
+
+          <ul className="mt-6 space-y-3 text-sm text-[#2C313A]">
+            {[
+              "بدنه صنعتی با مدیریت کابل داخلی",
+              "POS، اسکنر و پرینتر در یک سکوی یکپارچه",
+              "پیکربندی، قطعات یدکی و برنامه‌ریزی استقرار محلی",
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-2.5">
+                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-orange" />
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          <Button
+            asChild
+            className="mt-8 h-11 rounded-lg bg-[#1C1F24] px-6 text-sm font-bold text-white hover:bg-black"
+          >
+            <Link href="/#contact">مشاوره با کارشناسان</Link>
+          </Button>
         </div>
       </div>
     </section>

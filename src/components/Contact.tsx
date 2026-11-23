@@ -57,22 +57,20 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="section-atmosphere border-t border-border/60 py-20 md:py-28">
+    <section id="contact" className="bg-white py-16 md:py-20">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[0.9fr_1.1fr] md:gap-16 md:px-8">
         <div>
-          <p className="text-sm font-semibold tracking-[0.18em] text-brand-orange">
-            تماس با ما
-          </p>
-          <h2 className="mt-3 font-heading text-3xl font-extrabold tracking-tight text-brand-navy sm:text-4xl">
-            بگویید کیوسک باید کجا بایستد.
+          <span className="text-sm font-bold text-[#A64F12]">تماس با ما</span>
+          <h2 className="mt-3 font-heading text-2xl font-extrabold tracking-tight text-[#1C1F24] sm:text-3xl">
+            بگویید کیوسک باید کجا بایستد
           </h2>
-          <p className="mt-4 max-w-md text-base leading-8 text-muted-foreground">
+          <p className="mt-4 max-w-md text-[15px] leading-8 text-[#555B63]">
             تعداد سایت‌ها، نیازمندی‌های پرداخت و زمان‌بندی را بفرستید تا پیکربندی
             و پیشنهاد قیمت را برایتان آماده کنیم.
           </p>
-          <div className="mt-8 space-y-3 text-sm text-brand-navy/80">
+          <div className="mt-8 space-y-4 text-sm text-[#2C313A]">
             <p>
-              <span className="text-muted-foreground">ایمیل</span>
+              <span className="text-[#6B7280]">ایمیل</span>
               <br />
               <a
                 className="font-medium hover:text-brand-orange"
@@ -83,7 +81,7 @@ export function Contact() {
               </a>
             </p>
             <p>
-              <span className="text-muted-foreground">تلفن</span>
+              <span className="text-[#6B7280]">تلفن</span>
               <br />
               <a
                 className="font-medium hover:text-brand-orange"
@@ -94,16 +92,16 @@ export function Contact() {
               </a>
             </p>
             <p>
-              <span className="text-muted-foreground">دفتر</span>
+              <span className="text-[#6B7280]">دفتر</span>
               <br />
-              تهران، ایران
+              تهران، ایران · شنبه تا چهارشنبه ۸–۱۷
             </p>
           </div>
         </div>
 
         <form
           onSubmit={onSubmit}
-          className="space-y-5 rounded-md border border-brand-sky/30 bg-white/80 p-6 shadow-[0_24px_60px_-40px_rgba(41,92,173,0.45)] backdrop-blur-sm md:p-8"
+          className="space-y-5 rounded-2xl border border-[#EDF0F6] bg-[#FAFAFB] p-6 md:p-8"
           noValidate
         >
           <div className="grid gap-5 sm:grid-cols-2">
@@ -115,7 +113,7 @@ export function Contact() {
                 value={form.name}
                 onChange={(event) => updateField("name", event.target.value)}
                 placeholder="نام و نام خانوادگی"
-                className="h-10 bg-white"
+                className="h-10 rounded-lg bg-white"
                 autoComplete="name"
               />
             </div>
@@ -128,7 +126,7 @@ export function Contact() {
                 value={form.email}
                 onChange={(event) => updateField("email", event.target.value)}
                 placeholder="you@company.com"
-                className="h-10 bg-white"
+                className="h-10 rounded-lg bg-white"
                 autoComplete="email"
                 dir="ltr"
               />
@@ -142,7 +140,7 @@ export function Contact() {
               value={form.company}
               onChange={(event) => updateField("company", event.target.value)}
               placeholder="نام شرکت یا سازمان"
-              className="h-10 bg-white"
+              className="h-10 rounded-lg bg-white"
               autoComplete="organization"
             />
           </div>
@@ -154,7 +152,7 @@ export function Contact() {
               value={form.message}
               onChange={(event) => updateField("message", event.target.value)}
               placeholder="تعداد، مکان‌ها، لوازم جانبی و زمان‌بندی…"
-              className="min-h-32 bg-white"
+              className="min-h-32 rounded-lg bg-white"
             />
           </div>
 
@@ -172,7 +170,7 @@ export function Contact() {
           <Button
             type="button"
             size="lg"
-            className="h-11 w-full rounded-md bg-brand-navy px-6 text-white hover:bg-brand-navy/90 sm:w-auto"
+            className="h-11 w-full rounded-lg bg-brand-navy px-6 font-bold text-white hover:bg-brand-navy/90 sm:w-auto"
             disabled={status === "sending"}
             onClick={sendMessage}
           >

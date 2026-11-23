@@ -44,7 +44,7 @@ function ExperienceCanvas() {
   if (!Scene) {
     return (
       <div className="flex h-full min-h-[420px] items-center justify-center">
-        <div className="h-[65%] w-[34%] max-w-[200px] animate-pulse rounded-md bg-brand-navy/10" />
+        <div className="h-[65%] w-[34%] max-w-[200px] animate-pulse rounded-xl bg-[#EDF0F6]" />
       </div>
     );
   }
@@ -58,24 +58,22 @@ function ExperienceCanvas() {
 
 export function KioskExperience() {
   return (
-    <section
-      id="experience"
-      className="border-t border-border/60 bg-white py-16 md:py-24"
-    >
+    <section id="experience" className="bg-white py-16 md:py-20">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="mx-auto mb-10 max-w-2xl text-center">
-          <p className="text-sm font-semibold tracking-[0.18em] text-brand-orange">
-            تجربه سه‌بعدی
-          </p>
-          <h2 className="mt-3 font-heading text-3xl font-extrabold tracking-tight text-brand-navy sm:text-4xl">
+          <span className="rounded bg-[#FFF3EA] px-2.5 py-0.5 text-sm font-bold text-[#A64F12]">
+            تجربه تعاملی
+          </span>
+          <h2 className="mt-3 font-heading text-2xl font-extrabold tracking-tight text-[#1C1F24] sm:text-3xl">
             کیوسک را از نزدیک بچرخانید
           </h2>
-          <p className="mt-4 text-base leading-8 text-muted-foreground">
-            مدل را بکشید تا از هر زاویه ببینید — چرخش ملایم خودکار هم فعال است.
+          <p className="mt-3 text-sm leading-7 text-[#555B63] sm:text-base">
+            مدل سه‌بعدی را بکشید تا از هر زاویه ببینید — چرخش ملایم خودکار هم فعال
+            است.
           </p>
         </div>
 
-        <div className="h-[62vh] min-h-[440px] w-full md:h-[70vh] md:min-h-[560px]">
+        <div className="overflow-hidden rounded-2xl border border-[#EDF0F6] bg-[#F6F8FB] h-[62vh] min-h-[440px] w-full md:h-[70vh] md:min-h-[560px]">
           <ExperienceCanvas />
         </div>
       </div>

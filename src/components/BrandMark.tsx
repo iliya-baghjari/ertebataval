@@ -1,17 +1,49 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-export function BrandMark({ className }: { className?: string }) {
+type BrandMarkProps = {
+  className?: string;
+  variant?: "color" | "white";
+  showWordmark?: boolean;
+};
+
+export function BrandMark({
+  className,
+  variant = "color",
+  showWordmark = true,
+}: BrandMarkProps) {
+  const src =
+    variant === "white"
+      ? "/brand/hamrah-aval-logo-white.png"
+      : "/brand/hamrah-aval-logo.png";
+
   return (
-    <span
-      className={cn(
-        "brand-mark relative flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md text-sm font-bold text-white shadow-[0_8px_20px_-12px_rgba(41,92,173,0.7)]",
-        className
-      )}
-      aria-hidden
-    >
-      <span className="relative z-10">ا</span>
-      <span className="absolute -bottom-1 -left-1 size-4 rounded-none bg-brand-orange/90 blur-[1px]" />
-      <span className="absolute -top-1 -right-1 size-3 rounded-none bg-brand-sky/90" />
+    <span className={cn("inline-flex items-center gap-2.5", className)}>
+      <Image
+        src={src}
+        alt="همراه اول"
+        width={36}
+        height={96}
+        className="h-10 w-auto object-contain md:h-11"
+        priority
+      />
+      {showWordmark ? (
+        <span
+          className={cn(
+            "font-heading text-lg font-extrabold tracking-tight",
+            variant === "white" ? "text-white" : "text-brand-navy"
+          )}
+        >
+          ارتباط{" "}
+          <span
+            className={
+              variant === "white" ? "text-brand-sky" : "text-brand-orange"
+            }
+          >
+            اول
+          </span>
+        </span>
+      ) : null}
     </span>
   );
 }

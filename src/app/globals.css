@@ -56,45 +56,45 @@
 }
 
 :root {
-  --brand-orange: #f07818;
+  --brand-orange: #e37224;
   --brand-sky: #5eb8ef;
   --brand-navy: #295cad;
-  --background: #f4f8fc;
-  --foreground: #295cad;
+  --background: #ffffff;
+  --foreground: #1c1f24;
   --card: #ffffff;
-  --card-foreground: #295cad;
+  --card-foreground: #1c1f24;
   --popover: #ffffff;
-  --popover-foreground: #295cad;
+  --popover-foreground: #1c1f24;
   --primary: #295cad;
-  --primary-foreground: #f7fbff;
-  --secondary: #e3f2fb;
-  --secondary-foreground: #295cad;
-  --muted: #e8f2fa;
-  --muted-foreground: #4d6788;
-  --accent: #fff1e4;
-  --accent-foreground: #9a4a00;
+  --primary-foreground: #ffffff;
+  --secondary: #f6f8fb;
+  --secondary-foreground: #1c1f24;
+  --muted: #f4f5f7;
+  --muted-foreground: #555b63;
+  --accent: #fff3ea;
+  --accent-foreground: #a64f12;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #cfe0ef;
-  --input: #cfe0ef;
-  --ring: #5eb8ef;
-  --brand: #f07818;
+  --border: #ececec;
+  --input: #ececec;
+  --ring: #295cad;
+  --brand: #e37224;
   --brand-foreground: #ffffff;
-  --surface: #ebf4fb;
-  --ink: #295cad;
-  --chart-1: #f07818;
+  --surface: #fafafb;
+  --ink: #1c1f24;
+  --chart-1: #e37224;
   --chart-2: #5eb8ef;
   --chart-3: #295cad;
   --chart-4: #8ec8ee;
   --chart-5: #ffc089;
-  --radius: 0.45rem;
-  --sidebar: #f7fbff;
-  --sidebar-foreground: #295cad;
+  --radius: 0.55rem;
+  --sidebar: #fafafb;
+  --sidebar-foreground: #1c1f24;
   --sidebar-primary: #295cad;
-  --sidebar-primary-foreground: #f7fbff;
-  --sidebar-accent: #e8f2fa;
-  --sidebar-accent-foreground: #295cad;
-  --sidebar-border: #cfe0ef;
-  --sidebar-ring: #5eb8ef;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f6f8fb;
+  --sidebar-accent-foreground: #1c1f24;
+  --sidebar-border: #ececec;
+  --sidebar-ring: #295cad;
 }
 
 @layer base {
@@ -132,32 +132,10 @@
 @keyframes soft-drift {
   0%,
   100% {
-    transform: translateY(0) rotate(0deg);
+    transform: translateY(0);
   }
   50% {
-    transform: translateY(-14px) rotate(-1.2deg);
-  }
-}
-
-@keyframes float-shadow {
-  0%,
-  100% {
-    transform: translateX(-50%) scaleX(1);
-    opacity: 0.35;
-  }
-  50% {
-    transform: translateX(-50%) scaleX(0.78);
-    opacity: 0.18;
-  }
-}
-
-@keyframes glow-pulse {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 0.9;
+    transform: translateY(-12px);
   }
 }
 
@@ -170,33 +148,5 @@
 }
 
 .animate-drift {
-  animation: soft-drift 5.5s ease-in-out infinite;
-}
-
-.animate-float-shadow {
-  animation: float-shadow 5.5s ease-in-out infinite;
-}
-
-.hero-kiosk-float {
-  filter: drop-shadow(0 28px 40px rgba(41, 92, 173, 0.28))
-    drop-shadow(0 8px 14px rgba(41, 92, 173, 0.16));
-}
-
-.animate-glow {
-  animation: glow-pulse 5s ease-in-out infinite;
-}
-
-.hero-atmosphere {
-  background:
-    radial-gradient(ellipse 55% 45% at 78% 28%, rgba(94, 184, 239, 0.22), transparent 55%),
-    radial-gradient(ellipse 40% 35% at 18% 72%, rgba(240, 120, 24, 0.12), transparent 50%),
-    linear-gradient(165deg, #f7f9fc 0%, #eef4fa 48%, #e7eef6 100%);
-}
-
-.section-atmosphere {
-  background: linear-gradient(180deg, #f4f8fc 0%, #e8f3fa 100%);
-}
-
-.brand-mark {
-  background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-sky) 55%, var(--brand-orange) 100%);
+  animation: soft-drift 6s ease-in-out infinite;
 }
