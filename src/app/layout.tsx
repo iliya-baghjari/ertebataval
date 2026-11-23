@@ -11,9 +11,9 @@ const vazirmatn = Vazirmatn({
 });
 
 export const metadata: Metadata = {
-  title: "ارتباط اول | کیوسک‌های سلف‌سرویس",
+  title: "کیوسک‌های دیجیتال همراه اول",
   description:
-    "ارتباط اول طراح و سازنده کیوسک‌های ایستاده سلف‌سرویس برای اپراتورهای مخابراتی، فروشگاهی و بانکی است.",
+    "کیوسک‌های دیجیتال همراه اول؛ گامی در مسیر توسعه خدمات هوشمند و غیرحضوری.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

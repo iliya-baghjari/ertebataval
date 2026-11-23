@@ -2,10 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDownLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const featureTags = ["لمسی عمودی", "پرداخت یکپارچه", "استقرار سریع", "طراحی صنعتی"];
 
 export function Hero() {
   return (
@@ -20,31 +17,35 @@ export function Hero() {
       />
 
       <div className="relative mx-auto grid min-h-[calc(100svh-5rem)] max-w-6xl items-center gap-8 px-5 py-8 md:grid-cols-[0.95fr_1.05fr] md:gap-4 md:px-8 md:py-10">
-        <div className="relative z-10 max-w-xl space-y-6 md:space-y-7">
-          <p className="animate-rise font-heading text-4xl font-extrabold leading-[1.15] tracking-tight text-brand-navy sm:text-5xl md:text-6xl lg:text-[4.1rem]">
-            ارتباط
-            <br />
-            <span className="inline-flex items-center gap-3">
-              <span className="text-brand-orange">اول</span>
-              <span className="inline-flex size-10 items-center justify-center rounded-md border border-brand-navy/10 bg-white text-brand-navy shadow-sm sm:size-11">
-                <ArrowDownLeft className="size-5" />
-              </span>
-            </span>
-            <br />
-            برای حرکت خدمت
-          </p>
-
-          <h1
-            className="animate-rise max-w-md text-base font-medium leading-8 text-brand-navy/70 sm:text-lg"
-            style={{ animationDelay: "120ms" }}
-          >
-            کیوسک‌های سلف‌سرویس با حضور طبیعی در هر فضای خدماتی — نمایشگر لمسی،
-            پرداخت یکپارچه و طراحی صنعتی آرام.
+        <div className="relative z-10 max-w-xl space-y-5 md:space-y-6">
+          <h1 className="animate-rise font-heading text-2xl font-extrabold leading-10 tracking-tight text-brand-navy sm:text-3xl sm:leading-[2.6rem] md:text-[2.15rem] md:leading-[3.1rem]">
+            کیوسک‌های دیجیتال همراه اول؛ گامی در مسیر توسعه خدمات هوشمند و
+            غیرحضوری
           </h1>
 
+          <p
+            className="animate-rise text-base font-medium leading-8 text-brand-navy/80"
+            style={{ animationDelay: "120ms" }}
+          >
+            کیوسک‌های دیجیتال همراه اول با هدف توسعه دسترسی آسان، سریع و هوشمند
+            به خدمات ارتباطی و دیجیتال طراحی شده‌اند. این دستگاه‌ها با بهره‌گیری
+            از فناوری‌های نوین و زیرساخت‌های نرم‌افزاری و سخت‌افزاری، امکان ارائه
+            بخشی از خدمات همراه اول را به‌صورت خودکار و بدون نیاز به مراجعه
+            مستقیم به کارشناسان فراهم می‌کنند.
+          </p>
+
+          <p
+            className="animate-rise text-base leading-8 text-muted-foreground"
+            style={{ animationDelay: "200ms" }}
+          >
+            این راهکار با ساده‌سازی فرآیند دریافت خدمات، کاهش زمان انتظار، افزایش
+            دسترس‌پذیری و بهبود تجربه مشتریان، نقش مؤثری در توسعه شبکه خدمات
+            دیجیتال همراه اول ایفا می‌کند.
+          </p>
+
           <div
-            className="animate-rise flex flex-wrap items-center gap-3"
-            style={{ animationDelay: "220ms" }}
+            className="animate-rise flex flex-wrap items-center gap-3 pt-1"
+            style={{ animationDelay: "280ms" }}
           >
             <Button
               asChild
@@ -62,20 +63,6 @@ export function Hero() {
               <Link href="/farakhwan">شرکت در فراخوان</Link>
             </Button>
           </div>
-
-          <div
-            className="animate-rise flex flex-wrap gap-2 pt-1"
-            style={{ animationDelay: "320ms" }}
-          >
-            {featureTags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-md border border-brand-navy/10 bg-white px-3 py-1.5 text-xs font-medium text-brand-navy/65"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
         </div>
 
         <div
@@ -86,7 +73,7 @@ export function Hero() {
             <div className="animate-drift hero-kiosk-float relative z-10 w-full">
               <Image
                 src="/products/kiosk-hero.png"
-                alt="کیوسک ایستاده ارتباط اول"
+                alt="کیوسک دیجیتال همراه اول"
                 width={654}
                 height={2037}
                 priority
