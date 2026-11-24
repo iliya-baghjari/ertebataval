@@ -26,7 +26,7 @@ export function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 bg-white">
+    <header className="bg-white">
       <div
         className={cn(
           "overflow-hidden bg-brand-navy text-white transition-[height] duration-300",
@@ -55,12 +55,7 @@ export function Header() {
         </div>
       </div>
 
-      <div
-        className={cn(
-          "border-b border-black/[0.08] bg-white transition-shadow",
-          scrolled && "shadow-[0_4px_18px_rgba(0,0,0,0.06)]"
-        )}
-      >
+      <div className="border-b border-black/[0.08] bg-white">
         <div className="mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between gap-3 px-4 sm:h-[4.5rem] sm:px-5 md:h-[4.75rem] md:px-8">
           <div className="flex min-w-0 items-center gap-5 lg:gap-8">
             <Link href="/" className="shrink-0" aria-label="ارتباط اول">
