@@ -26,12 +26,12 @@ export async function acceptSummoningRequest(
   }
 
   const createdAt = new Date().toISOString();
-  let id = randomUUID();
+  let id: string = randomUUID();
 
   // Prefer DB id when Postgres is available; Sheets still gets a stable id either way.
   try {
     const created = await createSummoningRequest(input);
-    id = created.id;
+    id = String(created.id);
   } catch {
     // Sheets is the user-facing store; continue with generated id if DB is down.
   }
