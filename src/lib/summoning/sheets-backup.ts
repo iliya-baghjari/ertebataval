@@ -27,19 +27,36 @@ type SheetConfig = {
   spreadsheetId: string;
 };
 
+function normalizePrivateKey(raw: string): string {
+  let key = raw.trim();
+  if (
+    (key.startsWith('"') && key.endsWith('"')) ||
+    (key.startsWith("'") && key.endsWith("'"))
+  ) {
+    key = key.slice(1, -1);
+  }
+  return key.replace(/\\n/g, "\n");
+}
+
+function normalizeSpreadsheetId(raw: string): string {
+  const trimmed = raw.trim();
+  const fromUrl = trimmed.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+  return fromUrl?.[1] ?? trimmed;
+}
+
 function readSheetConfig(): SheetConfig | null {
   const email = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL?.trim() ?? "";
   const keyRaw = process.env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY?.trim() ?? "";
-  const spreadsheetId = process.env.GOOGLE_SHEETS_SPREADSHEET_ID?.trim() ?? "";
-  if (!email || !keyRaw || !spreadsheetId) return null;
+  const spreadsheetRaw = process.env.GOOGLE_SHEETS_SPREADSHEET_ID?.trim() ?? "";
+  if (!email || !keyRaw || !spreadsheetRaw) return null;
   return {
     email,
-    key: keyRaw.replace(/\\n/g, "\n"),
-    spreadsheetId,
+    key: normalizePrivateKey(keyRaw),
+    spreadsheetId: normalizeSpreadsheetId(spreadsheetRaw),
   };
 }
 
-export function isSheetsBackupConfigured(): boolean {
+export function isSheetsConfigured(): boolean {
   return readSheetConfig() !== null;
 }
 
@@ -114,15 +131,16 @@ function toRow(
 }
 
 /**
- * Append one summoning row to Google Sheets when credentials + sheet ID
- * are configured via environment secrets. No hardcoded spreadsheet ID.
+ * Save one summoning row to Google Sheets.
+ * Requires GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY,
+ * and GOOGLE_SHEETS_SPREADSHEET_ID. Throws if configured write fails.
  */
-export async function appendSummoningToSheet(
+export async function saveSummoningToSheet(
   input: SummoningRequest,
   meta: { id: string; createdAt: string }
-): Promise<{ written: boolean; skipped: boolean }> {
+): Promise<{ written: true } | { skipped: true }> {
   const config = readSheetConfig();
-  if (!config) return { written: false, skipped: true };
+  if (!config) return { skipped: true };
 
   const client = createSheetsClient(config);
   const sheetTitle = await getFirstSheetTitle(client, config.spreadsheetId);
@@ -135,5 +153,5 @@ export async function appendSummoningToSheet(
     data: { values: [toRow(input, meta)] },
   });
 
-  return { written: true, skipped: false };
+  return { written: true };
 }
