@@ -6,11 +6,13 @@ import {
 import {
   SUMMONING_USER_MESSAGES,
   summoningRequestSchema,
+  type SummoningApiErrorCode,
   type SummoningApiFailure,
   type SummoningApiSuccess,
   type SummoningField,
 } from "@/lib/summoning/schema";
 import { acceptSummoningRequest } from "@/lib/summoning/service";
+import { SheetsWriteError } from "@/lib/summoning/sheets-backup";
 
 const MAX_BODY_BYTES = 16_384;
 const JSON_HEADERS = {
@@ -34,6 +36,47 @@ function jsonError(
 
 function jsonOk(payload: SummoningApiSuccess) {
   return NextResponse.json(payload, { status: 201, headers: JSON_HEADERS });
+}
+
+function sheetsErrorResponse(error: SheetsWriteError) {
+  const map: Record<
+    string,
+    { status: number; code: SummoningApiErrorCode; message: string }
+  > = {
+    not_configured: {
+      status: 503,
+      code: "sheets_not_configured",
+      message: SUMMONING_USER_MESSAGES.sheets_not_configured,
+    },
+    auth_error: {
+      status: 502,
+      code: "sheets_auth_error",
+      message: SUMMONING_USER_MESSAGES.sheets_auth_error,
+    },
+    permission_denied: {
+      status: 502,
+      code: "sheets_permission_denied",
+      message: SUMMONING_USER_MESSAGES.sheets_permission_denied,
+    },
+    not_found: {
+      status: 502,
+      code: "sheets_not_found",
+      message: SUMMONING_USER_MESSAGES.sheets_not_found,
+    },
+    unreachable: {
+      status: 502,
+      code: "sheets_unreachable",
+      message: SUMMONING_USER_MESSAGES.sheets_unreachable,
+    },
+  };
+
+  const mapped = map[error.code] ?? {
+    status: 500,
+    code: "save_failed" as SummoningApiErrorCode,
+    message: SUMMONING_USER_MESSAGES.server,
+  };
+
+  return jsonError(mapped.status, mapped.code, mapped.message);
 }
 
 export function GET() {
@@ -98,9 +141,11 @@ export async function POST(request: Request) {
 
   try {
     const created = await acceptSummoningRequest(parsed.data);
-    return jsonOk({ ok: true, id: created.id });
-  } catch {
-    // Do not leak DB internals or PII in the response.
+    return jsonOk({ ok: true, id: created.id, sheets: "written" });
+  } catch (error) {
+    if (error instanceof SheetsWriteError) {
+      return sheetsErrorResponse(error);
+    }
     return jsonError(500, "save_failed", SUMMONING_USER_MESSAGES.server);
   }
 }

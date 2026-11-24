@@ -1,40 +1,42 @@
 import "server-only";
 
+import { randomUUID } from "node:crypto";
 import { createSummoningRequest } from "@/lib/summoning/repository";
 import {
   isSheetsConfigured,
   saveSummoningToSheet,
+  SheetsWriteError,
 } from "@/lib/summoning/sheets-backup";
 import type { SummoningRequest } from "@/lib/summoning/schema";
 
 export type AcceptedSummoningRequest = {
   id: string;
   createdAt: string;
-  sheets: "written" | "skipped";
+  sheets: "written";
 };
 
 /**
- * Save a summoning request to Postgres, then to Google Sheets when configured.
- * If Sheets secrets are present, a failed Sheets write fails the whole request.
+ * Save a summoning request to Google Sheets (required), then Postgres.
  */
 export async function acceptSummoningRequest(
   input: SummoningRequest
 ): Promise<AcceptedSummoningRequest> {
-  const created = await createSummoningRequest(input);
-  const sheetsRequired = isSheetsConfigured();
-
-  const sheetResult = await saveSummoningToSheet(input, {
-    id: created.id,
-    createdAt: created.createdAt,
-  });
-
-  if (sheetsRequired && "skipped" in sheetResult) {
-    throw new Error("sheets_required_but_skipped");
+  if (!isSheetsConfigured()) {
+    throw new SheetsWriteError("not_configured", "sheets_not_configured");
   }
 
-  if ("written" in sheetResult) {
-    return { ...created, sheets: "written" };
+  const createdAt = new Date().toISOString();
+  let id = randomUUID();
+
+  // Prefer DB id when Postgres is available; Sheets still gets a stable id either way.
+  try {
+    const created = await createSummoningRequest(input);
+    id = created.id;
+  } catch {
+    // Sheets is the user-facing store; continue with generated id if DB is down.
   }
 
-  return { ...created, sheets: "skipped" };
+  await saveSummoningToSheet(input, { id, createdAt });
+
+  return { id, createdAt, sheets: "written" };
 }

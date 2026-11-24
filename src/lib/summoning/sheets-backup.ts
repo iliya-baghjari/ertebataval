@@ -21,6 +21,25 @@ const HEADER_ROW = [
   "آدرس کامل دفتر",
 ] as const;
 
+export type SheetsConnectionStatus =
+  | "ok"
+  | "not_configured"
+  | "auth_error"
+  | "permission_denied"
+  | "not_found"
+  | "unreachable"
+  | "unknown_error";
+
+export class SheetsWriteError extends Error {
+  readonly code: SheetsConnectionStatus;
+
+  constructor(code: SheetsConnectionStatus, message: string) {
+    super(message);
+    this.name = "SheetsWriteError";
+    this.code = code;
+  }
+}
+
 type SheetConfig = {
   email: string;
   key: string;
@@ -35,13 +54,20 @@ function normalizePrivateKey(raw: string): string {
   ) {
     key = key.slice(1, -1);
   }
-  return key.replace(/\\n/g, "\n");
+  // Handle JSON-escaped and literal newlines from secret stores.
+  key = key.replace(/\\n/g, "\n");
+  if (!key.includes("\n") && key.includes("-----BEGIN")) {
+    key = key
+      .replace(/-----BEGIN ([^-]+)-----/g, "-----BEGIN $1-----\n")
+      .replace(/-----END ([^-]+)-----/g, "\n-----END $1-----");
+  }
+  return key;
 }
 
 function normalizeSpreadsheetId(raw: string): string {
   const trimmed = raw.trim();
   const fromUrl = trimmed.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
-  return fromUrl?.[1] ?? trimmed;
+  return fromUrl?.[1] ?? trimmed.replace(/[?#].*$/, "");
 }
 
 function readSheetConfig(): SheetConfig | null {
@@ -53,6 +79,16 @@ function readSheetConfig(): SheetConfig | null {
     email,
     key: normalizePrivateKey(keyRaw),
     spreadsheetId: normalizeSpreadsheetId(spreadsheetRaw),
+  };
+}
+
+export function getSheetsConfigPresence() {
+  return {
+    hasEmail: Boolean(process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL?.trim()),
+    hasKey: Boolean(process.env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY?.trim()),
+    hasSpreadsheetId: Boolean(process.env.GOOGLE_SHEETS_SPREADSHEET_ID?.trim()),
+    spreadsheetIdLength:
+      process.env.GOOGLE_SHEETS_SPREADSHEET_ID?.trim().length ?? 0,
   };
 }
 
@@ -68,6 +104,38 @@ function createSheetsClient(config: SheetConfig): JWT {
   });
 }
 
+function mapGoogleError(error: unknown): SheetsConnectionStatus {
+  const message =
+    error instanceof Error ? error.message.toLowerCase() : String(error).toLowerCase();
+  const status =
+    typeof error === "object" &&
+    error !== null &&
+    "response" in error &&
+    typeof (error as { response?: { status?: number } }).response?.status ===
+      "number"
+      ? (error as { response: { status: number } }).response.status
+      : undefined;
+
+  if (status === 401 || message.includes("invalid_grant") || message.includes("unauthorized")) {
+    return "auth_error";
+  }
+  if (status === 403 || message.includes("permission") || message.includes("forbidden")) {
+    return "permission_denied";
+  }
+  if (status === 404 || message.includes("not found") || message.includes("requested entity was not found")) {
+    return "not_found";
+  }
+  if (
+    message.includes("fetch failed") ||
+    message.includes("enotfound") ||
+    message.includes("econnrefused") ||
+    message.includes("network")
+  ) {
+    return "unreachable";
+  }
+  return "unknown_error";
+}
+
 async function getFirstSheetTitle(
   client: JWT,
   spreadsheetId: string
@@ -80,7 +148,7 @@ async function getFirstSheetTitle(
   });
 
   const title = response.data.sheets?.[0]?.properties?.title?.trim();
-  if (!title) throw new Error("sheets_missing_tab");
+  if (!title) throw new SheetsWriteError("not_found", "sheets_missing_tab");
   return title;
 }
 
@@ -130,28 +198,67 @@ function toRow(
   ];
 }
 
+/** Probe Sheets credentials without writing form PII. */
+export async function probeSheetsConnection(): Promise<{
+  configured: boolean;
+  presence: ReturnType<typeof getSheetsConfigPresence>;
+  connection: SheetsConnectionStatus;
+  sheetTitle?: string;
+}> {
+  const presence = getSheetsConfigPresence();
+  const config = readSheetConfig();
+  if (!config) {
+    return { configured: false, presence, connection: "not_configured" };
+  }
+
+  try {
+    const client = createSheetsClient(config);
+    await client.authorize();
+    const sheetTitle = await getFirstSheetTitle(client, config.spreadsheetId);
+    return {
+      configured: true,
+      presence,
+      connection: "ok",
+      sheetTitle,
+    };
+  } catch (error) {
+    return {
+      configured: true,
+      presence,
+      connection: mapGoogleError(error),
+    };
+  }
+}
+
 /**
  * Save one summoning row to Google Sheets.
- * Requires GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY,
- * and GOOGLE_SHEETS_SPREADSHEET_ID. Throws if configured write fails.
+ * Throws SheetsWriteError when configured credentials cannot write.
  */
 export async function saveSummoningToSheet(
   input: SummoningRequest,
   meta: { id: string; createdAt: string }
-): Promise<{ written: true } | { skipped: true }> {
+): Promise<{ written: true }> {
   const config = readSheetConfig();
-  if (!config) return { skipped: true };
+  if (!config) {
+    throw new SheetsWriteError("not_configured", "sheets_not_configured");
+  }
 
-  const client = createSheetsClient(config);
-  const sheetTitle = await getFirstSheetTitle(client, config.spreadsheetId);
-  await ensureHeaderRow(client, config.spreadsheetId, sheetTitle);
+  try {
+    const client = createSheetsClient(config);
+    await client.authorize();
+    const sheetTitle = await getFirstSheetTitle(client, config.spreadsheetId);
+    await ensureHeaderRow(client, config.spreadsheetId, sheetTitle);
 
-  const appendRange = `${quoteSheetTitle(sheetTitle)}!A:M`;
-  await client.request({
-    url: `https://sheets.googleapis.com/v4/spreadsheets/${config.spreadsheetId}/values/${encodeURIComponent(appendRange)}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`,
-    method: "POST",
-    data: { values: [toRow(input, meta)] },
-  });
+    const appendRange = `${quoteSheetTitle(sheetTitle)}!A:M`;
+    await client.request({
+      url: `https://sheets.googleapis.com/v4/spreadsheets/${config.spreadsheetId}/values/${encodeURIComponent(appendRange)}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`,
+      method: "POST",
+      data: { values: [toRow(input, meta)] },
+    });
 
-  return { written: true };
+    return { written: true };
+  } catch (error) {
+    if (error instanceof SheetsWriteError) throw error;
+    throw new SheetsWriteError(mapGoogleError(error), "sheets_write_failed");
+  }
 }

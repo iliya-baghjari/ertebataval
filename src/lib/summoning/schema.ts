@@ -202,6 +202,11 @@ export type SummoningApiErrorCode =
   | "invalid_json"
   | "validation_failed"
   | "save_failed"
+  | "sheets_not_configured"
+  | "sheets_auth_error"
+  | "sheets_permission_denied"
+  | "sheets_not_found"
+  | "sheets_unreachable"
   | "method_not_allowed"
   | "payload_too_large"
   | "rate_limited";
@@ -209,6 +214,7 @@ export type SummoningApiErrorCode =
 export type SummoningApiSuccess = {
   ok: true;
   id: string;
+  sheets: "written";
 };
 
 export type SummoningApiFailure = {
@@ -224,8 +230,18 @@ export const SUMMONING_USER_MESSAGES = {
   validation:
     "لطفاً همه فیلدهای الزامی را با فرمت و حداقل طول درست تکمیل کنید. فقط کد نمایندگی همراه اول اختیاری است.",
   server:
-    "ثبت درخواست در سامانه یا Google Sheets انجام نشد. لطفاً دوباره تلاش کنید یا با پشتیبانی تماس بگیرید.",
+    "ثبت درخواست در Google Sheets انجام نشد. لطفاً دوباره تلاش کنید یا با پشتیبانی تماس بگیرید.",
+  sheets_not_configured:
+    "اتصال Google Sheets روی سرور تنظیم نشده است. Secrets را در داشبورد اپ بررسی کنید.",
+  sheets_auth_error:
+    "احراز هویت سرویس‌اکانت Google ناموفق بود. ایمیل و private key را دوباره در Secrets بررسی کنید.",
+  sheets_permission_denied:
+    "سرویس‌اکانت به شیت دسترسی ندارد. شیت را با ایمیل سرویس‌اکانت به‌صورت Editor به‌اشتراک بگذارید.",
+  sheets_not_found:
+    "شناسه Google Sheet پیدا نشد. مقدار GOOGLE_SHEETS_SPREADSHEET_ID را بررسی کنید.",
+  sheets_unreachable:
+    "ارتباط با Google Sheets برقرار نشد. کمی بعد دوباره تلاش کنید.",
   network: "ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید.",
   success:
-    "درخواست اعتبارسنجی شما ثبت شد و در Google Sheets ذخیره گردید؛ به‌زودی با شما تماس می‌گیریم.",
+    "درخواست اعتبارسنجی شما در Google Sheets ذخیره شد؛ به‌زودی با شما تماس می‌گیریم.",
 } as const;
