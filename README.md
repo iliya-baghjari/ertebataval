@@ -29,4 +29,11 @@ npm start
 
 ## فرم فراخوان
 
-ارسال‌های `/summoning` پس از اعتبارسنجی در Postgres ذخیره می‌شوند.
+ارسال‌های `/summoning` پس از اعتبارسنجی در Postgres ذخیره می‌شوند و در صورت تنظیم Secrets، یک ردیف پشتیبان به Google Sheets اضافه می‌شود.
+
+Secrets موردنیاز:
+- `GOOGLE_SERVICE_ACCOUNT_EMAIL`
+- `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY`
+- `GOOGLE_SHEETS_SPREADSHEET_ID`
+
+شیت را با ایمیل Service Account به‌صورت Editor به‌اشتراک بگذارید. بدون این Secrets فقط Postgres کار می‌کند.

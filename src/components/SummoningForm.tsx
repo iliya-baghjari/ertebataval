@@ -99,6 +99,10 @@ export function SummoningForm() {
             برای شرکت در فراخوان، مشخصات دفتر، مدیر و آدرس محل استقرار را تکمیل
             کنید. همه فیلدها الزامی‌اند؛ فقط کد نمایندگی همراه اول اختیاری است.
           </p>
+          <p className="mt-3 max-w-md rounded-lg border border-[#E6EBF2] bg-white px-3.5 py-3 text-[13px] leading-7 text-[#555B63]">
+            با ارسال فرم، اطلاعات شما برای بررسی اعتبارسنجی ذخیره می‌شود و یک نسخه
+            پشتیبان نیز در Google Sheets نگهداری می‌گردد.
+          </p>
         </div>
 
         <form
