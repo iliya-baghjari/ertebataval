@@ -3,16 +3,30 @@ import { z } from "zod";
 /** Shared contract for the summoning (فراخوان) request payload. */
 export const summoningFieldLimits = {
   managerName: 120,
-  contactPhone: 20,
+  contactPhone: 11,
   nationalId: 10,
   counterOfficeCode: 64,
   hamrahAgencyCode: 64,
   province: 80,
   city: 80,
   postalCode: 10,
-  officePhone: 20,
-  managerMobile: 20,
+  officePhone: 11,
+  managerMobile: 11,
   address: 500,
+} as const;
+
+export const summoningFieldMins = {
+  managerName: 3,
+  contactPhone: 10,
+  nationalId: 10,
+  counterOfficeCode: 3,
+  hamrahAgencyCode: 0,
+  province: 2,
+  city: 2,
+  postalCode: 10,
+  officePhone: 10,
+  managerMobile: 11,
+  address: 10,
 } as const;
 
 export type SummoningField = keyof typeof summoningFieldLimits;
@@ -66,81 +80,120 @@ export function isValidIranianNationalId(raw: string): boolean {
   return remainder < 2 ? check === remainder : check === 11 - remainder;
 }
 
-function requiredText(max: number, message: string) {
+export function isValidIranianMobile(raw: string): boolean {
+  return /^09\d{9}$/.test(digitsOnly(raw));
+}
+
+export function isValidIranianPhone(raw: string): boolean {
+  const phone = digitsOnly(raw);
+  return /^0\d{9,10}$/.test(phone);
+}
+
+function requiredText(min: number, max: number, emptyMsg: string, shortMsg: string) {
   return z
     .string()
     .trim()
-    .min(1, message)
-    .max(max, message);
+    .min(1, emptyMsg)
+    .refine((value) => value.length >= min, shortMsg)
+    .max(max, shortMsg);
 }
 
 export const summoningRequestSchema = z.object({
   managerName: requiredText(
+    summoningFieldMins.managerName,
     summoningFieldLimits.managerName,
-    "نام مدیر الزامی است"
+    "نام و نام خانوادگی مدیر الزامی است",
+    "نام مدیر باید حداقل ۳ کاراکتر باشد"
   ),
   contactPhone: z
     .string()
     .trim()
+    .min(1, "شماره تماس الزامی است")
     .transform(digitsOnly)
     .pipe(
       z
         .string()
-        .min(8, "شماره تماس نامعتبر است")
+        .min(summoningFieldMins.contactPhone, "شماره تماس باید حداقل ۱۰ رقم باشد")
         .max(summoningFieldLimits.contactPhone, "شماره تماس نامعتبر است")
+        .refine(isValidIranianPhone, "شماره تماس باید با ۰ شروع شود و معتبر باشد")
     ),
   nationalId: z
     .string()
     .trim()
+    .min(1, "کد ملی الزامی است")
     .transform(digitsOnly)
     .pipe(
       z
         .string()
-        .length(10, "کد ملی باید ۱۰ رقم باشد")
+        .length(10, "کد ملی باید دقیقاً ۱۰ رقم باشد")
         .refine(isValidIranianNationalId, "کد ملی نامعتبر است")
     ),
   counterOfficeCode: requiredText(
+    summoningFieldMins.counterOfficeCode,
     summoningFieldLimits.counterOfficeCode,
-    "کد دفتر پیشخوان الزامی است"
+    "کد دفتر پیشخوان الزامی است",
+    "کد دفتر پیشخوان باید حداقل ۳ کاراکتر باشد"
   ),
   hamrahAgencyCode: z
     .string()
     .trim()
     .max(summoningFieldLimits.hamrahAgencyCode)
     .default(""),
-  province: requiredText(summoningFieldLimits.province, "استان الزامی است"),
-  city: requiredText(summoningFieldLimits.city, "شهر الزامی است"),
+  province: requiredText(
+    summoningFieldMins.province,
+    summoningFieldLimits.province,
+    "استان الزامی است",
+    "نام استان باید حداقل ۲ کاراکتر باشد"
+  ),
+  city: requiredText(
+    summoningFieldMins.city,
+    summoningFieldLimits.city,
+    "شهر الزامی است",
+    "نام شهر باید حداقل ۲ کاراکتر باشد"
+  ),
   postalCode: z
     .string()
     .trim()
+    .min(1, "کد پستی الزامی است")
     .transform(digitsOnly)
     .pipe(
       z
         .string()
-        .length(10, "کد پستی باید ۱۰ رقم باشد")
-        .max(summoningFieldLimits.postalCode)
+        .length(10, "کد پستی باید دقیقاً ۱۰ رقم باشد")
+        .regex(/^\d{10}$/, "کد پستی فقط باید عدد باشد")
     ),
   officePhone: z
     .string()
     .trim()
+    .min(1, "تلفن ثابت دفتر الزامی است")
     .transform(digitsOnly)
     .pipe(
       z
         .string()
-        .min(8, "تلفن ثابت نامعتبر است")
+        .min(summoningFieldMins.officePhone, "تلفن ثابت باید حداقل ۱۰ رقم باشد")
         .max(summoningFieldLimits.officePhone, "تلفن ثابت نامعتبر است")
+        .refine(isValidIranianPhone, "تلفن ثابت باید با ۰ شروع شود و معتبر باشد")
     ),
   managerMobile: z
     .string()
     .trim()
+    .min(1, "شماره همراه مدیر الزامی است")
     .transform(digitsOnly)
     .pipe(
       z
         .string()
-        .min(10, "شماره همراه نامعتبر است")
-        .max(summoningFieldLimits.managerMobile, "شماره همراه نامعتبر است")
+        .length(11, "شماره همراه باید ۱۱ رقم باشد")
+        .refine(
+          isValidIranianMobile,
+          "شماره همراه باید با ۰۹ شروع شود و ۱۱ رقم باشد"
+        )
     ),
-  address: requiredText(summoningFieldLimits.address, "آدرس کامل الزامی است"),
+  address: requiredText(
+    summoningFieldMins.address,
+    summoningFieldLimits.address,
+    "آدرس کامل دفتر الزامی است",
+    "آدرس باید حداقل ۱۰ کاراکتر باشد"
+  ),
 });
 
 export type SummoningRequest = z.infer<typeof summoningRequestSchema>;
@@ -169,7 +222,7 @@ export type SummoningApiResponse = SummoningApiSuccess | SummoningApiFailure;
 
 export const SUMMONING_USER_MESSAGES = {
   validation:
-    "لطفاً همه فیلدهای الزامی را درست تکمیل کنید. فقط کد نمایندگی همراه اول اختیاری است.",
+    "لطفاً همه فیلدهای الزامی را با فرمت و حداقل طول درست تکمیل کنید. فقط کد نمایندگی همراه اول اختیاری است.",
   server:
     "ثبت درخواست انجام نشد. لطفاً دوباره تلاش کنید یا با پشتیبانی تماس بگیرید.",
   network: "ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید.",

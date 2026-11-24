@@ -9,12 +9,16 @@ import {
   submitSummoningRequest,
   type SummoningFormValues,
 } from "@/lib/summoning/client";
+import type { SummoningField } from "@/lib/summoning/schema";
 
 type Status = "idle" | "sending" | "sent" | "validation_error" | "server_error";
 
 export function SummoningForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<
+    Partial<Record<SummoningField, string>>
+  >({});
   const [form, setForm] = useState<SummoningFormValues>({
     ...EMPTY_SUMMONING_FORM,
   });
@@ -24,6 +28,13 @@ export function SummoningForm() {
     value: SummoningFormValues[K]
   ) {
     setForm((current) => ({ ...current, [key]: value }));
+    if (fieldErrors[key]) {
+      setFieldErrors((current) => {
+        const next = { ...current };
+        delete next[key];
+        return next;
+      });
+    }
     if (status !== "idle" && status !== "sending") {
       setStatus("idle");
       setMessage("");
@@ -35,6 +46,7 @@ export function SummoningForm() {
 
     setStatus("sending");
     setMessage("");
+    setFieldErrors({});
 
     const result = await submitSummoningRequest(form);
 
@@ -48,6 +60,7 @@ export function SummoningForm() {
     if (result.status === "validation_error") {
       setStatus("validation_error");
       setMessage(result.message);
+      setFieldErrors(result.fields ?? {});
       return;
     }
 
@@ -59,6 +72,16 @@ export function SummoningForm() {
     event.preventDefault();
     event.stopPropagation();
     void sendOrder();
+  }
+
+  function fieldHint(key: SummoningField) {
+    const error = fieldErrors[key];
+    if (!error) return null;
+    return (
+      <p className="mt-1.5 text-xs text-destructive" role="alert">
+        {error}
+      </p>
+    );
   }
 
   return (
@@ -74,7 +97,7 @@ export function SummoningForm() {
           </h2>
           <p className="mt-4 max-w-md text-[15px] leading-8 text-[#555B63]">
             برای شرکت در فراخوان، مشخصات دفتر، مدیر و آدرس محل استقرار را تکمیل
-            کنید.
+            کنید. همه فیلدها الزامی‌اند؛ فقط کد نمایندگی همراه اول اختیاری است.
           </p>
         </div>
 
@@ -84,82 +107,131 @@ export function SummoningForm() {
           noValidate
         >
           <div className="grid gap-5 md:grid-cols-2">
-            <FloatingField
-              label="نام و نام خانوادگی مدیر دفتر"
-              value={form.managerName}
-              onValueChange={(value) => updateField("managerName", value)}
-              autoComplete="name"
-            />
-            <FloatingField
-              label="شماره تماس"
-              type="tel"
-              value={form.contactPhone}
-              onValueChange={(value) => updateField("contactPhone", value)}
-              autoComplete="tel"
-              dir="ltr"
-            />
-            <FloatingField
-              label="کد ملی"
-              value={form.nationalId}
-              onValueChange={(value) => updateField("nationalId", value)}
-              inputMode="numeric"
-              maxLength={10}
-              dir="ltr"
-            />
-            <FloatingField
-              label="کد دفتر پیشخوان"
-              value={form.counterOfficeCode}
-              onValueChange={(value) => updateField("counterOfficeCode", value)}
-              dir="ltr"
-            />
-            <FloatingField
-              label="کد نمایندگی همراه اول (در صورت وجود)"
-              value={form.hamrahAgencyCode}
-              onValueChange={(value) => updateField("hamrahAgencyCode", value)}
-              dir="ltr"
-            />
-            <FloatingField
-              label="استان"
-              value={form.province}
-              onValueChange={(value) => updateField("province", value)}
-            />
-            <FloatingField
-              label="شهر"
-              value={form.city}
-              onValueChange={(value) => updateField("city", value)}
-            />
-            <FloatingField
-              label="کد پستی"
-              value={form.postalCode}
-              onValueChange={(value) => updateField("postalCode", value)}
-              inputMode="numeric"
-              maxLength={10}
-              dir="ltr"
-            />
-            <FloatingField
-              label="تلفن ثابت دفتر"
-              type="tel"
-              value={form.officePhone}
-              onValueChange={(value) => updateField("officePhone", value)}
-              autoComplete="tel"
-              dir="ltr"
-            />
-            <FloatingField
-              label="شماره تلفن همراه مدیر دفتر"
-              type="tel"
-              value={form.managerMobile}
-              onValueChange={(value) => updateField("managerMobile", value)}
-              autoComplete="tel"
-              dir="ltr"
-            />
+            <div>
+              <FloatingField
+                label="نام و نام خانوادگی مدیر دفتر"
+                value={form.managerName}
+                onValueChange={(value) => updateField("managerName", value)}
+                autoComplete="name"
+                required
+              />
+              {fieldHint("managerName")}
+            </div>
+            <div>
+              <FloatingField
+                label="شماره تلفن همراه مدیر دفتر"
+                type="tel"
+                value={form.managerMobile}
+                onValueChange={(value) => updateField("managerMobile", value)}
+                autoComplete="tel"
+                inputMode="numeric"
+                maxLength={11}
+                dir="ltr"
+                required
+              />
+              {fieldHint("managerMobile")}
+            </div>
+            <div>
+              <FloatingField
+                label="کد ملی"
+                value={form.nationalId}
+                onValueChange={(value) => updateField("nationalId", value)}
+                inputMode="numeric"
+                maxLength={10}
+                dir="ltr"
+                required
+              />
+              {fieldHint("nationalId")}
+            </div>
+            <div>
+              <FloatingField
+                label="کد دفتر پیشخوان"
+                value={form.counterOfficeCode}
+                onValueChange={(value) => updateField("counterOfficeCode", value)}
+                dir="ltr"
+                required
+              />
+              {fieldHint("counterOfficeCode")}
+            </div>
+            <div>
+              <FloatingField
+                label="کد نمایندگی همراه اول (در صورت وجود)"
+                value={form.hamrahAgencyCode}
+                onValueChange={(value) => updateField("hamrahAgencyCode", value)}
+                dir="ltr"
+              />
+              {fieldHint("hamrahAgencyCode")}
+            </div>
+            <div>
+              <FloatingField
+                label="استان"
+                value={form.province}
+                onValueChange={(value) => updateField("province", value)}
+                required
+              />
+              {fieldHint("province")}
+            </div>
+            <div>
+              <FloatingField
+                label="شهر"
+                value={form.city}
+                onValueChange={(value) => updateField("city", value)}
+                required
+              />
+              {fieldHint("city")}
+            </div>
+            <div>
+              <FloatingField
+                label="کد پستی"
+                value={form.postalCode}
+                onValueChange={(value) => updateField("postalCode", value)}
+                inputMode="numeric"
+                maxLength={10}
+                dir="ltr"
+                required
+              />
+              {fieldHint("postalCode")}
+            </div>
+            <div>
+              <FloatingField
+                label="تلفن ثابت دفتر"
+                type="tel"
+                value={form.officePhone}
+                onValueChange={(value) => updateField("officePhone", value)}
+                autoComplete="tel"
+                inputMode="numeric"
+                maxLength={11}
+                dir="ltr"
+                required
+              />
+              {fieldHint("officePhone")}
+            </div>
+            <div>
+              <FloatingField
+                label="شماره تماس"
+                type="tel"
+                value={form.contactPhone}
+                onValueChange={(value) => updateField("contactPhone", value)}
+                autoComplete="tel"
+                inputMode="numeric"
+                maxLength={11}
+                dir="ltr"
+                required
+              />
+              {fieldHint("contactPhone")}
+            </div>
           </div>
 
-          <FloatingField
-            label="آدرس کامل دفتر"
-            multiline
-            value={form.address}
-            onValueChange={(value) => updateField("address", value)}
-          />
+          <div>
+            <FloatingField
+              label="آدرس کامل دفتر"
+              multiline
+              value={form.address}
+              onValueChange={(value) => updateField("address", value)}
+              required
+            />
+            {fieldHint("address")}
+          </div>
 
           {(status === "validation_error" || status === "server_error") && (
             <p className="text-sm text-destructive" role="alert">

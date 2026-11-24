@@ -84,9 +84,12 @@ export function Header() {
             <Button
               asChild
               size="lg"
-              className="hidden h-10 rounded-lg bg-brand-navy px-4 text-sm font-bold text-white hover:bg-brand-navy/90 sm:inline-flex sm:px-5"
+              className="hidden h-10 gap-2 rounded-lg bg-brand-navy px-4 text-sm font-bold text-white hover:bg-brand-navy/90 sm:inline-flex sm:px-5"
             >
-              <Link href="/summoning">ثبت سفارش</Link>
+              <a href="tel:+982191015656" dir="ltr" aria-label="تماس ۰۲۱-۹۱۰۱۵۶۵۶">
+                <Phone className="size-4 text-brand-orange" />
+                ۰۲۱-۹۱۰۱۵۶۵۶
+              </a>
             </Button>
 
             <button
@@ -115,11 +118,17 @@ export function Header() {
               ))}
               <Button
                 asChild
-                className="mt-2 w-full rounded-lg bg-brand-navy text-white hover:bg-brand-navy/90"
+                className="mt-2 w-full gap-2 rounded-lg bg-brand-navy text-white hover:bg-brand-navy/90"
               >
-                <Link href="/summoning" onClick={() => setOpen(false)}>
-                  ثبت سفارش
-                </Link>
+                <a
+                  href="tel:+982191015656"
+                  dir="ltr"
+                  onClick={() => setOpen(false)}
+                  aria-label="تماس ۰۲۱-۹۱۰۱۵۶۵۶"
+                >
+                  <Phone className="size-4 text-brand-orange" />
+                  ۰۲۱-۹۱۰۱۵۶۵۶
+                </a>
               </Button>
             </nav>
           </div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Vazirmatn } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { SaleCountdown } from "@/components/SaleCountdown";
 import "./globals.css";
 
 const vazirmatn = Vazirmatn({
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col font-sans">
         <Header />
+        <SaleCountdown compact />
         <main className="flex-1">{children}</main>
         <Footer />
       </body>
