@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 const highlights = [
   {
     icon: MonitorSmartphone,
-    title: "وضعیت لحظه‌ای ناوگان",
+    title: "وضعیت لحظه‌ای کیوسک‌ها",
     body: "آنلاین، آفلاین و هشدار هر کیوسک را در یک نما ببینید.",
   },
   {
@@ -27,7 +27,7 @@ const highlights = [
   {
     icon: Activity,
     title: "فیلتر و گزارش عملیاتی",
-    body: "بر اساس استان، وضعیت دستگاه و بازه زمانی گزارش بگیرید.",
+    body: "بر اساس وضعیت دستگاه و بازه زمانی گزارش بگیرید.",
   },
 ];
 
@@ -63,7 +63,7 @@ function DashboardPreview() {
         <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-[#EEF2F7]">
           <Image
             src="/products/admin-panel-hq.jpg"
-            alt="پنل مدیریت کیوسک ارتباط اول — نمای کلی داده‌ها و ناوگان"
+            alt="پنل مدیریت کیوسک ارتباط اول — نمای کلی داده‌ها"
             fill
             className="object-cover object-top"
             sizes="(max-width: 1024px) 100vw, 48vw"
@@ -92,9 +92,9 @@ export function AdminPanel() {
               دادهٔ زنده از کل شبکه کیوسک‌ها، در یک داشبورد
             </h2>
             <p className="mt-4 max-w-xl text-[15px] leading-8 text-[#555B63]">
-              پنل مدیریت کیوسک ارتباط اول وضعیت ناوگان، تراکنش‌ها، هشدارها و
-              عملکرد عملیاتی را یکجا نشان می‌دهد تا تیم شما تصمیم‌های سریع‌تر و
-              دقیق‌تری برای توسعه خدمات غیرحضوری همراه اول بگیرد.
+              پنل مدیریت کیوسک ارتباط اول وضعیت تراکنش‌ها، هشدارها و عملکرد
+              عملیاتی را یکجا نشان می‌دهد تا تیم شما تصمیم‌های سریع‌تر و دقیق‌تری
+              برای توسعه خدمات همراه اول بگیرد.
             </p>
 
             <div className="mt-8 hidden lg:block">

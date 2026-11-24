@@ -10,9 +10,10 @@ type FloatingFieldProps = {
   multiline?: boolean;
   className?: string;
   inputClassName?: string;
+  required?: boolean;
 } & Omit<
   ComponentProps<"input"> & ComponentProps<"textarea">,
-  "value" | "onChange" | "className" | "placeholder" | "id"
+  "value" | "onChange" | "className" | "placeholder" | "id" | "required"
 >;
 
 export function FloatingField({
@@ -22,6 +23,7 @@ export function FloatingField({
   multiline = false,
   className,
   inputClassName,
+  required = false,
   ...props
 }: FloatingFieldProps) {
   const id = useId();
@@ -46,6 +48,8 @@ export function FloatingField({
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           className={fieldClass}
+          required={required}
+          aria-required={required || undefined}
           {...props}
         />
       ) : (
@@ -56,6 +60,8 @@ export function FloatingField({
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           className={fieldClass}
+          required={required}
+          aria-required={required || undefined}
           {...props}
         />
       )}
@@ -71,6 +77,11 @@ export function FloatingField({
         )}
       >
         {label}
+        {required ? (
+          <span className="mr-1 text-[#e10600]" aria-hidden>
+            *
+          </span>
+        ) : null}
       </label>
     </div>
   );

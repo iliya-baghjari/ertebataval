@@ -26,7 +26,12 @@ export function Header() {
   }, []);
 
   return (
-    <header className="bg-white">
+    <header
+      className={cn(
+        "w-full border-b border-black/[0.08] bg-white",
+        scrolled && "shadow-[0_4px_18px_rgba(0,0,0,0.06)]"
+      )}
+    >
       <div
         className={cn(
           "overflow-hidden bg-brand-navy text-white transition-[height] duration-300",
@@ -55,7 +60,7 @@ export function Header() {
         </div>
       </div>
 
-      <div className="border-b border-black/[0.08] bg-white">
+      <div className="bg-white">
         <div className="mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between gap-3 px-4 sm:h-[4.5rem] sm:px-5 md:h-[4.75rem] md:px-8">
           <div className="flex min-w-0 items-center gap-5 lg:gap-8">
             <Link href="/" className="shrink-0" aria-label="ارتباط اول">
@@ -81,7 +86,11 @@ export function Header() {
               size="lg"
               className="hidden h-10 gap-2 rounded-lg bg-brand-navy px-4 text-sm font-bold text-white hover:bg-brand-navy/90 sm:inline-flex sm:px-5"
             >
-              <a href="tel:+982191015656" dir="ltr" aria-label="تماس ۰۲۱-۹۱۰۱۵۶۵۶">
+              <a
+                href="tel:+982191015656"
+                dir="ltr"
+                aria-label="تماس ۰۲۱-۹۱۰۱۵۶۵۶"
+              >
                 <Phone className="size-4 text-brand-orange" />
                 ۰۲۱-۹۱۰۱۵۶۵۶
               </a>

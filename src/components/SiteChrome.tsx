@@ -1,12 +1,23 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { Header } from "@/components/Header";
 import { SaleCountdown } from "@/components/SaleCountdown";
 
-/** Sticky top chrome: navbar + festival timer stay pinned together on scroll. */
+/** Sticky site chrome: header always; festival timer only on /summoning. */
 export function SiteChrome() {
+  const pathname = usePathname();
+  const showSaleTimer =
+    pathname === "/summoning" || pathname.startsWith("/summoning/");
+
   return (
-    <div className="sticky top-0 z-50 bg-white shadow-[0_4px_18px_rgba(0,0,0,0.06)]">
+    <div className="sticky top-0 z-50 w-full bg-white">
       <Header />
-      <SaleCountdown compact />
+      {showSaleTimer ? (
+        <div className="border-b border-red-800/20">
+          <SaleCountdown compact />
+        </div>
+      ) : null}
     </div>
   );
 }
