@@ -68,15 +68,23 @@ export function Header() {
             </Link>
 
             <nav className="hidden items-center gap-4 xl:gap-5 lg:flex">
-              {links.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="text-[13px] font-medium whitespace-nowrap text-[#3A3F47] transition-colors hover:text-brand-navy xl:text-sm"
-                >
-                  {link.label}
-                </Link>
-              ))}
+              {links.map((link) => {
+                const isSummoning = link.href === "/summoning";
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={cn(
+                      "text-[13px] font-medium whitespace-nowrap transition-colors xl:text-sm",
+                      isSummoning
+                        ? "rounded-lg border-2 border-brand-navy px-3 py-1.5 font-bold text-brand-navy hover:bg-brand-navy hover:text-white"
+                        : "text-[#3A3F47] hover:text-brand-navy"
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
             </nav>
           </div>
 
@@ -110,16 +118,24 @@ export function Header() {
         {open && (
           <div className="border-t border-border bg-white px-4 py-4 sm:px-5 lg:hidden">
             <nav className="flex flex-col gap-2">
-              {links.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="rounded-lg px-2 py-2 text-base font-medium text-[#1C1F24]"
-                  onClick={() => setOpen(false)}
-                >
-                  {link.label}
-                </Link>
-              ))}
+              {links.map((link) => {
+                const isSummoning = link.href === "/summoning";
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={cn(
+                      "rounded-lg px-2 py-2 text-base font-medium",
+                      isSummoning
+                        ? "border-2 border-brand-navy text-center font-bold text-brand-navy"
+                        : "text-[#1C1F24]"
+                    )}
+                    onClick={() => setOpen(false)}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
               <Button
                 asChild
                 className="mt-2 w-full gap-2 rounded-lg bg-brand-navy text-white hover:bg-brand-navy/90"

@@ -45,13 +45,13 @@ export function Hero() {
             ارتباط اول
           </span>
 
-          <h1 className="animate-rise font-heading text-[1.55rem] font-extrabold leading-[1.5] tracking-tight sm:text-3xl sm:leading-[1.4] lg:text-[2.35rem]">
+          <h1 className="animate-rise text-justify font-heading text-[1.55rem] font-extrabold leading-[1.5] tracking-tight sm:text-3xl sm:leading-[1.4] lg:text-[2.35rem]">
             کیوسک های هوشمند ارتباط اول؛ تجمیع خدمات، 7x24، فروشگاه اختصاصی
             سیمکارت، احراز هویت بایو متریک، درامد پایدار
           </h1>
 
           <p
-            className="animate-rise max-w-xl text-[15px] leading-8 text-[#C7CCD4] sm:text-base"
+            className="animate-rise max-w-xl text-justify text-[15px] leading-8 text-[#C7CCD4] sm:text-base"
             style={{ animationDelay: "100ms" }}
           >
             کیوسک‌های دیجیتال با هدف توسعه و یکپارچه‌سازی خدمات ارتباطی و دیجیتال،
@@ -72,22 +72,9 @@ export function Hero() {
             را تضمین می‌کند.
           </p>
 
-          <p
-            className="animate-rise max-w-xl text-[15px] leading-8 text-[#9AA1AC] sm:text-base"
-            style={{ animationDelay: "160ms" }}
-          >
-            این راهکار با تجمیع خدمات در یک نقطه دسترسی هوشمند، کاهش زمان انتظار،
-            بهینه‌سازی هزینه‌های عملیاتی و ارتقای تجربه مشتریان، علاوه بر افزایش
-            بهره‌وری شبکه خدمت‌رسانی، ظرفیت ایجاد{" "}
-            <strong className="font-bold text-[#C7CCD4]">
-              جریان‌های درآمدی پایدار و توسعه فرصت‌های جدید کسب‌وکار
-            </strong>{" "}
-            را فراهم می‌سازد.
-          </p>
-
           <div
-            className="animate-rise pt-1"
-            style={{ animationDelay: "220ms" }}
+            className="animate-rise flex justify-center pt-1 sm:justify-start sm:pr-16 md:pr-28 lg:pr-36"
+            style={{ animationDelay: "180ms" }}
           >
             <Button
               asChild
