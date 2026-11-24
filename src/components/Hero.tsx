@@ -46,7 +46,8 @@ export function Hero() {
           </span>
 
           <h1 className="animate-rise font-heading text-[1.55rem] font-extrabold leading-[1.5] tracking-tight sm:text-3xl sm:leading-[1.4] lg:text-[2.35rem]">
-            درآمد پایدار برای دفاتر پیشخوان؛ با کیوسک دیجیتال همراه اول
+            کیوسک های هوشمند ارتباط اول؛ تجمیع خدمات، 7x24، فروشگاه اختصاصی
+            سیمکارت، احراز هویت بایو متریک، درامد پایدار
           </h1>
 
           <p
@@ -85,20 +86,13 @@ export function Hero() {
           </p>
 
           <div
-            className="animate-rise flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center"
+            className="animate-rise pt-1"
             style={{ animationDelay: "220ms" }}
           >
             <Button
               asChild
               size="lg"
-              className="h-12 w-full rounded-lg bg-brand-navy px-6 text-sm font-bold text-white hover:bg-brand-navy/90 sm:w-auto"
-            >
-              <a href="#gallery">مشاهده گالری</a>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              className="h-12 w-full rounded-lg border border-white/25 bg-white/5 px-6 text-sm font-semibold text-white hover:bg-white/14 sm:w-auto"
+              className="h-14 w-full max-w-md rounded-lg bg-brand-navy px-8 text-base font-bold text-white hover:bg-brand-navy/90 sm:w-auto sm:min-w-[280px]"
             >
               <Link href="/summoning">شرکت در فراخوان</Link>
             </Button>

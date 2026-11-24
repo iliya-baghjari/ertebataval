@@ -1,7 +1,16 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { FloatingField } from "@/components/ui/floating-field";
 import {
   EMPTY_SUMMONING_FORM,
@@ -16,6 +25,7 @@ type Status = "idle" | "sending" | "sent" | "validation_error" | "server_error";
 export function SummoningForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
+  const [successOpen, setSuccessOpen] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<
     Partial<Record<SummoningField, string>>
   >({});
@@ -54,6 +64,7 @@ export function SummoningForm() {
       setStatus("sent");
       setMessage(SUMMONING_USER_MESSAGES.success);
       setForm({ ...EMPTY_SUMMONING_FORM });
+      setSuccessOpen(true);
       return;
     }
 
@@ -98,10 +109,6 @@ export function SummoningForm() {
           <p className="mt-4 max-w-md text-[15px] leading-8 text-[#555B63]">
             برای شرکت در فراخوان، مشخصات دفتر، مدیر و آدرس محل استقرار را تکمیل
             کنید. همه فیلدها الزامی‌اند؛ فقط کد نمایندگی همراه اول اختیاری است.
-          </p>
-          <p className="mt-3 max-w-md rounded-lg border border-[#E6EBF2] bg-white px-3.5 py-3 text-[13px] leading-7 text-[#555B63]">
-            با ارسال فرم، اطلاعات شما برای بررسی اعتبارسنجی در سامانه ذخیره می‌شود
-            و هم‌زمان در Google Sheets ثبت می‌گردد.
           </p>
         </div>
 
@@ -242,11 +249,6 @@ export function SummoningForm() {
               {message}
             </p>
           )}
-          {status === "sent" && (
-            <p className="text-sm font-medium text-brand-navy" role="status">
-              {message || SUMMONING_USER_MESSAGES.success}
-            </p>
-          )}
 
           <Button
             type="submit"
@@ -258,6 +260,35 @@ export function SummoningForm() {
           </Button>
         </form>
       </div>
+
+      <Dialog open={successOpen} onOpenChange={setSuccessOpen}>
+        <DialogContent
+          showCloseButton
+          className="max-w-lg gap-6 p-6 text-center sm:p-8 sm:max-w-lg"
+        >
+          <DialogHeader className="items-center gap-4 text-center">
+            <span className="inline-flex size-16 items-center justify-center rounded-full bg-brand-navy/10 text-brand-navy">
+              <CheckCircle2 className="size-9" strokeWidth={2.2} />
+            </span>
+            <DialogTitle className="font-heading text-xl font-extrabold leading-9 text-[#1C1F24] sm:text-2xl">
+              درخواست شما ثبت شد
+            </DialogTitle>
+            <DialogDescription className="text-base leading-8 text-[#555B63]">
+              {message || SUMMONING_USER_MESSAGES.success}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="mx-0 mb-0 justify-center border-0 bg-transparent p-0 sm:justify-center">
+            <Button
+              type="button"
+              size="lg"
+              className="h-12 w-full rounded-lg bg-brand-navy px-8 font-bold text-white hover:bg-brand-navy/90 sm:w-auto"
+              onClick={() => setSuccessOpen(false)}
+            >
+              متوجه شدم
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }

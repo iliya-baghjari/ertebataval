@@ -99,9 +99,7 @@ export function SaleCountdown({ className, compact = false }: SaleCountdownProps
             compact ? "text-xs sm:text-sm" : "text-sm sm:text-base"
           )}
         >
-          {view.ended
-            ? `${SALE_FESTIVAL_LABEL} به پایان رسید`
-            : `مهلت ${SALE_FESTIVAL_LABEL} — تا آخرین دقیقه`}
+          {view.ended ? "فراخوان به پایان رسید" : "تا پایان فراخوان"}
         </p>
 
         {!view.ended && (
