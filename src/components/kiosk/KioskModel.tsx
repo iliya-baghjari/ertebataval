@@ -17,7 +17,7 @@ import {
 
 /** Cache-bust so the re-exported multi-part GLB replaces the old single mesh. */
 const MODEL_URL = "/models/kiosk.glb?v=multicolor-1";
-const SCREEN_TEXTURE_URL = "/products/kiosk-screen-ui.png";
+const SCREEN_TEXTURE_URL = "/products/kiosk-screen-ui.png?v=hamrah-ui-1";
 const TARGET_HEIGHT = 2.45;
 
 type PartStyle = {
