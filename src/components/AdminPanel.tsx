@@ -59,14 +59,14 @@ function DashboardPreview() {
         aria-hidden
         className="pointer-events-none absolute -inset-3 rounded-[28px] bg-[radial-gradient(ellipse_at_center,rgba(41,92,171,0.16),transparent_70%)] sm:-inset-4"
       />
-      <div className="relative overflow-hidden rounded-2xl border border-[#D7DEE8] bg-white p-1.5 shadow-[0_24px_60px_-28px_rgba(20,25,60,0.45)] sm:p-2 md:p-3">
-        <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-[#EEF2F7]">
+      <div className="relative overflow-hidden rounded-2xl border border-[#D7DEE8] bg-white p-1.5 shadow-[0_24px_60px_-28px_rgba(20,25,60,0.45)] sm:p-2 md:p-2.5">
+        <div className="relative aspect-[16/11] min-h-[240px] overflow-hidden rounded-xl bg-[#EEF2F7] sm:min-h-[300px] md:aspect-[5/4] md:min-h-[360px]">
           <Image
             src="/products/admin-panel-hq.jpg"
             alt="پنل مدیریت کیوسک ارتباط اول — نمای کلی داده‌ها"
             fill
             className="object-cover object-top"
-            sizes="(max-width: 1024px) 100vw, 48vw"
+            sizes="(max-width: 1024px) 100vw, 55vw"
             priority={false}
           />
         </div>
@@ -82,7 +82,7 @@ export function AdminPanel() {
   return (
     <section id="admin" className="bg-[#F8F9FA] py-14 md:py-20">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <div className="grid items-start gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
+        <div className="grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12">
           <div>
             <span className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-navy">
               <span className="size-1.5 rounded-full bg-brand-orange" />

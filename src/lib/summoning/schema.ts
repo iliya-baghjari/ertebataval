@@ -3,13 +3,11 @@ import { z } from "zod";
 /** Shared contract for the summoning (فراخوان) request payload. */
 export const summoningFieldLimits = {
   managerName: 120,
-  contactPhone: 11,
   nationalId: 10,
   counterOfficeCode: 64,
   hamrahAgencyCode: 64,
   province: 80,
   city: 80,
-  postalCode: 10,
   officePhone: 11,
   managerMobile: 11,
   address: 500,
@@ -17,13 +15,11 @@ export const summoningFieldLimits = {
 
 export const summoningFieldMins = {
   managerName: 3,
-  contactPhone: 10,
   nationalId: 10,
   counterOfficeCode: 3,
   hamrahAgencyCode: 0,
   province: 2,
   city: 2,
-  postalCode: 10,
   officePhone: 10,
   managerMobile: 11,
   address: 10,
@@ -33,13 +29,11 @@ export type SummoningField = keyof typeof summoningFieldLimits;
 
 export const EMPTY_SUMMONING_FORM = {
   managerName: "",
-  contactPhone: "",
   nationalId: "",
   counterOfficeCode: "",
   hamrahAgencyCode: "",
   province: "",
   city: "",
-  postalCode: "",
   officePhone: "",
   managerMobile: "",
   address: "",
@@ -105,18 +99,6 @@ export const summoningRequestSchema = z.object({
     "نام و نام خانوادگی مدیر الزامی است",
     "نام مدیر باید حداقل ۳ کاراکتر باشد"
   ),
-  contactPhone: z
-    .string()
-    .trim()
-    .min(1, "شماره تماس الزامی است")
-    .transform(digitsOnly)
-    .pipe(
-      z
-        .string()
-        .min(summoningFieldMins.contactPhone, "شماره تماس باید حداقل ۱۰ رقم باشد")
-        .max(summoningFieldLimits.contactPhone, "شماره تماس نامعتبر است")
-        .refine(isValidIranianPhone, "شماره تماس باید با ۰ شروع شود و معتبر باشد")
-    ),
   nationalId: z
     .string()
     .trim()
@@ -151,17 +133,6 @@ export const summoningRequestSchema = z.object({
     "شهر الزامی است",
     "نام شهر باید حداقل ۲ کاراکتر باشد"
   ),
-  postalCode: z
-    .string()
-    .trim()
-    .min(1, "کد پستی الزامی است")
-    .transform(digitsOnly)
-    .pipe(
-      z
-        .string()
-        .length(10, "کد پستی باید دقیقاً ۱۰ رقم باشد")
-        .regex(/^\d{10}$/, "کد پستی فقط باید عدد باشد")
-    ),
   officePhone: z
     .string()
     .trim()

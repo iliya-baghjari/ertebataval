@@ -103,13 +103,23 @@ export function SummoningForm() {
             <span className="size-1.5 rounded-full bg-brand-orange" />
             فراخوان سازمانی
           </span>
-          <h2 className="mt-3 font-heading text-2xl font-extrabold tracking-tight text-[#1C1F24] sm:text-3xl md:text-4xl">
-            ثبت اطلاعات دفتر و نمایندگی
+          <h2 className="mt-3 text-justify font-heading text-2xl font-extrabold leading-10 tracking-tight text-[#1C1F24] sm:text-3xl sm:leading-[1.35] md:text-[2rem]">
+            فراخوان بهره برداری از کیوسک دیجیتال همراه اول
           </h2>
-          <p className="mt-4 max-w-md text-[15px] leading-8 text-[#555B63]">
-            برای شرکت در فراخوان، مشخصات دفتر، مدیر و آدرس محل استقرار را تکمیل
-            کنید. همه فیلدها الزامی‌اند؛ فقط کد نمایندگی همراه اول اختیاری است.
-          </p>
+          <div className="mt-4 max-w-md space-y-3 text-justify text-[15px] leading-8 text-[#555B63]">
+            <p>
+              متقاضیان محترم می‌توانند با تکمیل فرم ثبت‌نام و ارائه اطلاعات
+              موردنیاز، درخواست خود را در مهلت مقرر ثبت کنند.
+            </p>
+            <p>
+              شایان ذکر است، بررسی درخواست‌ها بر اساس ضوابط و شرایط تعیین‌شده انجام
+              خواهد شد و واگذاری امتیاز بهره‌برداری، منوط به تأیید نهایی است.
+            </p>
+            <p>
+              با توجه به محدود بودن مهلت ثبت‌نام، از متقاضیان گرامی درخواست می‌شود
+              در اسرع وقت نسبت به ثبت درخواست و تکمیل اطلاعات اقدام کنند.
+            </p>
+          </div>
         </div>
 
         <form
@@ -193,18 +203,6 @@ export function SummoningForm() {
             </div>
             <div>
               <FloatingField
-                label="کد پستی"
-                value={form.postalCode}
-                onValueChange={(value) => updateField("postalCode", value)}
-                inputMode="numeric"
-                maxLength={10}
-                dir="ltr"
-                required
-              />
-              {fieldHint("postalCode")}
-            </div>
-            <div>
-              <FloatingField
                 label="تلفن ثابت دفتر"
                 type="tel"
                 value={form.officePhone}
@@ -216,20 +214,6 @@ export function SummoningForm() {
                 required
               />
               {fieldHint("officePhone")}
-            </div>
-            <div>
-              <FloatingField
-                label="شماره تماس"
-                type="tel"
-                value={form.contactPhone}
-                onValueChange={(value) => updateField("contactPhone", value)}
-                autoComplete="tel"
-                inputMode="numeric"
-                maxLength={11}
-                dir="ltr"
-                required
-              />
-              {fieldHint("contactPhone")}
             </div>
           </div>
 
