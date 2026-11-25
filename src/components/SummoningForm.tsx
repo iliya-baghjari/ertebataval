@@ -101,7 +101,7 @@ export function SummoningForm() {
         <div>
           <span className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-navy">
             <span className="size-1.5 rounded-full bg-brand-orange" />
-            فراخوان سازمانی (فرصت محدود)
+            فراخوان سازمانی
           </span>
           <h2 className="mt-3 text-justify font-heading text-2xl font-extrabold leading-10 tracking-tight text-[#1C1F24] sm:text-3xl sm:leading-[1.35] md:text-[2rem]">
             فراخوان بهره برداری از کیوسک دیجیتال همراه اول
