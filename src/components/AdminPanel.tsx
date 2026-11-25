@@ -67,7 +67,7 @@ function DashboardPreview() {
             width={975}
             height={611}
             className="h-auto w-full object-contain"
-            sizes="(max-width: 1024px) 100vw, 55vw"
+            sizes="(max-width: 1024px) 100vw, 70vw"
             loading="lazy"
             quality={90}
           />
@@ -84,7 +84,7 @@ export function AdminPanel() {
   return (
     <section id="admin" className="bg-[#F8F9FA] py-14 md:py-20">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <div className="grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12">
+        <div className="grid items-start gap-8 lg:grid-cols-[0.75fr_1.45fr] lg:items-center lg:gap-10">
           <div>
             <span className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-navy">
               <span className="size-1.5 rounded-full bg-brand-orange" />
@@ -110,7 +110,9 @@ export function AdminPanel() {
             </div>
           </div>
 
-          <DashboardPreview />
+          <div className="w-full lg:w-[118%] lg:max-w-none">
+            <DashboardPreview />
+          </div>
 
           <div className="lg:hidden">
             <HighlightGrid />
