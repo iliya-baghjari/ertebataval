@@ -2,9 +2,16 @@ import type { Metadata } from "next";
 import { SummoningForm } from "@/components/SummoningForm";
 
 export const metadata: Metadata = {
-  title: "فراخوان بهره برداری از کیوسک دیجیتال همراه اول | ارتباط اول",
+  title: "فراخوان بهره برداری از کیوسک دیجیتال همراه اول",
   description:
     "متقاضیان محترم می‌توانند با تکمیل فرم ثبت‌نام و ارائه اطلاعات موردنیاز، درخواست خود را در مهلت مقرر ثبت کنند.",
+  alternates: { canonical: "/summoning" },
+  openGraph: {
+    title: "فراخوان بهره برداری از کیوسک دیجیتال همراه اول",
+    description:
+      "ثبت‌نام فراخوان بهره‌برداری از کیوسک دیجیتال همراه اول — ارتباط اول",
+    url: "/summoning",
+  },
 };
 
 export default function SummoningPage() {

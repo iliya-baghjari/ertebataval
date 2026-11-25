@@ -22,7 +22,7 @@ import {
 } from "three";
 
 const MODEL_URL = "/models/kiosk.glb?v=multicolor-1";
-const SCREEN_TEXTURE_URL = "/products/kiosk-screen-ui.png?v=hamrah-ui-12";
+const SCREEN_TEXTURE_URL = "/products/kiosk-screen-ui.webp?v=hamrah-ui-13";
 const TARGET_HEIGHT = 2.45;
 /** Image content is 20% smaller → thin black border on the monitor. */
 const IMAGE_SCALE = 0.8;
@@ -371,5 +371,4 @@ export function KioskModel() {
   );
 }
 
-useGLTF.preload(MODEL_URL);
-useTexture.preload(SCREEN_TEXTURE_URL);
+/* Intentionally no preload — the 3D section loads assets only when scrolled into view. */

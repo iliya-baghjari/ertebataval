@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -30,33 +31,72 @@ const services: { label: string; icon: LucideIcon }[] = [
   { label: "سایر خدمات", icon: LayoutGrid },
 ];
 
+function HeroBackgroundVideo() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (reduceMotion) {
+      video.removeAttribute("autoplay");
+      video.pause();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          void video.play().catch(() => {
+            /* autoplay can be blocked; poster still shows */
+          });
+        } else {
+          video.pause();
+        }
+      },
+      { rootMargin: "120px", threshold: 0.05 }
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="absolute inset-0" aria-hidden>
+      <video
+        ref={videoRef}
+        className="h-full w-full object-cover"
+        muted
+        loop
+        playsInline
+        preload="none"
+        poster="/products/kiosk-hero.webp"
+      >
+        <source src="/media/hero-bg.mp4" type="video/mp4" />
+      </video>
+      <div className="absolute inset-0 bg-[#0b0d12]/72" />
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 55% 50% at 88% 18%, rgba(41,92,171,0.28), transparent 55%), radial-gradient(ellipse 35% 35% at 8% 78%, rgba(255,79,0,0.1), transparent 50%), linear-gradient(180deg, rgba(11,13,18,0.35) 0%, rgba(11,13,18,0.55) 55%, rgba(11,13,18,0.82) 100%)",
+        }}
+      />
+    </div>
+  );
+}
+
 export function Hero() {
   return (
     <section
       id="top"
       className="relative overflow-hidden bg-[#1f1f1f] pb-16 text-white md:pb-20"
     >
-      <div className="absolute inset-0" aria-hidden>
-        <video
-          className="h-full w-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster="/products/kiosk-hero.png"
-        >
-          <source src="/media/hero-bg.mp4" type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 bg-[#0b0d12]/72" />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 55% 50% at 88% 18%, rgba(41,92,171,0.28), transparent 55%), radial-gradient(ellipse 35% 35% at 8% 78%, rgba(255,79,0,0.1), transparent 50%), linear-gradient(180deg, rgba(11,13,18,0.35) 0%, rgba(11,13,18,0.55) 55%, rgba(11,13,18,0.82) 100%)",
-          }}
-        />
-      </div>
+      <HeroBackgroundVideo />
 
       <div className="relative mx-auto max-w-6xl px-5 md:px-8">
         <div className="max-w-3xl space-y-6 py-14 md:space-y-7 md:py-20 lg:py-24">
@@ -106,15 +146,15 @@ export function Hero() {
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="flex h-[5.25rem] items-center gap-3 rounded-xl bg-white px-4 shadow-[0_8px_24px_rgba(0,0,0,0.12)] sm:h-[6.25rem] sm:gap-4 sm:px-5"
+              className="flex h-[5.5rem] items-center gap-3 rounded-xl bg-white px-4 shadow-[0_8px_24px_rgba(0,0,0,0.12)] sm:h-[6.5rem] sm:gap-4 sm:px-5"
             >
               <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-navy text-white sm:size-12">
                 <stat.icon className="size-5" strokeWidth={2.2} />
               </span>
-              <div className="font-heading shrink-0 text-2xl font-extrabold leading-none tracking-tight text-[#1C1F24] sm:text-[1.75rem]">
+              <div className="font-heading shrink-0 text-[1.65rem] font-extrabold leading-none tracking-tight text-[#1C1F24] sm:text-[1.95rem]">
                 {stat.value}
               </div>
-              <div className="min-w-0 flex-1 text-justify text-[13px] font-medium leading-5 text-[#555] sm:text-sm">
+              <div className="min-w-0 flex-1 text-justify text-[14px] font-medium leading-5 text-[#555] sm:text-[15px] sm:leading-6">
                 {stat.label}
               </div>
             </div>

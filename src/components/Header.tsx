@@ -63,7 +63,7 @@ export function Header() {
         <div className="mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between gap-3 px-4 sm:h-[4.5rem] sm:px-5 md:h-[4.75rem] md:px-8">
           <div className="flex min-w-0 items-center gap-5 lg:gap-8">
             <Link href="/" className="shrink-0" aria-label="ارتباط اول">
-              <BrandMark size="lg" />
+              <BrandMark size="lg" priority />
             </Link>
 
             <nav className="hidden items-center gap-7 xl:gap-9 lg:flex">

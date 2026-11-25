@@ -6,6 +6,8 @@ type BrandMarkProps = {
   variant?: "color" | "onDark";
   showWordmark?: boolean;
   size?: "md" | "lg";
+  /** Only the primary header mark should be priority for LCP. */
+  priority?: boolean;
 };
 
 export function BrandMark({
@@ -13,11 +15,12 @@ export function BrandMark({
   variant = "color",
   showWordmark = false,
   size = "lg",
+  priority = false,
 }: BrandMarkProps) {
   const src =
     variant === "onDark"
-      ? "/brand/ertebat-aval-logo-dark.png"
-      : "/brand/ertebat-aval-logo.png";
+      ? "/brand/ertebat-aval-logo-dark.webp"
+      : "/brand/ertebat-aval-logo.webp";
 
   const imageClass =
     size === "lg"
@@ -32,7 +35,8 @@ export function BrandMark({
         width={72}
         height={128}
         className={imageClass}
-        priority
+        priority={priority}
+        sizes="72px"
       />
       {showWordmark ? (
         <span
