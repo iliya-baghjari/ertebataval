@@ -3,9 +3,11 @@
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { useGLTF, useTexture } from "@react-three/drei";
 import {
+  BackSide,
   Box3,
   Color,
   Float32BufferAttribute,
+  FrontSide,
   MeshStandardMaterial,
   SRGBColorSpace,
   Vector3,
@@ -17,7 +19,7 @@ import {
 
 /** Cache-bust so the re-exported multi-part GLB replaces the old single mesh. */
 const MODEL_URL = "/models/kiosk.glb?v=multicolor-1";
-const SCREEN_TEXTURE_URL = "/products/kiosk-screen-ui.png?v=hamrah-ui-1";
+const SCREEN_TEXTURE_URL = "/products/kiosk-screen-ui.png?v=hamrah-ui-2";
 const TARGET_HEIGHT = 2.45;
 
 type PartStyle = {
@@ -82,7 +84,10 @@ function roleFromName(name: string): string {
   return match?.[1]?.toLowerCase() ?? "body";
 }
 
-/** Project planar UVs onto the screen so a portrait UI image maps cleanly. */
+/**
+ * Project planar UVs onto the screen, then rotate 90° counterclockwise:
+ * (u, v) → (1 - v, u)
+ */
 function applyScreenUVs(mesh: Mesh) {
   const geometry = mesh.geometry;
   const position = geometry.getAttribute("position");
@@ -95,7 +100,6 @@ function applyScreenUVs(mesh: Mesh) {
   const size = new Vector3();
   box.getSize(size);
 
-  // Prefer the two largest axes for a frontal projection.
   const axes: Array<"x" | "y" | "z"> = ["x", "y", "z"];
   axes.sort((a, b) => size[b] - size[a]);
   const uAxis = axes[0]!;
@@ -113,17 +117,35 @@ function applyScreenUVs(mesh: Mesh) {
       (readAxis(i, uAxis) - box.min[uAxis]) / Math.max(size[uAxis], 0.0001);
     const v =
       (readAxis(i, vAxis) - box.min[vAxis]) / Math.max(size[vAxis], 0.0001);
-    uvs[i * 2] = u;
-    // Flip V so the UI is upright on the typical kiosk screen.
-    uvs[i * 2 + 1] = 1 - v;
+    // Flip V first for upright mapping, then rotate 90° CCW.
+    const uf = u;
+    const vf = 1 - v;
+    uvs[i * 2] = 1 - vf;
+    uvs[i * 2 + 1] = uf;
   }
 
   geometry.setAttribute("uv", new Float32BufferAttribute(uvs, 2));
   geometry.attributes.uv!.needsUpdate = true;
 }
 
+function addBlackScreenBack(screenMesh: Mesh) {
+  const back = screenMesh.clone(false);
+  back.name = `${screenMesh.name || "screen"}_back`;
+  back.material = new MeshStandardMaterial({
+    color: new Color("#050505"),
+    metalness: 0.15,
+    roughness: 0.9,
+    side: BackSide,
+    envMapIntensity: 0.2,
+  });
+  back.castShadow = true;
+  back.receiveShadow = true;
+  screenMesh.parent?.add(back);
+}
+
 function styleMeshes(root: Object3D, screenTexture: Texture) {
   let peripheralIndex = 0;
+  const screenMeshes: Mesh[] = [];
 
   root.traverse((obj) => {
     const mesh = obj as Mesh;
@@ -153,7 +175,9 @@ function styleMeshes(root: Object3D, screenTexture: Texture) {
         emissive: new Color("#ffffff"),
         emissiveIntensity: 0.45,
         envMapIntensity: 0.35,
+        side: FrontSide,
       });
+      screenMeshes.push(mesh);
       return;
     }
 
@@ -166,6 +190,10 @@ function styleMeshes(root: Object3D, screenTexture: Texture) {
       emissiveIntensity: base.emissiveIntensity ?? 0,
     });
   });
+
+  for (const screen of screenMeshes) {
+    addBlackScreenBack(screen);
+  }
 }
 
 export function KioskModel() {
