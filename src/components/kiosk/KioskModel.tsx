@@ -20,7 +20,7 @@ import {
 } from "three";
 
 const MODEL_URL = "/models/kiosk.glb?v=multicolor-1";
-const SCREEN_TEXTURE_URL = "/products/kiosk-screen-ui.png?v=hamrah-ui-8";
+const SCREEN_TEXTURE_URL = "/products/kiosk-screen-ui.png?v=hamrah-ui-9";
 const TARGET_HEIGHT = 2.45;
 
 type PartStyle = {
@@ -230,7 +230,8 @@ function addMonitorBackplate(screenMesh: Mesh) {
   const basis = measureScreenBasis(screenMesh);
   if (!basis) return;
 
-  const plateThickness = Math.max(basis.thickness * 1.25, basis.width * 0.004);
+  // Model units: screen surface ~3 thick; user asked for a solid 30-unit plate.
+  const plateThickness = 30;
   const geometry = new BoxGeometry(basis.width, basis.height, plateThickness);
   const material = new MeshStandardMaterial({
     color: new Color("#050505"),
@@ -251,10 +252,10 @@ function addMonitorBackplate(screenMesh: Mesh) {
   );
   plate.setRotationFromMatrix(basisMatrix);
 
-  // Sit just behind the rear face of the screen.
+  // Place on the opposite side of the image (behind the monitor).
   const behind =
     basis.thickness * 0.5 + plateThickness * 0.5 + basis.width * 0.0008;
-  plate.position.copy(basis.center).addScaledVector(basis.normal, -behind);
+  plate.position.copy(basis.center).addScaledVector(basis.normal, behind);
 
   screenMesh.add(plate);
 
@@ -264,7 +265,8 @@ function addMonitorBackplate(screenMesh: Mesh) {
     console.info("[kiosk-screen]", {
       width: Number(basis.width.toFixed(2)),
       height: Number(basis.height.toFixed(2)),
-      thickness: Number(basis.thickness.toFixed(2)),
+      screenThickness: Number(basis.thickness.toFixed(2)),
+      plateThickness,
       tiltFromFrontDeg: Number(tiltDeg.toFixed(2)),
       normal: basis.normal.toArray().map((n) => Number(n.toFixed(4))),
     });
