@@ -102,22 +102,20 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 sm:gap-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="grid h-[5.25rem] grid-cols-[auto_1fr] items-center gap-x-2 rounded-xl bg-white px-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.12)] sm:h-[6.25rem] sm:gap-x-5 sm:px-5"
+              className="flex h-[5.25rem] items-center gap-3 rounded-xl bg-white px-4 shadow-[0_8px_24px_rgba(0,0,0,0.12)] sm:h-[6.25rem] sm:gap-4 sm:px-5"
             >
-              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-navy text-white sm:size-12 sm:rounded-xl">
-                <stat.icon className="size-4 sm:size-5" strokeWidth={2.2} />
+              <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-navy text-white sm:size-12">
+                <stat.icon className="size-5" strokeWidth={2.2} />
               </span>
-              <div className="flex h-full min-w-0 flex-col justify-center gap-1.5 text-start sm:gap-2">
-                <div className="font-heading text-lg font-extrabold leading-none tracking-tight text-[#1C1F24] sm:text-[1.75rem]">
-                  {stat.value}
-                </div>
-                <div className="text-justify text-[11px] font-medium leading-4 text-[#555] sm:text-sm sm:leading-5">
-                  {stat.label}
-                </div>
+              <div className="font-heading shrink-0 text-2xl font-extrabold leading-none tracking-tight text-[#1C1F24] sm:text-[1.75rem]">
+                {stat.value}
+              </div>
+              <div className="min-w-0 flex-1 text-justify text-[13px] font-medium leading-5 text-[#555] sm:text-sm">
+                {stat.label}
               </div>
             </div>
           ))}
