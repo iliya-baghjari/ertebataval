@@ -90,7 +90,7 @@ export function AdminPanel() {
               پنل مدیریت ارتباط اول
             </span>
             <h2 className="mt-3 font-heading text-2xl font-extrabold leading-9 tracking-tight text-[#1C1F24] sm:text-3xl sm:leading-10">
-              دادهٔ زنده از شبکه کیوسک‌ها، در یک داشبورد
+              دادهٔ زنده از شبکه کیوسک‌، در یک داشبورد
             </h2>
             <p className="mt-4 max-w-xl text-[15px] leading-8 text-[#555B63]">
               پنل مدیریت کیوسک ارتباط اول وضعیت تراکنش‌ها، هشدارها و عملکرد
