@@ -5,9 +5,10 @@ import { useGLTF, useTexture } from "@react-three/drei";
 import {
   Box3,
   BoxGeometry,
+  CanvasTexture,
   Color,
-  DoubleSide,
   Float32BufferAttribute,
+  FrontSide,
   Matrix4,
   Mesh as ThreeMesh,
   MeshPhysicalMaterial,
@@ -21,7 +22,7 @@ import {
 } from "three";
 
 const MODEL_URL = "/models/kiosk.glb?v=multicolor-1";
-const SCREEN_TEXTURE_URL = "/products/kiosk-screen-ui.png?v=hamrah-ui-11";
+const SCREEN_TEXTURE_URL = "/products/kiosk-screen-ui.png?v=hamrah-ui-12";
 const TARGET_HEIGHT = 2.45;
 /** Image content is 20% smaller → thin black border on the monitor. */
 const IMAGE_SCALE = 0.8;
@@ -55,7 +56,7 @@ function roleFromName(name: string): string {
 
 /**
  * Planar UVs on the real screen mesh + 90° counterclockwise.
- * Keeps the image aligned to the monitor (no separate plane / angle rewrite).
+ * Keeps the image aligned to the monitor (no separate plane).
  */
 function applyScreenUVs(mesh: Mesh) {
   const geometry = mesh.geometry;
@@ -97,64 +98,55 @@ function applyScreenUVs(mesh: Mesh) {
   geometry.attributes.uv!.needsUpdate = true;
 }
 
-/**
- * Glass-like monitor material. Image is drawn inset by IMAGE_SCALE so a black
- * bezel remains around it; backfaces stay black.
- */
+/** Bake the UI at 80% size onto a black canvas → thin black monitor bezel. */
+function bakeInsetTexture(source: Texture): CanvasTexture {
+  const image = source.image as
+    | HTMLImageElement
+    | ImageBitmap
+    | HTMLCanvasElement
+    | OffscreenCanvas;
+  const w = Math.max(1, Number(image.width) || 1024);
+  const h = Math.max(1, Number(image.height) || 1024);
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d")!;
+  ctx.fillStyle = "#050505";
+  ctx.fillRect(0, 0, w, h);
+  const dw = w * IMAGE_SCALE;
+  const dh = h * IMAGE_SCALE;
+  ctx.drawImage(
+    image as CanvasImageSource,
+    (w - dw) / 2,
+    (h - dh) / 2,
+    dw,
+    dh
+  );
+
+  const tex = new CanvasTexture(canvas);
+  tex.colorSpace = SRGBColorSpace;
+  tex.anisotropy = 8;
+  tex.flipY = source.flipY;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+/** Glossy glass material mapped onto the real screen mesh. */
 function makeGlossyScreenMaterial(screenTexture: Texture) {
-  const material = new MeshPhysicalMaterial({
+  return new MeshPhysicalMaterial({
     map: screenTexture,
     emissiveMap: screenTexture,
     emissive: new Color("#ffffff"),
-    emissiveIntensity: 0.4,
-    color: new Color("#050505"),
+    emissiveIntensity: 0.42,
+    color: new Color("#ffffff"),
     roughness: 0.05,
-    metalness: 0.05,
+    metalness: 0.06,
     clearcoat: 1,
-    clearcoatRoughness: 0.035,
+    clearcoatRoughness: 0.04,
     reflectivity: 1,
-    envMapIntensity: 1.4,
-    side: DoubleSide,
+    envMapIntensity: 1.35,
+    side: FrontSide,
   });
-
-  const inset = IMAGE_SCALE.toFixed(4);
-  material.onBeforeCompile = (shader) => {
-    shader.fragmentShader = shader.fragmentShader
-      .replace(
-        "#include <map_fragment>",
-        /* glsl */ `
-        #ifdef USE_MAP
-          vec2 __insetUv = (vMapUv - 0.5) / ${inset} + 0.5;
-          if (__insetUv.x < 0.0 || __insetUv.x > 1.0 || __insetUv.y < 0.0 || __insetUv.y > 1.0) {
-            // black border / bezel
-            diffuseColor = vec4(0.02, 0.02, 0.02, opacity);
-          } else {
-            vec4 sampledDiffuseColor = texture2D( map, __insetUv );
-            diffuseColor *= sampledDiffuseColor;
-          }
-        #endif
-        `
-      )
-      .replace(
-        "#include <emissivemap_fragment>",
-        /* glsl */ `
-        #ifdef USE_EMISSIVEMAP
-          vec2 __eUv = (vMapUv - 0.5) / ${inset} + 0.5;
-          if (__eUv.x < 0.0 || __eUv.x > 1.0 || __eUv.y < 0.0 || __eUv.y > 1.0) {
-            totalEmissiveRadiance = vec3(0.0);
-          } else {
-            totalEmissiveRadiance *= texture2D( emissiveMap, __eUv ).rgb;
-          }
-        #endif
-        if (!gl_FrontFacing) {
-          diffuseColor = vec4(0.02, 0.02, 0.02, 1.0);
-          totalEmissiveRadiance = vec3(0.0);
-        }
-        `
-      );
-  };
-  material.customProgramCacheKey = () => `kiosk-glass-inset-${IMAGE_SCALE}-v1`;
-  return material;
 }
 
 type ScreenBasis = {
@@ -301,7 +293,7 @@ function styleMeshes(root: Object3D, screenTexture: Texture) {
   root.traverse((obj) => {
     const mesh = obj as Mesh;
     if (!mesh.isMesh) return;
-    if (mesh.name.endsWith("_backplate") || mesh.name.endsWith("_image")) return;
+    if (mesh.name.endsWith("_backplate")) return;
 
     mesh.castShadow = true;
     mesh.receiveShadow = true;
@@ -334,14 +326,15 @@ function styleMeshes(root: Object3D, screenTexture: Texture) {
 
 export function KioskModel() {
   const { scene } = useGLTF(MODEL_URL);
-  const screenTexture = useTexture(SCREEN_TEXTURE_URL);
+  const rawScreenTexture = useTexture(SCREEN_TEXTURE_URL);
   const group = useRef<Group>(null);
 
-  const model = useMemo(() => {
-    screenTexture.colorSpace = SRGBColorSpace;
-    screenTexture.anisotropy = 8;
-    screenTexture.needsUpdate = true;
+  const screenTexture = useMemo(
+    () => bakeInsetTexture(rawScreenTexture),
+    [rawScreenTexture]
+  );
 
+  const model = useMemo(() => {
     const cloned = scene.clone(true);
     styleMeshes(cloned, screenTexture);
     return cloned;
