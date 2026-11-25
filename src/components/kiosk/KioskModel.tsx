@@ -6,12 +6,12 @@ import {
   Box3,
   BoxGeometry,
   Color,
-  FrontSide,
+  DoubleSide,
+  Float32BufferAttribute,
   Matrix4,
   Mesh as ThreeMesh,
   MeshPhysicalMaterial,
   MeshStandardMaterial,
-  PlaneGeometry,
   SRGBColorSpace,
   Vector3,
   type Group,
@@ -21,9 +21,9 @@ import {
 } from "three";
 
 const MODEL_URL = "/models/kiosk.glb?v=multicolor-1";
-const SCREEN_TEXTURE_URL = "/products/kiosk-screen-ui.png?v=hamrah-ui-10";
+const SCREEN_TEXTURE_URL = "/products/kiosk-screen-ui.png?v=hamrah-ui-11";
 const TARGET_HEIGHT = 2.45;
-/** Image is 20% smaller than the monitor plate → thin black border. */
+/** Image content is 20% smaller → thin black border on the monitor. */
 const IMAGE_SCALE = 0.8;
 const BACKPLATE_THICKNESS = 30;
 
@@ -36,7 +36,7 @@ type PartStyle = {
 const STYLES: Record<string, PartStyle> = {
   frame: { color: "#1a1f2a", metalness: 0.45, roughness: 0.38 },
   panel: { color: "#3a4558", metalness: 0.3, roughness: 0.48 },
-  screen: { color: "#050505", metalness: 0.2, roughness: 0.25 },
+  screen: { color: "#050505", metalness: 0.05, roughness: 0.08 },
   bezel: { color: "#ff4f00", metalness: 0.2, roughness: 0.4 },
   peripheral: { color: "#5eb8ef", metalness: 0.55, roughness: 0.32 },
   base: { color: "#11151c", metalness: 0.5, roughness: 0.45 },
@@ -53,18 +53,120 @@ function roleFromName(name: string): string {
   return match?.[1]?.toLowerCase() ?? "body";
 }
 
+/**
+ * Planar UVs on the real screen mesh + 90° counterclockwise.
+ * Keeps the image aligned to the monitor (no separate plane / angle rewrite).
+ */
+function applyScreenUVs(mesh: Mesh) {
+  const geometry = mesh.geometry;
+  const position = geometry.getAttribute("position");
+  if (!position) return;
+
+  geometry.computeBoundingBox();
+  const box = geometry.boundingBox;
+  if (!box) return;
+
+  const size = new Vector3();
+  box.getSize(size);
+
+  const axes: Array<"x" | "y" | "z"> = ["x", "y", "z"];
+  axes.sort((a, b) => size[b] - size[a]);
+  const uAxis = axes[0]!;
+  const vAxis = axes[1]!;
+
+  const readAxis = (index: number, axis: "x" | "y" | "z") => {
+    if (axis === "x") return position.getX(index);
+    if (axis === "y") return position.getY(index);
+    return position.getZ(index);
+  };
+
+  const uvs = new Float32Array(position.count * 2);
+  for (let i = 0; i < position.count; i += 1) {
+    const u =
+      (readAxis(i, uAxis) - box.min[uAxis]) / Math.max(size[uAxis], 0.0001);
+    const v =
+      (readAxis(i, vAxis) - box.min[vAxis]) / Math.max(size[vAxis], 0.0001);
+    const uf = u;
+    const vf = 1 - v;
+    // 90° CCW: (u,v) → (1-v, u)
+    uvs[i * 2] = 1 - vf;
+    uvs[i * 2 + 1] = uf;
+  }
+
+  geometry.setAttribute("uv", new Float32BufferAttribute(uvs, 2));
+  geometry.attributes.uv!.needsUpdate = true;
+}
+
+/**
+ * Glass-like monitor material. Image is drawn inset by IMAGE_SCALE so a black
+ * bezel remains around it; backfaces stay black.
+ */
+function makeGlossyScreenMaterial(screenTexture: Texture) {
+  const material = new MeshPhysicalMaterial({
+    map: screenTexture,
+    emissiveMap: screenTexture,
+    emissive: new Color("#ffffff"),
+    emissiveIntensity: 0.4,
+    color: new Color("#050505"),
+    roughness: 0.05,
+    metalness: 0.05,
+    clearcoat: 1,
+    clearcoatRoughness: 0.035,
+    reflectivity: 1,
+    envMapIntensity: 1.4,
+    side: DoubleSide,
+  });
+
+  const inset = IMAGE_SCALE.toFixed(4);
+  material.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <map_fragment>",
+        /* glsl */ `
+        #ifdef USE_MAP
+          vec2 __insetUv = (vMapUv - 0.5) / ${inset} + 0.5;
+          if (__insetUv.x < 0.0 || __insetUv.x > 1.0 || __insetUv.y < 0.0 || __insetUv.y > 1.0) {
+            // black border / bezel
+            diffuseColor = vec4(0.02, 0.02, 0.02, opacity);
+          } else {
+            vec4 sampledDiffuseColor = texture2D( map, __insetUv );
+            diffuseColor *= sampledDiffuseColor;
+          }
+        #endif
+        `
+      )
+      .replace(
+        "#include <emissivemap_fragment>",
+        /* glsl */ `
+        #ifdef USE_EMISSIVEMAP
+          vec2 __eUv = (vMapUv - 0.5) / ${inset} + 0.5;
+          if (__eUv.x < 0.0 || __eUv.x > 1.0 || __eUv.y < 0.0 || __eUv.y > 1.0) {
+            totalEmissiveRadiance = vec3(0.0);
+          } else {
+            totalEmissiveRadiance *= texture2D( emissiveMap, __eUv ).rgb;
+          }
+        #endif
+        if (!gl_FrontFacing) {
+          diffuseColor = vec4(0.02, 0.02, 0.02, 1.0);
+          totalEmissiveRadiance = vec3(0.0);
+        }
+        `
+      );
+  };
+  material.customProgramCacheKey = () => `kiosk-glass-inset-${IMAGE_SCALE}-v1`;
+  return material;
+}
+
 type ScreenBasis = {
   center: Vector3;
   axisW: Vector3;
   axisH: Vector3;
-  /** Points toward the back of the kiosk (same side as the backplate). */
   normal: Vector3;
   width: number;
   height: number;
   thickness: number;
 };
 
-/** Measure monitor plate size + tilt from the screen mesh vertices (PCA). */
 function measureScreenBasis(mesh: Mesh): ScreenBasis | null {
   const position = mesh.geometry.getAttribute("position");
   if (!position || position.count < 3) return null;
@@ -112,11 +214,7 @@ function measureScreenBasis(mesh: Mesh): ScreenBasis | null {
   };
 
   const powerAxis = (exclude?: Vector3) => {
-    const v = new Vector3(
-      0.3 + Math.random() * 0.4,
-      0.3 + Math.random() * 0.4,
-      0.3 + Math.random() * 0.4
-    ).normalize();
+    const v = new Vector3(0.4, 0.5, 0.3).normalize();
     const tmp = new Vector3();
     for (let i = 0; i < 32; i += 1) {
       covMul(v, tmp);
@@ -132,7 +230,6 @@ function measureScreenBasis(mesh: Mesh): ScreenBasis | null {
   axisH.addScaledVector(axisW, -axisH.dot(axisW)).normalize();
   const normal = new Vector3().crossVectors(axisW, axisH).normalize();
 
-  // Keep the same "behind" convention as the working backplate (+normal).
   if (normal.z < 0) {
     normal.negate();
     axisH.negate();
@@ -169,52 +266,10 @@ function measureScreenBasis(mesh: Mesh): ScreenBasis | null {
   };
 }
 
-/** Shiny glass-like UI panel at 80% of the monitor size. */
-function addGlossyScreenImage(screenMesh: Mesh, basis: ScreenBasis, texture: Texture) {
-  const width = basis.width * IMAGE_SCALE;
-  const height = basis.height * IMAGE_SCALE;
-  const geometry = new PlaneGeometry(width, height);
+function addMonitorBackplate(screenMesh: Mesh) {
+  const basis = measureScreenBasis(screenMesh);
+  if (!basis) return;
 
-  // Keep a dedicated texture instance so rotation/offset don't leak.
-  const map = texture.clone();
-  map.colorSpace = SRGBColorSpace;
-  map.center.set(0.5, 0.5);
-  map.rotation = Math.PI / 2; // 90° CCW to match the portrait monitor
-  map.needsUpdate = true;
-
-  const material = new MeshPhysicalMaterial({
-    map,
-    emissiveMap: map,
-    emissive: new Color("#ffffff"),
-    emissiveIntensity: 0.45,
-    color: new Color("#ffffff"),
-    roughness: 0.04,
-    metalness: 0.05,
-    clearcoat: 1,
-    clearcoatRoughness: 0.04,
-    reflectivity: 1,
-    envMapIntensity: 1.35,
-    side: FrontSide,
-  });
-
-  const image = new ThreeMesh(geometry, material);
-  image.name = `${screenMesh.name || "screen"}_image`;
-  // Face the front (−normal); backplate sits on +normal.
-  image.setRotationFromMatrix(
-    new Matrix4().makeBasis(
-      basis.axisW,
-      basis.axisH,
-      basis.normal.clone().negate()
-    )
-  );
-  const front =
-    basis.thickness * 0.5 + Math.max(basis.width * 0.0005, 0.35);
-  image.position.copy(basis.center).addScaledVector(basis.normal, -front);
-  image.renderOrder = 2;
-  screenMesh.add(image);
-}
-
-function addMonitorBackplate(screenMesh: Mesh, basis: ScreenBasis) {
   const geometry = new BoxGeometry(
     basis.width,
     basis.height,
@@ -240,39 +295,13 @@ function addMonitorBackplate(screenMesh: Mesh, basis: ScreenBasis) {
   screenMesh.add(plate);
 }
 
-/**
- * Screen mesh becomes the black glossy bezel; UI is a smaller shiny glass plane;
- * backplate stays full size behind.
- */
-function setupMonitor(screenMesh: Mesh, screenTexture: Texture) {
-  const basis = measureScreenBasis(screenMesh);
-  if (!basis) return;
-
-  screenMesh.material = new MeshPhysicalMaterial({
-    color: new Color("#050505"),
-    roughness: 0.12,
-    metalness: 0.35,
-    clearcoat: 0.85,
-    clearcoatRoughness: 0.08,
-    envMapIntensity: 0.9,
-  });
-
-  addGlossyScreenImage(screenMesh, basis, screenTexture);
-  addMonitorBackplate(screenMesh, basis);
-}
-
 function styleMeshes(root: Object3D, screenTexture: Texture) {
   let peripheralIndex = 0;
 
   root.traverse((obj) => {
     const mesh = obj as Mesh;
     if (!mesh.isMesh) return;
-    if (
-      mesh.name.endsWith("_backplate") ||
-      mesh.name.endsWith("_image")
-    ) {
-      return;
-    }
+    if (mesh.name.endsWith("_backplate") || mesh.name.endsWith("_image")) return;
 
     mesh.castShadow = true;
     mesh.receiveShadow = true;
@@ -282,7 +311,9 @@ function styleMeshes(root: Object3D, screenTexture: Texture) {
     const base = STYLES[role] ?? STYLES.body;
 
     if (role === "screen") {
-      setupMonitor(mesh, screenTexture);
+      applyScreenUVs(mesh);
+      mesh.material = makeGlossyScreenMaterial(screenTexture);
+      addMonitorBackplate(mesh);
       return;
     }
 
