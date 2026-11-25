@@ -2,14 +2,18 @@
 
 import { Suspense, Component, type ReactNode } from "react";
 import { Canvas } from "@react-three/fiber";
-import { ContactShadows, OrbitControls } from "@react-three/drei";
+import {
+  ContactShadows,
+  Environment,
+  OrbitControls,
+} from "@react-three/drei";
 import { KioskModel } from "./KioskModel";
 
 function SceneFallback() {
   return (
     <mesh position={[0, 0.35, 0]}>
       <boxGeometry args={[0.7, 2.3, 0.45]} />
-      <meshStandardMaterial color="#1a1a1a" />
+      <meshStandardMaterial color="#3d4654" metalness={0.3} roughness={0.45} />
     </mesh>
   );
 }
@@ -44,24 +48,47 @@ export function KioskScene({ onError }: KioskSceneProps) {
       <CanvasErrorBoundary onError={() => onError?.()}>
         <Canvas
           camera={{ position: [3.1, 1.2, 4.4], fov: 34 }}
-          dpr={[1, 1.5]}
+          dpr={[1, 1.75]}
           gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
           onCreated={({ gl }) => {
             gl.setClearColor(0x000000, 0);
+            gl.toneMappingExposure = 1.2;
           }}
           className="!bg-transparent"
         >
-          <ambientLight intensity={0.85} />
-          <directionalLight position={[4, 7, 3]} intensity={1.45} castShadow />
-          <directionalLight position={[-3, 2, -2]} intensity={0.5} color="#5eb8ef" />
-          <hemisphereLight args={["#f8fbff", "#c5d7e8", 0.55]} />
+          <ambientLight intensity={1.15} />
+          <hemisphereLight args={["#ffffff", "#9eb6d1", 0.85]} />
+          <directionalLight
+            position={[4.5, 7.5, 3.5]}
+            intensity={2.1}
+            castShadow
+            color="#ffffff"
+          />
+          <directionalLight
+            position={[-4, 3.5, -2.5]}
+            intensity={1.05}
+            color="#8ec8f5"
+          />
+          <directionalLight
+            position={[0.5, 2.2, 5]}
+            intensity={0.75}
+            color="#ffe8d2"
+          />
+          <spotLight
+            position={[2, 6, 2]}
+            angle={0.45}
+            penumbra={0.6}
+            intensity={1.4}
+            color="#ffffff"
+          />
           <Suspense fallback={<SceneFallback />}>
+            <Environment preset="city" environmentIntensity={0.55} />
             <KioskModel />
             <ContactShadows
               position={[0, -1.15, 0]}
-              opacity={0.38}
+              opacity={0.42}
               scale={10}
-              blur={2.6}
+              blur={2.4}
               far={5}
             />
           </Suspense>
