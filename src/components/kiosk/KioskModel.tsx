@@ -4,9 +4,12 @@ import { useLayoutEffect, useMemo, useRef } from "react";
 import { useGLTF, useTexture } from "@react-three/drei";
 import {
   Box3,
+  BoxGeometry,
   Color,
   DoubleSide,
   Float32BufferAttribute,
+  Matrix4,
+  Mesh as ThreeMesh,
   MeshStandardMaterial,
   SRGBColorSpace,
   Vector3,
@@ -17,7 +20,7 @@ import {
 } from "three";
 
 const MODEL_URL = "/models/kiosk.glb?v=multicolor-1";
-const SCREEN_TEXTURE_URL = "/products/kiosk-screen-ui.png?v=hamrah-ui-7";
+const SCREEN_TEXTURE_URL = "/products/kiosk-screen-ui.png?v=hamrah-ui-8";
 const TARGET_HEIGHT = 2.45;
 
 type PartStyle = {
@@ -86,12 +89,8 @@ function applyScreenUVs(mesh: Mesh) {
   geometry.attributes.uv!.needsUpdate = true;
 }
 
-/**
- * Show the UI on the front of the monitor; paint the opposite side solid black
- * so the image is not visible from behind. No extra meshes.
- */
 function makeScreenMaterial(screenTexture: Texture) {
-  const material = new MeshStandardMaterial({
+  return new MeshStandardMaterial({
     map: screenTexture,
     color: new Color("#ffffff"),
     metalness: 0.05,
@@ -102,22 +101,174 @@ function makeScreenMaterial(screenTexture: Texture) {
     envMapIntensity: 0.25,
     side: DoubleSide,
   });
+}
 
-  material.onBeforeCompile = (shader) => {
-    shader.fragmentShader = shader.fragmentShader.replace(
-      "#include <emissivemap_fragment>",
-      /* glsl */ `
-      #include <emissivemap_fragment>
-      // Backfaces = rear of the monitor → solid black, hide UI
-      if (!gl_FrontFacing) {
-        diffuseColor = vec4(0.02, 0.02, 0.02, 1.0);
-        totalEmissiveRadiance = vec3(0.0);
-      }
-      `
+type ScreenBasis = {
+  center: Vector3;
+  /** Long in-plane axis (width). */
+  axisW: Vector3;
+  /** Short in-plane axis (height). */
+  axisH: Vector3;
+  /** Outward normal (toward the front of the kiosk). */
+  normal: Vector3;
+  width: number;
+  height: number;
+  thickness: number;
+};
+
+/** Measure monitor plate size + tilt from the screen mesh vertices (PCA). */
+function measureScreenBasis(mesh: Mesh): ScreenBasis | null {
+  const position = mesh.geometry.getAttribute("position");
+  if (!position || position.count < 3) return null;
+
+  const center = new Vector3();
+  for (let i = 0; i < position.count; i += 1) {
+    center.x += position.getX(i);
+    center.y += position.getY(i);
+    center.z += position.getZ(i);
+  }
+  center.multiplyScalar(1 / position.count);
+
+  // Covariance matrix (symmetric 3x3)
+  let xx = 0,
+    xy = 0,
+    xz = 0,
+    yy = 0,
+    yz = 0,
+    zz = 0;
+  for (let i = 0; i < position.count; i += 1) {
+    const dx = position.getX(i) - center.x;
+    const dy = position.getY(i) - center.y;
+    const dz = position.getZ(i) - center.z;
+    xx += dx * dx;
+    xy += dx * dy;
+    xz += dx * dz;
+    yy += dy * dy;
+    yz += dy * dz;
+    zz += dz * dz;
+  }
+  const inv = 1 / position.count;
+  xx *= inv;
+  xy *= inv;
+  xz *= inv;
+  yy *= inv;
+  yz *= inv;
+  zz *= inv;
+
+  // Power iteration for dominant eigenvector, then second, then normal = cross.
+  const covMul = (v: Vector3, out: Vector3) => {
+    out.set(
+      xx * v.x + xy * v.y + xz * v.z,
+      xy * v.x + yy * v.y + yz * v.z,
+      xz * v.x + yz * v.y + zz * v.z
     );
+    return out;
   };
-  material.customProgramCacheKey = () => "kiosk-screen-ui-front-v2";
-  return material;
+
+  const powerAxis = (exclude?: Vector3) => {
+    const v = new Vector3(Math.random(), Math.random(), Math.random()).normalize();
+    const tmp = new Vector3();
+    for (let i = 0; i < 24; i += 1) {
+      covMul(v, tmp);
+      if (exclude) {
+        tmp.addScaledVector(exclude, -tmp.dot(exclude));
+      }
+      if (tmp.lengthSq() < 1e-12) break;
+      v.copy(tmp).normalize();
+    }
+    return v;
+  };
+
+  const axisW = powerAxis();
+  const axisH = powerAxis(axisW).normalize();
+  // Re-orthogonalize
+  axisH.addScaledVector(axisW, -axisH.dot(axisW)).normalize();
+  const normal = new Vector3().crossVectors(axisW, axisH).normalize();
+
+  // Ensure normal points roughly toward +Z (camera / front of kiosk).
+  if (normal.z < 0) {
+    normal.negate();
+    axisH.negate();
+  }
+
+  let minW = Infinity,
+    maxW = -Infinity,
+    minH = Infinity,
+    maxH = -Infinity,
+    minN = Infinity,
+    maxN = -Infinity;
+  const delta = new Vector3();
+  for (let i = 0; i < position.count; i += 1) {
+    delta.set(position.getX(i), position.getY(i), position.getZ(i)).sub(center);
+    const w = delta.dot(axisW);
+    const h = delta.dot(axisH);
+    const n = delta.dot(normal);
+    minW = Math.min(minW, w);
+    maxW = Math.max(maxW, w);
+    minH = Math.min(minH, h);
+    maxH = Math.max(maxH, h);
+    minN = Math.min(minN, n);
+    maxN = Math.max(maxN, n);
+  }
+
+  return {
+    center,
+    axisW,
+    axisH,
+    normal,
+    width: maxW - minW,
+    height: maxH - minH,
+    thickness: maxN - minN,
+  };
+}
+
+/**
+ * Thin black cube matching the monitor's measured width, height, and tilt,
+ * placed just behind the screen surface.
+ */
+function addMonitorBackplate(screenMesh: Mesh) {
+  const basis = measureScreenBasis(screenMesh);
+  if (!basis) return;
+
+  const plateThickness = Math.max(basis.thickness * 1.25, basis.width * 0.004);
+  const geometry = new BoxGeometry(basis.width, basis.height, plateThickness);
+  const material = new MeshStandardMaterial({
+    color: new Color("#050505"),
+    metalness: 0.08,
+    roughness: 0.96,
+    envMapIntensity: 0.1,
+  });
+  const plate = new ThreeMesh(geometry, material);
+  plate.name = `${screenMesh.name || "screen"}_backplate`;
+  plate.castShadow = true;
+  plate.receiveShadow = true;
+
+  // Orient box local axes: X=width, Y=height, Z=normal
+  const basisMatrix = new Matrix4().makeBasis(
+    basis.axisW,
+    basis.axisH,
+    basis.normal
+  );
+  plate.setRotationFromMatrix(basisMatrix);
+
+  // Sit just behind the rear face of the screen.
+  const behind =
+    basis.thickness * 0.5 + plateThickness * 0.5 + basis.width * 0.0008;
+  plate.position.copy(basis.center).addScaledVector(basis.normal, -behind);
+
+  screenMesh.add(plate);
+
+  if (typeof console !== "undefined") {
+    const tiltDeg =
+      (Math.acos(Math.min(1, Math.max(-1, basis.normal.z))) * 180) / Math.PI;
+    console.info("[kiosk-screen]", {
+      width: Number(basis.width.toFixed(2)),
+      height: Number(basis.height.toFixed(2)),
+      thickness: Number(basis.thickness.toFixed(2)),
+      tiltFromFrontDeg: Number(tiltDeg.toFixed(2)),
+      normal: basis.normal.toArray().map((n) => Number(n.toFixed(4))),
+    });
+  }
 }
 
 function styleMeshes(root: Object3D, screenTexture: Texture) {
@@ -126,6 +277,7 @@ function styleMeshes(root: Object3D, screenTexture: Texture) {
   root.traverse((obj) => {
     const mesh = obj as Mesh;
     if (!mesh.isMesh) return;
+    if (mesh.name.endsWith("_backplate")) return;
 
     mesh.castShadow = true;
     mesh.receiveShadow = true;
@@ -137,6 +289,7 @@ function styleMeshes(root: Object3D, screenTexture: Texture) {
     if (role === "screen") {
       applyScreenUVs(mesh);
       mesh.material = makeScreenMaterial(screenTexture);
+      addMonitorBackplate(mesh);
       return;
     }
 
