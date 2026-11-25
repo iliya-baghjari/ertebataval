@@ -14,7 +14,7 @@ export default function SummoningPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-5 md:px-8">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/8 px-4 py-1.5 text-[13px] font-semibold text-[#C7CCD4]">
             <span className="size-1.5 rounded-full bg-brand-orange" />
-            فراخوان سازمانی
+            فراخوان سازمانی (فرصت محدود)
           </span>
           <h1 className="mt-4 max-w-3xl text-justify font-heading text-[1.65rem] font-extrabold leading-[1.45] tracking-tight sm:text-3xl sm:leading-[1.35] md:text-4xl">
             فراخوان بهره برداری از کیوسک دیجیتال همراه اول

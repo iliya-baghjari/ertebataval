@@ -78,12 +78,12 @@ export function HeroMedia() {
           <source src="/media/hero-bg.mp4" type="video/mp4" />
         </video>
       ) : null}
-      <div className="absolute inset-0 bg-[#0b0d12]/72" />
+      <div className="absolute inset-0 bg-[#0b0d12]/48" />
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 55% 50% at 88% 18%, rgba(41,92,171,0.28), transparent 55%), radial-gradient(ellipse 35% 35% at 8% 78%, rgba(255,79,0,0.1), transparent 50%), linear-gradient(180deg, rgba(11,13,18,0.35) 0%, rgba(11,13,18,0.55) 55%, rgba(11,13,18,0.82) 100%)",
+            "radial-gradient(ellipse 55% 50% at 88% 18%, rgba(41,92,171,0.22), transparent 55%), radial-gradient(ellipse 35% 35% at 8% 78%, rgba(255,79,0,0.08), transparent 50%), linear-gradient(180deg, rgba(11,13,18,0.22) 0%, rgba(11,13,18,0.4) 55%, rgba(11,13,18,0.62) 100%)",
         }}
       />
     </div>
