@@ -70,7 +70,7 @@ export function Hero() {
           </h1>
 
           <ul
-            className="animate-rise grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-3.5"
+            className="animate-rise grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-3"
             style={{ animationDelay: "100ms" }}
           >
             {services.map((service) => (
@@ -106,19 +106,19 @@ export function Hero() {
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="flex min-h-[5.5rem] items-center gap-4 rounded-xl bg-white px-4 py-4 shadow-[0_8px_24px_rgba(0,0,0,0.12)] sm:min-h-[6rem] sm:px-5 sm:py-5"
+              className="flex h-[5.75rem] items-center gap-4 rounded-xl bg-white px-4 shadow-[0_8px_24px_rgba(0,0,0,0.12)] sm:h-[6.25rem] sm:px-5"
             >
               <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-navy text-white sm:size-12">
                 <stat.icon className="size-5" strokeWidth={2.2} />
               </span>
-              <div className="min-w-0 flex-1 text-start">
+              <div className="flex min-w-0 flex-1 flex-col justify-center text-start">
                 <div
-                  className="font-heading text-2xl font-extrabold tracking-tight text-[#1C1F24] sm:text-[1.75rem]"
+                  className="font-heading text-2xl font-extrabold leading-none tracking-tight text-[#1C1F24] sm:text-[1.75rem]"
                   dir="ltr"
                 >
                   {stat.value}
                 </div>
-                <div className="mt-0.5 text-[13px] font-medium leading-6 text-[#666] sm:text-sm">
+                <div className="mt-1.5 text-[13px] font-medium leading-none text-[#666] sm:text-sm">
                   {stat.label}
                 </div>
               </div>

@@ -67,19 +67,21 @@ export function KioskScene({ onError }: KioskSceneProps) {
           </Suspense>
           <OrbitControls
             enablePan={false}
-            enableZoom={false}
+            enableZoom
             enableRotate
             autoRotate
             autoRotateSpeed={0.55}
-            minPolarAngle={Math.PI / 3.6}
-            maxPolarAngle={Math.PI / 2.05}
+            minDistance={2.2}
+            maxDistance={8}
+            minPolarAngle={Math.PI / 4.2}
+            maxPolarAngle={Math.PI / 1.95}
             target={[0, 0.35, 0]}
             makeDefault
           />
         </Canvas>
       </CanvasErrorBoundary>
       <p className="pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-md bg-brand-navy/75 px-3 py-1 text-[11px] tracking-wide text-white/90 backdrop-blur-sm">
-        بکشید تا بچرخد · ← ۳۶۰° →
+        بکشید تا بچرخد · اسکرول برای بزرگ‌نمایی · چرخش خودکار
       </p>
     </div>
   );

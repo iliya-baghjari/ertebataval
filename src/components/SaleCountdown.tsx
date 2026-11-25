@@ -29,7 +29,7 @@ function Unit({
       <span
         className={cn(
           "font-heading font-extrabold tabular-nums tracking-tight text-white",
-          compact ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl"
+          compact ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl"
         )}
         dir="ltr"
       >
@@ -37,8 +37,8 @@ function Unit({
       </span>
       <span
         className={cn(
-          "mt-0.5 font-medium text-white/85",
-          compact ? "text-[11px] sm:text-xs" : "text-xs sm:text-sm"
+          "mt-1 font-semibold text-white/90",
+          compact ? "text-xs sm:text-sm" : "text-sm sm:text-base"
         )}
       >
         {label}
@@ -51,8 +51,8 @@ function Separator({ compact }: { compact?: boolean }) {
   return (
     <span
       className={cn(
-        "pb-4 font-heading font-bold text-white/70",
-        compact ? "text-lg sm:text-xl" : "text-xl"
+        "pb-5 font-heading font-bold text-white/70",
+        compact ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl"
       )}
     >
       :
@@ -85,25 +85,25 @@ export function SaleCountdown({ className, compact = false }: SaleCountdownProps
     <div
       className={cn(
         "w-full bg-[#e10600] text-white",
-        compact ? "py-3 sm:py-3.5" : "py-3.5 sm:py-4",
+        compact ? "py-3.5 sm:py-4" : "py-4 sm:py-5",
         className
       )}
       role="timer"
       aria-live="polite"
       aria-label={`${SALE_FESTIVAL_LABEL} — شمارش معکوس`}
     >
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-center gap-2.5 px-4 sm:flex-row sm:gap-7 sm:px-5 md:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-center gap-3 px-4 sm:flex-row sm:gap-8 sm:px-5 md:px-8">
         <p
           className={cn(
-            "text-center font-bold",
-            compact ? "text-sm sm:text-base" : "text-base sm:text-lg"
+            "text-center font-extrabold tracking-tight",
+            compact ? "text-base sm:text-lg" : "text-lg sm:text-xl"
           )}
         >
           {view.ended ? "فراخوان به پایان رسید" : "مهلت شرکت در فراخوان"}
         </p>
 
         {!view.ended && (
-          <div className="flex items-end gap-2.5 sm:gap-3.5" dir="ltr">
+          <div className="flex items-end gap-3 sm:gap-4" dir="ltr">
             <Unit
               compact={compact}
               value={toPersianDigits(view.days)}
