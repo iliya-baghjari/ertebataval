@@ -6,11 +6,12 @@ import {
   Box3,
   BoxGeometry,
   Color,
-  DoubleSide,
-  Float32BufferAttribute,
+  FrontSide,
   Matrix4,
   Mesh as ThreeMesh,
+  MeshPhysicalMaterial,
   MeshStandardMaterial,
+  PlaneGeometry,
   SRGBColorSpace,
   Vector3,
   type Group,
@@ -20,8 +21,11 @@ import {
 } from "three";
 
 const MODEL_URL = "/models/kiosk.glb?v=multicolor-1";
-const SCREEN_TEXTURE_URL = "/products/kiosk-screen-ui.png?v=hamrah-ui-9";
+const SCREEN_TEXTURE_URL = "/products/kiosk-screen-ui.png?v=hamrah-ui-10";
 const TARGET_HEIGHT = 2.45;
+/** Image is 20% smaller than the monitor plate → thin black border. */
+const IMAGE_SCALE = 0.8;
+const BACKPLATE_THICKNESS = 30;
 
 type PartStyle = {
   color: string;
@@ -32,7 +36,7 @@ type PartStyle = {
 const STYLES: Record<string, PartStyle> = {
   frame: { color: "#1a1f2a", metalness: 0.45, roughness: 0.38 },
   panel: { color: "#3a4558", metalness: 0.3, roughness: 0.48 },
-  screen: { color: "#ffffff", metalness: 0.05, roughness: 0.28 },
+  screen: { color: "#050505", metalness: 0.2, roughness: 0.25 },
   bezel: { color: "#ff4f00", metalness: 0.2, roughness: 0.4 },
   peripheral: { color: "#5eb8ef", metalness: 0.55, roughness: 0.32 },
   base: { color: "#11151c", metalness: 0.5, roughness: 0.45 },
@@ -49,67 +53,11 @@ function roleFromName(name: string): string {
   return match?.[1]?.toLowerCase() ?? "body";
 }
 
-/** Planar UVs + 90° counterclockwise after upright flip. */
-function applyScreenUVs(mesh: Mesh) {
-  const geometry = mesh.geometry;
-  const position = geometry.getAttribute("position");
-  if (!position) return;
-
-  geometry.computeBoundingBox();
-  const box = geometry.boundingBox;
-  if (!box) return;
-
-  const size = new Vector3();
-  box.getSize(size);
-
-  const axes: Array<"x" | "y" | "z"> = ["x", "y", "z"];
-  axes.sort((a, b) => size[b] - size[a]);
-  const uAxis = axes[0]!;
-  const vAxis = axes[1]!;
-
-  const readAxis = (index: number, axis: "x" | "y" | "z") => {
-    if (axis === "x") return position.getX(index);
-    if (axis === "y") return position.getY(index);
-    return position.getZ(index);
-  };
-
-  const uvs = new Float32Array(position.count * 2);
-  for (let i = 0; i < position.count; i += 1) {
-    const u =
-      (readAxis(i, uAxis) - box.min[uAxis]) / Math.max(size[uAxis], 0.0001);
-    const v =
-      (readAxis(i, vAxis) - box.min[vAxis]) / Math.max(size[vAxis], 0.0001);
-    const uf = u;
-    const vf = 1 - v;
-    uvs[i * 2] = 1 - vf;
-    uvs[i * 2 + 1] = uf;
-  }
-
-  geometry.setAttribute("uv", new Float32BufferAttribute(uvs, 2));
-  geometry.attributes.uv!.needsUpdate = true;
-}
-
-function makeScreenMaterial(screenTexture: Texture) {
-  return new MeshStandardMaterial({
-    map: screenTexture,
-    color: new Color("#ffffff"),
-    metalness: 0.05,
-    roughness: 0.28,
-    emissiveMap: screenTexture,
-    emissive: new Color("#ffffff"),
-    emissiveIntensity: 0.55,
-    envMapIntensity: 0.25,
-    side: DoubleSide,
-  });
-}
-
 type ScreenBasis = {
   center: Vector3;
-  /** Long in-plane axis (width). */
   axisW: Vector3;
-  /** Short in-plane axis (height). */
   axisH: Vector3;
-  /** Outward normal (toward the front of the kiosk). */
+  /** Points toward the back of the kiosk (same side as the backplate). */
   normal: Vector3;
   width: number;
   height: number;
@@ -129,7 +77,6 @@ function measureScreenBasis(mesh: Mesh): ScreenBasis | null {
   }
   center.multiplyScalar(1 / position.count);
 
-  // Covariance matrix (symmetric 3x3)
   let xx = 0,
     xy = 0,
     xz = 0,
@@ -155,7 +102,6 @@ function measureScreenBasis(mesh: Mesh): ScreenBasis | null {
   yz *= inv;
   zz *= inv;
 
-  // Power iteration for dominant eigenvector, then second, then normal = cross.
   const covMul = (v: Vector3, out: Vector3) => {
     out.set(
       xx * v.x + xy * v.y + xz * v.z,
@@ -166,13 +112,15 @@ function measureScreenBasis(mesh: Mesh): ScreenBasis | null {
   };
 
   const powerAxis = (exclude?: Vector3) => {
-    const v = new Vector3(Math.random(), Math.random(), Math.random()).normalize();
+    const v = new Vector3(
+      0.3 + Math.random() * 0.4,
+      0.3 + Math.random() * 0.4,
+      0.3 + Math.random() * 0.4
+    ).normalize();
     const tmp = new Vector3();
-    for (let i = 0; i < 24; i += 1) {
+    for (let i = 0; i < 32; i += 1) {
       covMul(v, tmp);
-      if (exclude) {
-        tmp.addScaledVector(exclude, -tmp.dot(exclude));
-      }
+      if (exclude) tmp.addScaledVector(exclude, -tmp.dot(exclude));
       if (tmp.lengthSq() < 1e-12) break;
       v.copy(tmp).normalize();
     }
@@ -181,11 +129,10 @@ function measureScreenBasis(mesh: Mesh): ScreenBasis | null {
 
   const axisW = powerAxis();
   const axisH = powerAxis(axisW).normalize();
-  // Re-orthogonalize
   axisH.addScaledVector(axisW, -axisH.dot(axisW)).normalize();
   const normal = new Vector3().crossVectors(axisW, axisH).normalize();
 
-  // Ensure normal points roughly toward +Z (camera / front of kiosk).
+  // Keep the same "behind" convention as the working backplate (+normal).
   if (normal.z < 0) {
     normal.negate();
     axisH.negate();
@@ -222,17 +169,57 @@ function measureScreenBasis(mesh: Mesh): ScreenBasis | null {
   };
 }
 
-/**
- * Thin black cube matching the monitor's measured width, height, and tilt,
- * placed just behind the screen surface.
- */
-function addMonitorBackplate(screenMesh: Mesh) {
-  const basis = measureScreenBasis(screenMesh);
-  if (!basis) return;
+/** Shiny glass-like UI panel at 80% of the monitor size. */
+function addGlossyScreenImage(screenMesh: Mesh, basis: ScreenBasis, texture: Texture) {
+  const width = basis.width * IMAGE_SCALE;
+  const height = basis.height * IMAGE_SCALE;
+  const geometry = new PlaneGeometry(width, height);
 
-  // Model units: screen surface ~3 thick; user asked for a solid 30-unit plate.
-  const plateThickness = 30;
-  const geometry = new BoxGeometry(basis.width, basis.height, plateThickness);
+  // Keep a dedicated texture instance so rotation/offset don't leak.
+  const map = texture.clone();
+  map.colorSpace = SRGBColorSpace;
+  map.center.set(0.5, 0.5);
+  map.rotation = Math.PI / 2; // 90° CCW to match the portrait monitor
+  map.needsUpdate = true;
+
+  const material = new MeshPhysicalMaterial({
+    map,
+    emissiveMap: map,
+    emissive: new Color("#ffffff"),
+    emissiveIntensity: 0.45,
+    color: new Color("#ffffff"),
+    roughness: 0.04,
+    metalness: 0.05,
+    clearcoat: 1,
+    clearcoatRoughness: 0.04,
+    reflectivity: 1,
+    envMapIntensity: 1.35,
+    side: FrontSide,
+  });
+
+  const image = new ThreeMesh(geometry, material);
+  image.name = `${screenMesh.name || "screen"}_image`;
+  // Face the front (−normal); backplate sits on +normal.
+  image.setRotationFromMatrix(
+    new Matrix4().makeBasis(
+      basis.axisW,
+      basis.axisH,
+      basis.normal.clone().negate()
+    )
+  );
+  const front =
+    basis.thickness * 0.5 + Math.max(basis.width * 0.0005, 0.35);
+  image.position.copy(basis.center).addScaledVector(basis.normal, -front);
+  image.renderOrder = 2;
+  screenMesh.add(image);
+}
+
+function addMonitorBackplate(screenMesh: Mesh, basis: ScreenBasis) {
+  const geometry = new BoxGeometry(
+    basis.width,
+    basis.height,
+    BACKPLATE_THICKNESS
+  );
   const material = new MeshStandardMaterial({
     color: new Color("#050505"),
     metalness: 0.08,
@@ -243,34 +230,35 @@ function addMonitorBackplate(screenMesh: Mesh) {
   plate.name = `${screenMesh.name || "screen"}_backplate`;
   plate.castShadow = true;
   plate.receiveShadow = true;
-
-  // Orient box local axes: X=width, Y=height, Z=normal
-  const basisMatrix = new Matrix4().makeBasis(
-    basis.axisW,
-    basis.axisH,
-    basis.normal
+  plate.setRotationFromMatrix(
+    new Matrix4().makeBasis(basis.axisW, basis.axisH, basis.normal)
   );
-  plate.setRotationFromMatrix(basisMatrix);
 
-  // Place on the opposite side of the image (behind the monitor).
   const behind =
-    basis.thickness * 0.5 + plateThickness * 0.5 + basis.width * 0.0008;
+    basis.thickness * 0.5 + BACKPLATE_THICKNESS * 0.5 + basis.width * 0.0008;
   plate.position.copy(basis.center).addScaledVector(basis.normal, behind);
-
   screenMesh.add(plate);
+}
 
-  if (typeof console !== "undefined") {
-    const tiltDeg =
-      (Math.acos(Math.min(1, Math.max(-1, basis.normal.z))) * 180) / Math.PI;
-    console.info("[kiosk-screen]", {
-      width: Number(basis.width.toFixed(2)),
-      height: Number(basis.height.toFixed(2)),
-      screenThickness: Number(basis.thickness.toFixed(2)),
-      plateThickness,
-      tiltFromFrontDeg: Number(tiltDeg.toFixed(2)),
-      normal: basis.normal.toArray().map((n) => Number(n.toFixed(4))),
-    });
-  }
+/**
+ * Screen mesh becomes the black glossy bezel; UI is a smaller shiny glass plane;
+ * backplate stays full size behind.
+ */
+function setupMonitor(screenMesh: Mesh, screenTexture: Texture) {
+  const basis = measureScreenBasis(screenMesh);
+  if (!basis) return;
+
+  screenMesh.material = new MeshPhysicalMaterial({
+    color: new Color("#050505"),
+    roughness: 0.12,
+    metalness: 0.35,
+    clearcoat: 0.85,
+    clearcoatRoughness: 0.08,
+    envMapIntensity: 0.9,
+  });
+
+  addGlossyScreenImage(screenMesh, basis, screenTexture);
+  addMonitorBackplate(screenMesh, basis);
 }
 
 function styleMeshes(root: Object3D, screenTexture: Texture) {
@@ -279,7 +267,12 @@ function styleMeshes(root: Object3D, screenTexture: Texture) {
   root.traverse((obj) => {
     const mesh = obj as Mesh;
     if (!mesh.isMesh) return;
-    if (mesh.name.endsWith("_backplate")) return;
+    if (
+      mesh.name.endsWith("_backplate") ||
+      mesh.name.endsWith("_image")
+    ) {
+      return;
+    }
 
     mesh.castShadow = true;
     mesh.receiveShadow = true;
@@ -289,9 +282,7 @@ function styleMeshes(root: Object3D, screenTexture: Texture) {
     const base = STYLES[role] ?? STYLES.body;
 
     if (role === "screen") {
-      applyScreenUVs(mesh);
-      mesh.material = makeScreenMaterial(screenTexture);
-      addMonitorBackplate(mesh);
+      setupMonitor(mesh, screenTexture);
       return;
     }
 
