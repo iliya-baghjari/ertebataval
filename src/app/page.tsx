@@ -1,6 +1,5 @@
 import { Hero } from "@/components/Hero";
 import { Features } from "@/components/Features";
-import { Products } from "@/components/Products";
 import { KioskExperience } from "@/components/KioskExperience";
 import { About } from "@/components/About";
 import { AdminPanel } from "@/components/AdminPanel";
@@ -11,11 +10,10 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Features />
-      <Products />
+      <About />
       <KioskExperience />
       <AdminPanel />
-      <About />
+      <Features />
       <CtaBand />
       <Contact />
     </>

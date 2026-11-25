@@ -29,7 +29,7 @@ function Unit({
       <span
         className={cn(
           "font-heading font-extrabold tabular-nums tracking-tight text-white",
-          compact ? "text-lg sm:text-xl" : "text-2xl sm:text-3xl"
+          compact ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl"
         )}
         dir="ltr"
       >
@@ -38,7 +38,7 @@ function Unit({
       <span
         className={cn(
           "mt-0.5 font-medium text-white/85",
-          compact ? "text-[10px]" : "text-[11px] sm:text-xs"
+          compact ? "text-[11px] sm:text-xs" : "text-xs sm:text-sm"
         )}
       >
         {label}
@@ -52,7 +52,7 @@ function Separator({ compact }: { compact?: boolean }) {
     <span
       className={cn(
         "pb-4 font-heading font-bold text-white/70",
-        compact ? "text-base" : "text-xl"
+        compact ? "text-lg sm:text-xl" : "text-xl"
       )}
     >
       :
@@ -85,25 +85,25 @@ export function SaleCountdown({ className, compact = false }: SaleCountdownProps
     <div
       className={cn(
         "w-full bg-[#e10600] text-white",
-        compact ? "py-2.5" : "py-3.5 sm:py-4",
+        compact ? "py-3 sm:py-3.5" : "py-3.5 sm:py-4",
         className
       )}
       role="timer"
       aria-live="polite"
       aria-label={`${SALE_FESTIVAL_LABEL} — شمارش معکوس`}
     >
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-center gap-2 px-4 sm:flex-row sm:gap-6 sm:px-5 md:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-center gap-2.5 px-4 sm:flex-row sm:gap-7 sm:px-5 md:px-8">
         <p
           className={cn(
             "text-center font-bold",
-            compact ? "text-xs sm:text-sm" : "text-sm sm:text-base"
+            compact ? "text-sm sm:text-base" : "text-base sm:text-lg"
           )}
         >
           {view.ended ? "فراخوان به پایان رسید" : "مهلت شرکت در فراخوان"}
         </p>
 
         {!view.ended && (
-          <div className="flex items-end gap-2.5 sm:gap-3" dir="ltr">
+          <div className="flex items-end gap-2.5 sm:gap-3.5" dir="ltr">
             <Unit
               compact={compact}
               value={toPersianDigits(view.days)}

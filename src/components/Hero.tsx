@@ -1,13 +1,33 @@
 "use client";
 
 import Link from "next/link";
-import { Headphones, ShieldCheck, Wrench } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import {
+  ArrowLeftRight,
+  Clock3,
+  Fingerprint,
+  Headphones,
+  LayoutGrid,
+  ShieldCheck,
+  Smartphone,
+  TrendingUp,
+  Wrench,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const stats = [
   { value: "۱۱+", label: "سال تجربه", icon: Wrench },
   { value: "۵۰+", label: "پروژه اجراشده", icon: Headphones },
   { value: "۱۰۰٪", label: "پشتیبانی محلی", icon: ShieldCheck },
+];
+
+const services: { label: string; icon: LucideIcon }[] = [
+  { label: "فروشگاه اختصاصی سیمکارت", icon: Smartphone },
+  { label: "هفت روز هفته و شبانه روزی", icon: Clock3 },
+  { label: "درامد پایدار", icon: TrendingUp },
+  { label: "احراز هویت بایومتریک", icon: Fingerprint },
+  { label: "تعویض سیمکارت", icon: ArrowLeftRight },
+  { label: "سایر خدمات", icon: LayoutGrid },
 ];
 
 export function Hero() {
@@ -39,38 +59,34 @@ export function Hero() {
       </div>
 
       <div className="relative mx-auto max-w-6xl px-5 md:px-8">
-        <div className="max-w-3xl space-y-5 py-14 md:space-y-6 md:py-20 lg:py-24">
+        <div className="max-w-3xl space-y-6 py-14 md:space-y-7 md:py-20 lg:py-24">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/8 px-4 py-1.5 text-[13px] font-semibold text-[#C7CCD4] backdrop-blur-sm">
             <span className="size-1.5 rounded-full bg-brand-orange" />
             ارتباط اول
           </span>
 
-          <h1 className="animate-rise text-justify font-heading text-[1.55rem] font-extrabold leading-[1.5] tracking-tight sm:text-3xl sm:leading-[1.4] lg:text-[2.35rem]">
-            کیوسک های هوشمند ارتباط اول؛ تجمیع خدمات، 7x24، فروشگاه اختصاصی
-            سیمکارت، احراز هویت بایو متریک، درامد پایدار
+          <h1 className="animate-rise text-justify font-heading text-[1.65rem] font-extrabold leading-[1.55] tracking-tight sm:text-3xl sm:leading-[1.45] lg:text-[2.4rem]">
+            کیوسک های هوشمند همراه اول راهکاری نوین برای خدمات
           </h1>
 
-          <p
-            className="animate-rise max-w-xl text-justify text-[15px] leading-8 text-[#C7CCD4] sm:text-base"
+          <ul
+            className="animate-rise grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-3.5"
             style={{ animationDelay: "100ms" }}
           >
-            کیوسک‌های دیجیتال با هدف توسعه و یکپارچه‌سازی خدمات ارتباطی و دیجیتال،
-            در قالب بستری هوشمند و خودکار طراحی شده‌اند. این کیوسک‌ها با بهره‌گیری از
-            زیرساخت‌های پیشرفته سخت‌افزاری و نرم‌افزاری، امکان ارائه طیف متنوعی از
-            خدمات را به‌صورت متمرکز، سریع و مستقل از نیروی انسانی فراهم می‌کنند. از
-            جمله خدمات قابل ارائه در این بستر می‌توان به{" "}
-            <strong className="font-bold text-white">
-              فروش و فعال‌سازی سیم‌کارت در قالب فروشگاه اختصاصی سیم‌کارت
-            </strong>{" "}
-            اشاره کرد. همچنین، برخورداری از قابلیت خدمت‌رسانی{" "}
-            <strong className="font-bold text-white">
-              ۷ روز هفته و ۲۴ ساعت شبانه‌روز
-            </strong>{" "}
-            و فناوری{" "}
-            <strong className="font-bold text-white">احراز هویت بایومتریک</strong>
-            ، ضمن افزایش امنیت و اطمینان در ارائه خدمات، دسترسی مستمر و آسان مشتریان
-            را تضمین می‌کند.
-          </p>
+            {services.map((service) => (
+              <li
+                key={service.label}
+                className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.06] px-3.5 py-3 backdrop-blur-sm"
+              >
+                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand-navy text-white">
+                  <service.icon className="size-5" strokeWidth={2.1} />
+                </span>
+                <span className="text-justify text-[14px] font-semibold leading-7 text-[#E8EBF0] sm:text-[15px]">
+                  {service.label}
+                </span>
+              </li>
+            ))}
+          </ul>
 
           <div
             className="animate-rise flex justify-center pt-1 sm:justify-start sm:pr-16 md:pr-28 lg:pr-36"
@@ -90,20 +106,22 @@ export function Hero() {
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="relative rounded-xl bg-white p-4 shadow-[0_8px_24px_rgba(0,0,0,0.12)] sm:p-5"
+              className="flex min-h-[5.5rem] items-center gap-4 rounded-xl bg-white px-4 py-4 shadow-[0_8px_24px_rgba(0,0,0,0.12)] sm:min-h-[6rem] sm:px-5 sm:py-5"
             >
-              <div
-                className="pe-10 font-heading text-2xl font-extrabold tracking-tight text-[#1C1F24] sm:text-3xl"
-                dir="ltr"
-              >
-                {stat.value}
-              </div>
-              <div className="mt-1 pe-10 text-[13px] font-medium text-[#666]">
-                {stat.label}
-              </div>
-              <span className="absolute bottom-3 left-3 inline-flex size-8 items-center justify-center rounded-lg bg-brand-navy text-white">
-                <stat.icon className="size-4" strokeWidth={2.2} />
+              <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-navy text-white sm:size-12">
+                <stat.icon className="size-5" strokeWidth={2.2} />
               </span>
+              <div className="min-w-0 flex-1 text-start">
+                <div
+                  className="font-heading text-2xl font-extrabold tracking-tight text-[#1C1F24] sm:text-[1.75rem]"
+                  dir="ltr"
+                >
+                  {stat.value}
+                </div>
+                <div className="mt-0.5 text-[13px] font-medium leading-6 text-[#666] sm:text-sm">
+                  {stat.label}
+                </div>
+              </div>
             </div>
           ))}
         </div>

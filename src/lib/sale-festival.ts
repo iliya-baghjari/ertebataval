@@ -1,10 +1,9 @@
 /**
- * Festival of sale: 3-day window ending at the last minute (Asia/Tehran).
- * Day 1 = 24 Nov 2026 … Day 3 ends 26 Nov 2026 at 23:59.
+ * فراخوان deadline: last minute of 3 December 2026 (Asia/Tehran).
  */
-export const SALE_FESTIVAL_ENDS_AT = new Date("2026-11-26T23:59:00+03:30");
+export const SALE_FESTIVAL_ENDS_AT = new Date("2026-12-03T23:59:00+03:30");
 
-export const SALE_FESTIVAL_LABEL = "جشنواره فروش";
+export const SALE_FESTIVAL_LABEL = "مهلت شرکت در فراخوان";
 
 export type SaleCountdownParts = {
   totalMs: number;

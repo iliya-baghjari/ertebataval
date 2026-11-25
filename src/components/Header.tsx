@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils";
 
 const links = [
   { href: "/summoning", label: "شرکت در فراخوان" },
-  { href: "/#gallery", label: "گالری" },
   { href: "/#about", label: "درباره ما" },
   { href: "/#contact", label: "تماس با ما" },
 ];
@@ -67,7 +66,7 @@ export function Header() {
               <BrandMark size="lg" />
             </Link>
 
-            <nav className="hidden items-center gap-4 xl:gap-5 lg:flex">
+            <nav className="hidden items-center gap-7 xl:gap-9 lg:flex">
               {links.map((link) => {
                 const isSummoning = link.href === "/summoning";
                 return (
@@ -75,9 +74,9 @@ export function Header() {
                     key={link.href}
                     href={link.href}
                     className={cn(
-                      "text-[13px] font-medium whitespace-nowrap transition-colors xl:text-sm",
+                      "text-[15px] font-medium whitespace-nowrap transition-colors xl:text-base",
                       isSummoning
-                        ? "rounded-lg border-2 border-brand-navy px-3 py-1.5 font-bold text-brand-navy hover:bg-brand-navy hover:text-white"
+                        ? "rounded-lg border-2 border-brand-navy px-3.5 py-1.5 font-bold text-brand-navy hover:bg-brand-navy hover:text-white"
                         : "text-[#3A3F47] hover:text-brand-navy"
                     )}
                   >
