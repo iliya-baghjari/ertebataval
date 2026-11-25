@@ -17,7 +17,7 @@ import {
 } from "three";
 
 const MODEL_URL = "/models/kiosk.glb?v=multicolor-1";
-const SCREEN_TEXTURE_URL = "/products/kiosk-screen-ui.png?v=hamrah-ui-6";
+const SCREEN_TEXTURE_URL = "/products/kiosk-screen-ui.png?v=hamrah-ui-7";
 const TARGET_HEIGHT = 2.45;
 
 type PartStyle = {
@@ -87,9 +87,8 @@ function applyScreenUVs(mesh: Mesh) {
 }
 
 /**
- * Screen normals on this Rhino mesh face the rear of the kiosk, so the side
- * facing the camera from behind is gl_FrontFacing. Keep the UI on the opposite
- * side and force solid black when looking from behind — no extra meshes.
+ * Show the UI on the front of the monitor; paint the opposite side solid black
+ * so the image is not visible from behind. No extra meshes.
  */
 function makeScreenMaterial(screenTexture: Texture) {
   const material = new MeshStandardMaterial({
@@ -99,8 +98,8 @@ function makeScreenMaterial(screenTexture: Texture) {
     roughness: 0.28,
     emissiveMap: screenTexture,
     emissive: new Color("#ffffff"),
-    emissiveIntensity: 0.4,
-    envMapIntensity: 0.3,
+    emissiveIntensity: 0.55,
+    envMapIntensity: 0.25,
     side: DoubleSide,
   });
 
@@ -109,15 +108,15 @@ function makeScreenMaterial(screenTexture: Texture) {
       "#include <emissivemap_fragment>",
       /* glsl */ `
       #include <emissivemap_fragment>
-      // Rear of kiosk = front-facing normals on this mesh → solid black
-      if (gl_FrontFacing) {
+      // Backfaces = rear of the monitor → solid black, hide UI
+      if (!gl_FrontFacing) {
         diffuseColor = vec4(0.02, 0.02, 0.02, 1.0);
         totalEmissiveRadiance = vec3(0.0);
       }
       `
     );
   };
-  material.customProgramCacheKey = () => "kiosk-screen-rear-black-v1";
+  material.customProgramCacheKey = () => "kiosk-screen-ui-front-v2";
   return material;
 }
 
