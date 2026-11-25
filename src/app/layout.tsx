@@ -7,6 +7,7 @@ import "./globals.css";
 const vazirmatn = Vazirmatn({
   variable: "--font-vazirmatn",
   subsets: ["arabic", "latin"],
+  // Fewer weights = less render-blocking font CSS/download on mobile.
   weight: ["400", "500", "600", "700", "800"],
   display: "swap",
   preload: true,

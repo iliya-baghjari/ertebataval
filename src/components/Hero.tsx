@@ -1,7 +1,3 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -16,6 +12,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { HeroMedia } from "@/components/HeroMedia";
 
 const stats = [
   { value: "۱۱+", label: "سال تجربه", icon: Wrench },
@@ -32,81 +29,21 @@ const services: { label: string; icon: LucideIcon }[] = [
   { label: "سایر خدمات", icon: LayoutGrid },
 ];
 
-function HeroBackground() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (reduceMotion) {
-      video.pause();
-      return;
-    }
-
-    const tryPlay = () => {
-      void video.play().catch(() => {
-        /* autoplay can be blocked; poster remains visible underneath */
-      });
-    };
-
-    if (video.readyState >= 2) {
-      tryPlay();
-    } else {
-      video.addEventListener("canplay", tryPlay, { once: true });
-    }
-
-    return () => {
-      video.removeEventListener("canplay", tryPlay);
-    };
-  }, []);
-
-  return (
-    <div className="absolute inset-0" aria-hidden>
-      {/* Static poster for fast LCP; video covers it once playback starts */}
-      <Image
-        src="/products/hero-poster.webp"
-        alt=""
-        fill
-        priority
-        fetchPriority="high"
-        sizes="100vw"
-        className="object-cover"
-      />
-      <video
-        ref={videoRef}
-        className="absolute inset-0 h-full w-full object-cover"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        poster="/products/hero-poster.webp"
-      >
-        <source src="/media/hero-bg.mp4" type="video/mp4" />
-      </video>
-      <div className="absolute inset-0 bg-[#0b0d12]/72" />
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 55% 50% at 88% 18%, rgba(41,92,171,0.28), transparent 55%), radial-gradient(ellipse 35% 35% at 8% 78%, rgba(255,79,0,0.1), transparent 50%), linear-gradient(180deg, rgba(11,13,18,0.35) 0%, rgba(11,13,18,0.55) 55%, rgba(11,13,18,0.82) 100%)",
-        }}
-      />
-    </div>
-  );
-}
-
 export function Hero() {
   return (
     <section
       id="top"
       className="relative overflow-hidden bg-[#1f1f1f] pb-16 text-white md:pb-20"
     >
-      <HeroBackground />
+      {/* Hoisted by Next into <head> for early LCP discovery on mobile */}
+      <link
+        rel="preload"
+        as="image"
+        href="/products/hero-poster-mobile.webp"
+        type="image/webp"
+        fetchPriority="high"
+      />
+      <HeroMedia />
 
       <div className="relative mx-auto max-w-6xl px-5 md:px-8">
         <div className="max-w-3xl space-y-6 py-14 md:space-y-7 md:py-20 lg:py-24">

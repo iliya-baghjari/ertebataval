@@ -147,6 +147,7 @@
 
 .animate-rise {
   animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
 }
 
 .animate-fade {
@@ -155,4 +156,27 @@
 
 .animate-drift {
   animation: soft-drift 6s ease-in-out infinite;
+}
+
+/* Mobile: skip entrance animations to cut main-thread work / long tasks. */
+@media (max-width: 767px) {
+  .animate-rise,
+  .animate-fade,
+  .animate-drift {
+    animation: none !important;
+    will-change: auto;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-fade,
+  .animate-drift {
+    animation: none !important;
+    will-change: auto;
+    opacity: 1;
+    transform: none;
+  }
 }

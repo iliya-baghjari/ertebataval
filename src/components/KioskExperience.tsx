@@ -7,6 +7,7 @@ import {
   type ComponentType,
 } from "react";
 import Image from "next/image";
+import { Button } from "@/components/ui/button";
 
 type SceneProps = { onError?: () => void };
 
@@ -66,25 +67,42 @@ function ExperienceCanvas({ active }: { active: boolean }) {
 
 export function KioskExperience() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [active, setActive] = useState(false);
+  /** Mobile-first: avoid shipping Three.js (~500KB+) unless desktop or user asks. */
+  const [mode, setMode] = useState<"static" | "3d">("static");
+  const [desktopReady, setDesktopReady] = useState(false);
 
   useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const apply = () => {
+      if (desktop.matches) setDesktopReady(true);
+      else {
+        setDesktopReady(false);
+        setMode("static");
+      }
+    };
+    apply();
+    desktop.addEventListener("change", apply);
+    return () => desktop.removeEventListener("change", apply);
+  }, []);
+
+  useEffect(() => {
+    if (!desktopReady || mode === "3d") return;
     const node = sectionRef.current;
     if (!node) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
-          setActive(true);
+          setMode("3d");
           observer.disconnect();
         }
       },
-      { rootMargin: "200px", threshold: 0.01 }
+      { rootMargin: "120px", threshold: 0.15 }
     );
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [desktopReady, mode]);
 
   return (
     <section
@@ -107,8 +125,23 @@ export function KioskExperience() {
           </p>
         </div>
 
-        <div className="h-[52vh] min-h-[320px] w-full overflow-hidden rounded-2xl border border-[#EDF0F6] bg-[#F6F8FB] sm:h-[58vh] sm:min-h-[400px] md:h-[70vh] md:min-h-[560px]">
-          <ExperienceCanvas active={active} />
+        <div className="relative h-[52vh] min-h-[320px] w-full overflow-hidden rounded-2xl border border-[#EDF0F6] bg-[#F6F8FB] sm:h-[58vh] sm:min-h-[400px] md:h-[70vh] md:min-h-[560px]">
+          {mode === "3d" ? (
+            <ExperienceCanvas active />
+          ) : (
+            <>
+              <SceneFallback />
+              <div className="absolute inset-x-0 bottom-4 flex justify-center px-4 md:hidden">
+                <Button
+                  type="button"
+                  onClick={() => setMode("3d")}
+                  className="h-11 rounded-lg bg-brand-navy px-5 text-sm font-bold text-white hover:bg-brand-navy/90"
+                >
+                  مشاهده مدل سه‌بعدی
+                </Button>
+              </div>
+            </>
+          )}
         </div>
       </div>
     </section>
