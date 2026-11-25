@@ -106,19 +106,16 @@ export function Hero() {
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="flex h-[5.75rem] items-center gap-4 rounded-xl bg-white px-4 shadow-[0_8px_24px_rgba(0,0,0,0.12)] sm:h-[6.25rem] sm:px-5"
+              className="grid h-[5.75rem] grid-cols-[auto_1fr] items-center gap-x-4 rounded-xl bg-white px-4 shadow-[0_8px_24px_rgba(0,0,0,0.12)] sm:h-[6.25rem] sm:gap-x-5 sm:px-5"
             >
               <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-navy text-white sm:size-12">
                 <stat.icon className="size-5" strokeWidth={2.2} />
               </span>
-              <div className="flex min-w-0 flex-1 flex-col justify-center text-start">
-                <div
-                  className="font-heading text-2xl font-extrabold leading-none tracking-tight text-[#1C1F24] sm:text-[1.75rem]"
-                  dir="ltr"
-                >
+              <div className="flex h-full min-w-0 flex-col justify-center gap-2 text-start">
+                <div className="font-heading text-2xl font-extrabold leading-none tracking-tight text-[#1C1F24] sm:text-[1.75rem]">
                   {stat.value}
                 </div>
-                <div className="mt-1.5 text-[13px] font-medium leading-none text-[#666] sm:text-sm">
+                <div className="text-justify text-[13px] font-medium leading-5 text-[#555] sm:text-sm">
                   {stat.label}
                 </div>
               </div>
