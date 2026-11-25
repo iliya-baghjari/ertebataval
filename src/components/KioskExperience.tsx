@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  useEffect,
-  useRef,
-  useState,
-  type ComponentType,
-} from "react";
+import { useEffect, useState, type ComponentType } from "react";
 import Image from "next/image";
 
 type SceneProps = { onError?: () => void };
@@ -14,24 +9,21 @@ function SceneFallback() {
   return (
     <div className="relative flex h-full min-h-[280px] items-center justify-center sm:min-h-[360px]">
       <Image
-        src="/products/kiosk-fallback.webp"
+        src="/products/0a4ee4ba-5a4b-4890-9384-d4f8e333a071.jpg"
         alt="کیوسک ایستاده ارتباط اول"
         width={640}
         height={820}
         className="h-auto max-h-[48vh] w-auto object-contain drop-shadow-xl sm:max-h-[60vh]"
-        sizes="(max-width: 640px) 70vw, 320px"
       />
     </div>
   );
 }
 
-function ExperienceCanvas({ active }: { active: boolean }) {
+function ExperienceCanvas() {
   const [Scene, setScene] = useState<ComponentType<SceneProps> | null>(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    if (!active || Scene || failed) return;
-
     let cancelled = false;
 
     import("@/components/kiosk/KioskScene")
@@ -45,7 +37,7 @@ function ExperienceCanvas({ active }: { active: boolean }) {
     return () => {
       cancelled = true;
     };
-  }, [active, Scene, failed]);
+  }, []);
 
   if (failed) return <SceneFallback />;
 
@@ -65,33 +57,8 @@ function ExperienceCanvas({ active }: { active: boolean }) {
 }
 
 export function KioskExperience() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [active, setActive] = useState(false);
-
-  useEffect(() => {
-    const node = sectionRef.current;
-    if (!node) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setActive(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "240px", threshold: 0.01 }
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section
-      ref={sectionRef}
-      id="experience"
-      className="bg-white py-16 md:py-20"
-    >
+    <section id="experience" className="bg-white py-16 md:py-20">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="mx-auto mb-10 max-w-2xl text-center">
           <span className="inline-flex items-center gap-1.5 rounded bg-brand-navy/8 px-2.5 py-0.5 text-sm font-bold text-brand-navy">
@@ -108,7 +75,7 @@ export function KioskExperience() {
         </div>
 
         <div className="h-[52vh] min-h-[320px] w-full overflow-hidden rounded-2xl border border-[#EDF0F6] bg-[#F6F8FB] sm:h-[58vh] sm:min-h-[400px] md:h-[70vh] md:min-h-[560px]">
-          <ExperienceCanvas active={active} />
+          <ExperienceCanvas />
         </div>
       </div>
     </section>

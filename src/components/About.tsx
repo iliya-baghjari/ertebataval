@@ -10,12 +10,11 @@ export function About() {
         <div className="relative order-2 overflow-hidden rounded-2xl border border-[#EDF0F6] bg-white p-3 shadow-[0_18px_40px_rgba(20,25,60,0.08)] sm:p-4 lg:order-1">
           <div className="relative mx-auto aspect-[4/5] max-h-[380px] max-w-md overflow-hidden rounded-xl bg-[#F6F8FB] lg:max-h-none lg:max-w-none">
             <Image
-              src="/products/about-kiosk.webp"
+              src="/products/hamrah-aval-source.jpg"
               alt="کیوسک دیجیتال همراه اول — ارتباط اول"
               fill
               className="object-contain p-4 sm:p-6"
-              sizes="(max-width: 1024px) 90vw, 45vw"
-              loading="lazy"
+              sizes="(max-width: 1024px) 100vw, 45vw"
             />
           </div>
         </div>
