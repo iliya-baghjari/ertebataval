@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
@@ -34,7 +34,6 @@ const services: { label: string; icon: LucideIcon }[] = [
 
 function HeroBackground() {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [loadVideo, setLoadVideo] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -43,54 +42,31 @@ function HeroBackground() {
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (reduceMotion) return;
-
-    let idleId = 0;
-    let timeoutId = 0;
-
-    const armLoad = () => setLoadVideo(true);
-
-    // Defer the large MP4 until after first paint / idle so LCP stays on the poster.
-    if (typeof window.requestIdleCallback === "function") {
-      idleId = window.requestIdleCallback(armLoad, { timeout: 1800 });
-    } else {
-      timeoutId = window.setTimeout(armLoad, 900);
+    if (reduceMotion) {
+      video.pause();
+      return;
     }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry || !video) return;
-        if (entry.isIntersecting && loadVideo) {
-          void video.play().catch(() => {
-            /* autoplay may be blocked; poster remains */
-          });
-        } else {
-          video.pause();
-        }
-      },
-      { rootMargin: "80px", threshold: 0.05 }
-    );
+    const tryPlay = () => {
+      void video.play().catch(() => {
+        /* autoplay can be blocked; poster remains visible underneath */
+      });
+    };
 
-    observer.observe(video);
+    if (video.readyState >= 2) {
+      tryPlay();
+    } else {
+      video.addEventListener("canplay", tryPlay, { once: true });
+    }
 
     return () => {
-      observer.disconnect();
-      if (idleId && typeof window.cancelIdleCallback === "function") {
-        window.cancelIdleCallback(idleId);
-      }
-      if (timeoutId) window.clearTimeout(timeoutId);
+      video.removeEventListener("canplay", tryPlay);
     };
-  }, [loadVideo]);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || !loadVideo) return;
-    void video.play().catch(() => undefined);
-  }, [loadVideo]);
+  }, []);
 
   return (
     <div className="absolute inset-0" aria-hidden>
-      {/* Discoverable LCP image — video loads later without blocking paint */}
+      {/* Static poster for fast LCP; video covers it once playback starts */}
       <Image
         src="/products/hero-poster.webp"
         alt=""
@@ -103,15 +79,14 @@ function HeroBackground() {
       <video
         ref={videoRef}
         className="absolute inset-0 h-full w-full object-cover"
+        autoPlay
         muted
         loop
         playsInline
-        preload="none"
+        preload="auto"
         poster="/products/hero-poster.webp"
       >
-        {loadVideo ? (
-          <source src="/media/hero-bg.mp4" type="video/mp4" />
-        ) : null}
+        <source src="/media/hero-bg.mp4" type="video/mp4" />
       </video>
       <div className="absolute inset-0 bg-[#0b0d12]/72" />
       <div
