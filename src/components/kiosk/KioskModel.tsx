@@ -1,19 +1,23 @@
 "use client";
 
 import { useLayoutEffect, useMemo, useRef } from "react";
-import { useGLTF } from "@react-three/drei";
+import { useGLTF, useTexture } from "@react-three/drei";
 import {
   Box3,
   Color,
+  Float32BufferAttribute,
   MeshStandardMaterial,
+  SRGBColorSpace,
   Vector3,
   type Group,
   type Mesh,
   type Object3D,
+  type Texture,
 } from "three";
 
 /** Cache-bust so the re-exported multi-part GLB replaces the old single mesh. */
 const MODEL_URL = "/models/kiosk.glb?v=multicolor-1";
+const SCREEN_TEXTURE_URL = "/products/kiosk-screen-ui.png";
 const TARGET_HEIGHT = 2.45;
 
 type PartStyle = {
@@ -36,11 +40,11 @@ const STYLES: Record<string, PartStyle> = {
     roughness: 0.48,
   },
   screen: {
-    color: "#295cab",
-    metalness: 0.15,
-    roughness: 0.28,
-    emissive: "#1e4a8c",
-    emissiveIntensity: 0.35,
+    color: "#ffffff",
+    metalness: 0.05,
+    roughness: 0.22,
+    emissive: "#295cab",
+    emissiveIntensity: 0.22,
   },
   bezel: {
     color: "#ff4f00",
@@ -78,7 +82,47 @@ function roleFromName(name: string): string {
   return match?.[1]?.toLowerCase() ?? "body";
 }
 
-function styleMeshes(root: Object3D) {
+/** Project planar UVs onto the screen so a portrait UI image maps cleanly. */
+function applyScreenUVs(mesh: Mesh) {
+  const geometry = mesh.geometry;
+  const position = geometry.getAttribute("position");
+  if (!position) return;
+
+  geometry.computeBoundingBox();
+  const box = geometry.boundingBox;
+  if (!box) return;
+
+  const size = new Vector3();
+  box.getSize(size);
+
+  // Prefer the two largest axes for a frontal projection.
+  const axes: Array<"x" | "y" | "z"> = ["x", "y", "z"];
+  axes.sort((a, b) => size[b] - size[a]);
+  const uAxis = axes[0]!;
+  const vAxis = axes[1]!;
+
+  const readAxis = (index: number, axis: "x" | "y" | "z") => {
+    if (axis === "x") return position.getX(index);
+    if (axis === "y") return position.getY(index);
+    return position.getZ(index);
+  };
+
+  const uvs = new Float32Array(position.count * 2);
+  for (let i = 0; i < position.count; i += 1) {
+    const u =
+      (readAxis(i, uAxis) - box.min[uAxis]) / Math.max(size[uAxis], 0.0001);
+    const v =
+      (readAxis(i, vAxis) - box.min[vAxis]) / Math.max(size[vAxis], 0.0001);
+    uvs[i * 2] = u;
+    // Flip V so the UI is upright on the typical kiosk screen.
+    uvs[i * 2 + 1] = 1 - v;
+  }
+
+  geometry.setAttribute("uv", new Float32BufferAttribute(uvs, 2));
+  geometry.attributes.uv!.needsUpdate = true;
+}
+
+function styleMeshes(root: Object3D, screenTexture: Texture) {
   let peripheralIndex = 0;
 
   root.traverse((obj) => {
@@ -98,6 +142,21 @@ function styleMeshes(root: Object3D) {
       peripheralIndex += 1;
     }
 
+    if (role === "screen") {
+      applyScreenUVs(mesh);
+      mesh.material = new MeshStandardMaterial({
+        map: screenTexture,
+        color: new Color("#ffffff"),
+        metalness: 0.05,
+        roughness: 0.28,
+        emissiveMap: screenTexture,
+        emissive: new Color("#ffffff"),
+        emissiveIntensity: 0.45,
+        envMapIntensity: 0.35,
+      });
+      return;
+    }
+
     mesh.material = new MeshStandardMaterial({
       color: new Color(color),
       metalness: base.metalness,
@@ -111,12 +170,18 @@ function styleMeshes(root: Object3D) {
 
 export function KioskModel() {
   const { scene } = useGLTF(MODEL_URL);
+  const screenTexture = useTexture(SCREEN_TEXTURE_URL);
   const group = useRef<Group>(null);
+
   const model = useMemo(() => {
+    screenTexture.colorSpace = SRGBColorSpace;
+    screenTexture.anisotropy = 8;
+    screenTexture.needsUpdate = true;
+
     const cloned = scene.clone(true);
-    styleMeshes(cloned);
+    styleMeshes(cloned, screenTexture);
     return cloned;
-  }, [scene]);
+  }, [scene, screenTexture]);
 
   useLayoutEffect(() => {
     const box = new Box3().setFromObject(model);
@@ -150,3 +215,4 @@ export function KioskModel() {
 }
 
 useGLTF.preload(MODEL_URL);
+useTexture.preload(SCREEN_TEXTURE_URL);
