@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -30,33 +32,106 @@ const services: { label: string; icon: LucideIcon }[] = [
   { label: "سایر خدمات", icon: LayoutGrid },
 ];
 
+function HeroBackground() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [loadVideo, setLoadVideo] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (reduceMotion) return;
+
+    let idleId = 0;
+    let timeoutId = 0;
+
+    const armLoad = () => setLoadVideo(true);
+
+    // Defer the large MP4 until after first paint / idle so LCP stays on the poster.
+    if (typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(armLoad, { timeout: 1800 });
+    } else {
+      timeoutId = window.setTimeout(armLoad, 900);
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry || !video) return;
+        if (entry.isIntersecting && loadVideo) {
+          void video.play().catch(() => {
+            /* autoplay may be blocked; poster remains */
+          });
+        } else {
+          video.pause();
+        }
+      },
+      { rootMargin: "80px", threshold: 0.05 }
+    );
+
+    observer.observe(video);
+
+    return () => {
+      observer.disconnect();
+      if (idleId && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId) window.clearTimeout(timeoutId);
+    };
+  }, [loadVideo]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !loadVideo) return;
+    void video.play().catch(() => undefined);
+  }, [loadVideo]);
+
+  return (
+    <div className="absolute inset-0" aria-hidden>
+      {/* Discoverable LCP image — video loads later without blocking paint */}
+      <Image
+        src="/products/hero-poster.webp"
+        alt=""
+        fill
+        priority
+        fetchPriority="high"
+        sizes="100vw"
+        className="object-cover"
+      />
+      <video
+        ref={videoRef}
+        className="absolute inset-0 h-full w-full object-cover"
+        muted
+        loop
+        playsInline
+        preload="none"
+        poster="/products/hero-poster.webp"
+      >
+        {loadVideo ? (
+          <source src="/media/hero-bg.mp4" type="video/mp4" />
+        ) : null}
+      </video>
+      <div className="absolute inset-0 bg-[#0b0d12]/72" />
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 55% 50% at 88% 18%, rgba(41,92,171,0.28), transparent 55%), radial-gradient(ellipse 35% 35% at 8% 78%, rgba(255,79,0,0.1), transparent 50%), linear-gradient(180deg, rgba(11,13,18,0.35) 0%, rgba(11,13,18,0.55) 55%, rgba(11,13,18,0.82) 100%)",
+        }}
+      />
+    </div>
+  );
+}
+
 export function Hero() {
   return (
     <section
       id="top"
       className="relative overflow-hidden bg-[#1f1f1f] pb-16 text-white md:pb-20"
     >
-      <div className="absolute inset-0" aria-hidden>
-        <video
-          className="h-full w-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster="/products/kiosk-hero.png"
-        >
-          <source src="/media/hero-bg.mp4" type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 bg-[#0b0d12]/72" />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 55% 50% at 88% 18%, rgba(41,92,171,0.28), transparent 55%), radial-gradient(ellipse 35% 35% at 8% 78%, rgba(255,79,0,0.1), transparent 50%), linear-gradient(180deg, rgba(11,13,18,0.35) 0%, rgba(11,13,18,0.55) 55%, rgba(11,13,18,0.82) 100%)",
-          }}
-        />
-      </div>
+      <HeroBackground />
 
       <div className="relative mx-auto max-w-6xl px-5 md:px-8">
         <div className="max-w-3xl space-y-6 py-14 md:space-y-7 md:py-20 lg:py-24">

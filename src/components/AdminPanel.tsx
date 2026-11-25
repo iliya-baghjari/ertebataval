@@ -62,12 +62,13 @@ function DashboardPreview() {
       <div className="relative overflow-hidden rounded-2xl border border-[#D7DEE8] bg-white p-1.5 shadow-[0_24px_60px_-28px_rgba(20,25,60,0.45)] sm:p-2 md:p-2.5">
         <div className="relative aspect-[16/11] min-h-[240px] overflow-hidden rounded-xl bg-[#EEF2F7] sm:min-h-[300px] md:aspect-[5/4] md:min-h-[360px]">
           <Image
-            src="/products/admin-panel-hq.jpg"
+            src="/products/admin-panel.webp"
             alt="پنل مدیریت کیوسک ارتباط اول — نمای کلی داده‌ها"
             fill
             className="object-cover object-top"
             sizes="(max-width: 1024px) 100vw, 55vw"
-            priority={false}
+            loading="lazy"
+            quality={90}
           />
         </div>
       </div>

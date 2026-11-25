@@ -48,8 +48,13 @@ export function KioskScene({ onError }: KioskSceneProps) {
       <CanvasErrorBoundary onError={() => onError?.()}>
         <Canvas
           camera={{ position: [3.1, 1.2, 4.4], fov: 34 }}
-          dpr={[1, 1.75]}
-          gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+          dpr={[1, 1.5]}
+          gl={{
+            antialias: true,
+            alpha: true,
+            powerPreference: "high-performance",
+            stencil: false,
+          }}
           onCreated={({ gl }) => {
             gl.setClearColor(0x000000, 0);
             gl.toneMappingExposure = 1.2;
