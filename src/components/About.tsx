@@ -50,12 +50,26 @@ export function About() {
             </p>
           </div>
 
-          <Button
-            asChild
-            className="mt-8 h-11 rounded-lg bg-brand-navy px-6 text-sm font-bold text-white hover:bg-brand-navy/90"
-          >
-            <Link href="/#contact">تماس با ارتباط اول</Link>
-          </Button>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <Button
+              asChild
+              className="h-11 rounded-lg bg-brand-navy px-6 text-sm font-bold text-white hover:bg-brand-navy/90"
+            >
+              <Link href="/#contact">تماس با ارتباط اول</Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              className="h-11 rounded-lg border-brand-navy bg-white px-6 text-sm font-bold text-brand-navy hover:bg-brand-navy/5 hover:text-brand-navy"
+            >
+              <a
+                href="/docs/ertebat-aval-kiosk-catalog.pdf"
+                download="کاتالوگ-ارتباط-اول-کیوسک.pdf"
+              >
+                دانلود کاتالوگ
+              </a>
+            </Button>
+          </div>
         </div>
       </div>
     </section>
