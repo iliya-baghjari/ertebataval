@@ -27,6 +27,8 @@ npm run build
 npm start
 ```
 
+برای هاست cPanel / CloudLinux Node.js Selector، ورودی اجرا `server.js` است (پورت از `PORT` خوانده می‌شود). بعد از آپلود بیلد، در صورت ماندن HTML قدیمی، کش مسیر `.next/server/route-cache` را پاک کنید و اپ را با Setup Node.js App ری‌استارت کنید.
+
 ## فرم فراخوان
 
 ارسال‌های `/summoning` پس از اعتبارسنجی در Postgres و Google Sheets ذخیره می‌شوند. اگر Secrets شیت تنظیم باشد و نوشتن در شیت شکست بخورد، درخواست ناموفق برمی‌گردد.
