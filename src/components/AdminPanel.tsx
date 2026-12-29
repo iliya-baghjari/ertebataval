@@ -101,12 +101,7 @@ export function AdminPanel() {
 
             <div className="mt-8 hidden lg:block">
               <HighlightGrid />
-              <Button
-                asChild
-                className="mt-8 h-11 rounded-lg bg-brand-navy px-6 text-sm font-bold text-white hover:bg-brand-navy/90"
-              >
-                <Link href="/#contact">مشاوره درباره پنل مدیریت</Link>
-              </Button>
+              
             </div>
           </div>
 
@@ -116,12 +111,7 @@ export function AdminPanel() {
 
           <div className="lg:hidden">
             <HighlightGrid />
-            <Button
-              asChild
-              className="mt-8 h-11 w-full rounded-lg bg-brand-navy px-6 text-sm font-bold text-white hover:bg-brand-navy/90 sm:w-auto"
-            >
-              <Link href="/#contact">مشاوره درباره پنل مدیریت</Link>
-            </Button>
+            
           </div>
         </div>
       </div>

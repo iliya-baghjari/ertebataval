@@ -77,7 +77,7 @@ export function Contact() {
             asChild
             className="h-11 w-full max-w-md rounded-lg bg-brand-navy px-6 text-sm font-bold text-white hover:bg-brand-navy/90 sm:w-auto"
           >
-            <Link href="/summoning">شرکت در فراخوان ارتباط اول</Link>
+            <Link href="/summoning">فرم درخواست مشاوره و ثبت نام</Link>
           </Button>
         </div>
       </div>

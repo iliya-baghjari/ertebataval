@@ -101,10 +101,10 @@ export function SummoningForm() {
         <div>
           <span className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-navy">
             <span className="size-1.5 rounded-full bg-brand-orange" />
-            فراخوان سازمانی
+           ثبت درخواست مشاوره
           </span>
           <h2 className="mt-3 text-justify font-heading text-2xl font-extrabold leading-10 tracking-tight text-[#1C1F24] sm:text-3xl sm:leading-[1.35] md:text-[2rem]">
-            فراخوان بهره برداری از کیوسک دیجیتال همراه اول
+            درخواست بهره برداری از کیوسک دیجیتال همراه اول
           </h2>
           <div className="mt-4 max-w-md space-y-3 text-justify text-[15px] leading-8 text-[#555B63]">
             <p>
@@ -115,17 +115,14 @@ export function SummoningForm() {
               شایان ذکر است، بررسی درخواست‌ها بر اساس ضوابط و شرایط تعیین‌شده انجام
               خواهد شد و واگذاری امتیاز بهره‌برداری، منوط به تأیید نهایی است.
             </p>
-            <p>
-              با توجه به محدود بودن مهلت ثبت‌نام، از متقاضیان گرامی درخواست می‌شود
-              در اسرع وقت نسبت به ثبت درخواست و تکمیل اطلاعات اقدام کنند.
-            </p>
+            
           </div>
         </div>
 
         <form
           onSubmit={onSubmit}
           className="space-y-5 rounded-2xl border border-[#EDF0F6] bg-white p-4 sm:p-6 md:p-8"
-          noValidate
+         
         >
           <div className="grid gap-5 md:grid-cols-2">
             <div>

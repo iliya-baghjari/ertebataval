@@ -84,7 +84,7 @@ export function Hero() {
               size="lg"
               className="h-14 w-full max-w-md rounded-lg bg-brand-navy px-8 text-base font-bold text-white hover:bg-brand-navy/90 sm:w-auto sm:min-w-[280px]"
             >
-              <Link href="/summoning">شرکت در فراخوان</Link>
+              <Link href="/summoning">ثبت درخواست مشاوره</Link>
             </Button>
           </div>
         </div>

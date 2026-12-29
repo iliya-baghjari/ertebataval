@@ -13,11 +13,7 @@ export function SiteChrome() {
   return (
     <div className="sticky top-0 z-50 w-full bg-white">
       <Header />
-      {showSaleTimer ? (
-        <div className="border-b border-red-800/20">
-          <SaleCountdown compact />
-        </div>
-      ) : null}
+      
     </div>
   );
 }

@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { href: "/summoning", label: "شرکت در فراخوان" },
   { href: "/#about", label: "درباره ما" },
   { href: "/#contact", label: "تماس با ما" },
 ];

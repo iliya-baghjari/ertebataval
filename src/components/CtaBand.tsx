@@ -10,7 +10,7 @@ export function CtaBand() {
       />
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-center gap-5 px-5 text-center md:flex-row md:gap-8 md:px-8 md:text-start">
         <h3 className="font-heading text-lg font-extrabold leading-8 text-white sm:text-2xl sm:leading-normal">
-          برای فراخوان کیوسک دیجیتال همراه اول آماده‌اید؟
+         برای دریافت مشاوره رایگان و ثبت سفارش با ما درارتباط باشید
         </h3>
         <Button
           asChild
